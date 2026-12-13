@@ -112,7 +112,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
   roadSignBay = 1,          // Only ONE "孝一路" street sign mounted at this bay index (set -1 to disable)
 } = {}) {
   const grp = new THREE.Group();
-  const effBays = IS_MOBILE ? Math.min(bays, 8) : bays;
+  const effBays = IS_MOBILE ? (zStart > 14 ? Math.min(bays, 7) : Math.min(bays, 6)) : bays;
   const pitch = 3.80;
   const totalLen = effBays * pitch + 20;
   const zMid = zStart - (effBays - 1) * pitch * 0.5;

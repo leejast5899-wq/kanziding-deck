@@ -292,15 +292,62 @@ const PARAMS = {
 export function createAudio(opts = {}) {
   const beats = { ...DEFAULT_BEATS, ...(opts.beats || {}) };
   const st = { ctx: opts.context || null, E: null, err: null, muted: false, scene: '', beat: 0, bed: null, old: [], pending: null, clock: 0, lastUpd: 0, tvoices: [], params: {}, offline: !!opts.context };
+  const isMobile = typeof window !== 'undefined' && (
+    (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) ||
+    /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '')
+  );
+  // Build a valid 0.25s 8kHz 8-bit silent WAV Blob to switch iOS AVAudioSession into Playback category
+  // so Web Audio plays audibly on iPhone EVEN WHEN the hardware Silent/Ring switch is ON!
+  let keepAliveEl = null;
+  let silentUrl = '';
+  const makeSilentWavUrl = () => {
+    if (silentUrl) return silentUrl;
+    const n = 2000, buf = new ArrayBuffer(44 + n), dv = new DataView(buf), u8 = new Uint8Array(buf);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); dv.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true); dv.setUint16(32, 1, true); dv.setUint16(34, 8, true);
+    w(36, 'data'); dv.setUint32(40, n, true); u8.fill(128, 44);
+    silentUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+    return silentUrl;
+  };
+  const engagePlaybackSession = () => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.audioSession) {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch (e) { /* unsupported */ }
+    if (!isMobile || typeof document === 'undefined') return;
+    try {
+      if (!keepAliveEl) {
+        keepAliveEl = document.createElement('audio');
+        keepAliveEl.setAttribute('playsinline', '');
+        keepAliveEl.setAttribute('webkit-playsinline', '');
+        keepAliveEl.loop = true;
+        keepAliveEl.preload = 'auto';
+        keepAliveEl.src = makeSilentWavUrl();
+        keepAliveEl.volume = 0.01;
+      }
+      if (keepAliveEl.paused && !st.muted) {
+        const p = keepAliveEl.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+    } catch (e) { /* ignore */ }
+  };
+
   const bank = opts.bank || createBank();
-  if (opts.syncBank) bank.all(); else bank.start();
+  const hasRecorded = () => { try { const f = opts.files ? opts.files() : null; return !!(f && Object.keys(f).length); } catch (e) { return false; } };
+  // Skip eager 85-buffer procedural FFT/reverb synthesis when recorded MP3 audio is embedded (saves ~55MB RAM & startup stutter on phones!)
+  if (opts.syncBank) bank.all();
+  else if (!isMobile && !hasRecorded()) bank.start();
   const note = (e) => { if (!st.err) { st.err = e; try { console.warn('audio', e && e.message); } catch (x) { /* ignore */ } } };
   const safe = (fn) => (...a) => { try { return fn(...a); } catch (e) { note(e); return undefined; } };
   const running = () => !!(st.ctx && (st.offline || st.ctx.state === 'running'));
   const ensure = () => {
     if (st.E || !st.ctx) return st.E;
     st.E = createEngine(st.ctx, bank); st.E.err = note;
-    st.E.master.gain.value = st.muted ? 0 : 1; st.E.wire();
+    st.E.master.gain.value = st.muted ? 0 : 1;
+    if (!isMobile && !hasRecorded()) st.E.wire();
     return st.E;
   };
   // ---- recorded music (deck/audio/*.ogg, inlined by build.py). A scene with a loop plays it instead of its synth bed;
@@ -397,7 +444,7 @@ export function createAudio(opts = {}) {
   };
   const tick = () => {
     const E = st.E; if (!E) return; const now = E.now;
-    E.wire();
+    if (!isMobile && !hasRecorded()) E.wire();
     if (st.playing && (!st.mus || (ambOf(st.playing) && !st.amb)) && now - (MUS.tried || 0) > 0.5) { MUS.tried = now; load(); } // files can arrive after the scene starts
     oneShots(now);
     if (st.bed) st.bed.tick(now);
@@ -421,6 +468,7 @@ export function createAudio(opts = {}) {
     running: () => { try { return running(); } catch (e) { return false; } },
     unlock: safe(() => {
       if (st.offline) return;
+      engagePlaybackSession();
       if (!st.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; st.ctx = new C({ latencyHint: 'interactive' }); }
       ensure();
       try {
@@ -435,15 +483,19 @@ export function createAudio(opts = {}) {
         if (p && p.then) {
           p.then(safe(() => {
             ensure();
-            if (st.scene && !st.started) { startBed(1.0); st.started = true; } else load();
+            if (st.scene && !st.started) { startBed(0.8); st.started = true; } else load();
           }), () => {});
         }
       } else {
-        if (st.scene && !st.started) { startBed(1.0); st.started = true; } else load();
+        if (st.scene && !st.started) { startBed(0.8); st.started = true; } else load();
       }
     }),
     mute: safe((on) => {
       st.muted = on === undefined ? !st.muted : !!on;
+      if (keepAliveEl) {
+        if (st.muted) keepAliveEl.pause();
+        else { const p = keepAliveEl.play(); if (p && p.catch) p.catch(() => {}); }
+      }
       if (st.E) { const g = st.E.master.gain, t = st.E.now; st.E.hold(g, t); g.setTargetAtTime(st.muted ? 0 : 1, t, 0.08); }
       return st.muted;
     }),

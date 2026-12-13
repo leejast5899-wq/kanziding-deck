@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { CAST } from './cast.js';
 import { paperMat, card, scatter } from './paper.js';
 import { signTex, makeSoftSpot, makeDust, makeCinemaCam, makeSightline, makeViewfinderReticle } from './noir.js';
-import { loadGLB, hasGLB } from './gltf.js';
+import { loadGLB, hasGLB, IS_MOBILE } from './gltf.js';
 
 export { signTex, makeSoftSpot, makeDust, makeCinemaCam, makeSightline, makeViewfinderReticle };
 
@@ -31,8 +31,12 @@ export function wetStreetTex(daytime = false) {
 }
 
 const assetTexLoader = new THREE.TextureLoader();
+const embeddedTexCache = new Map();
+const wetRoughCache = new Map();
 
-function loadEmbeddedTex(key, { srgb = true, repeat = [7, 5], anisotropy = 8 } = {}) {
+function loadEmbeddedTex(key, { srgb = true, repeat = [7, 5], anisotropy = IS_MOBILE ? 2 : 8 } = {}) {
+  const ck = `${key}_${srgb ? 1 : 0}_${repeat[0]}_${repeat[1]}`;
+  if (embeddedTexCache.has(ck)) return embeddedTexCache.get(ck);
   const uri = typeof window !== 'undefined' && window.__ASSETS?.[key];
   if (!uri) return null;
   const t = assetTexLoader.load(uri);
@@ -41,10 +45,13 @@ function loadEmbeddedTex(key, { srgb = true, repeat = [7, 5], anisotropy = 8 } =
   t.repeat.set(repeat[0], repeat[1]);
   t.anisotropy = anisotropy;
   t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  embeddedTexCache.set(ck, t);
   return t;
 }
 
 function makeWetAsphaltRoughnessMap(daytime = false, repeat = [3, 14]) {
+  const ck = `${daytime ? 'd' : 'n'}_${repeat[0].toFixed(1)}_${repeat[1].toFixed(1)}`;
+  if (wetRoughCache.has(ck)) return wetRoughCache.get(ck);
   const tex = signTex((g, w, h) => {
     // Micro-dry asphalt baseline: roughness ~0.55 at night (#8c8c8c), ~0.78 daytime (#c7c7c7)
     g.fillStyle = daytime ? '#c7c7c7' : '#8c8c8c';
@@ -104,7 +111,8 @@ function makeWetAsphaltRoughnessMap(daytime = false, repeat = [3, 14]) {
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(repeat[0], repeat[1]);
   tex.colorSpace = THREE.NoColorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = IS_MOBILE ? 2 : 8;
+  wetRoughCache.set(ck, tex);
   return tex;
 }
 
@@ -172,6 +180,7 @@ export function blueprintFloorTex() {
 
 // ---- 2. Animated Keelung midnight fine slanted silver-white rain streaks
 export function makeRain(scene, { count = 140, area = [10, 6.5, 10], color = '#cbe4f8', opacity = 0.12 } = {}) {
+  const effCount = IS_MOBILE ? Math.max(40, Math.round(count * 0.45)) : count;
   const geo = new THREE.BoxGeometry(0.0025, 0.34, 0.0025);
   const mat = new THREE.MeshBasicMaterial({
     color,
@@ -179,8 +188,8 @@ export function makeRain(scene, { count = 140, area = [10, 6.5, 10], color = '#c
     opacity: Math.min(opacity, 0.13),
     depthWrite: false,
   });
-  const mesh = new THREE.InstancedMesh(geo, mat, count);
-  const drops = Array.from({ length: count }, (_, i) => ({
+  const mesh = new THREE.InstancedMesh(geo, mat, effCount);
+  const drops = Array.from({ length: effCount }, (_, i) => ({
     x: ((i * 73 % 100) / 100 - 0.5) * area[0],
     y0: ((i * 41 % 100) / 100) * area[1],
     z: ((i * 59 % 100) / 100 - 0.5) * area[2],
@@ -191,7 +200,7 @@ export function makeRain(scene, { count = 140, area = [10, 6.5, 10], color = '#c
   return {
     mesh,
     update(t) {
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < effCount; i++) {
         const d = drops[i];
         const y = area[1] - ((d.y0 + t * d.spd) % area[1]);
         dummy.position.set(d.x - (area[1] - y) * 0.06, y, d.z);

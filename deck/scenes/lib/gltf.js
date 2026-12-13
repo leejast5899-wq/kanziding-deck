@@ -173,8 +173,8 @@ export function addPBRStageLights(scene, {
 } = {}) {
   const renderer = ctx?.gfx?.r || null;
   if (renderer) {
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = IS_MOBILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = !IS_MOBILE;
+    if (!IS_MOBILE) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const envTex = getCinemaEnv(renderer, envMode);
     if (envTex) {
       scene.environment = envTex;
@@ -272,6 +272,7 @@ export function loadGLB(key, {
           const mats = Array.isArray(node.material) ? node.material : [node.material];
           for (const m of mats) {
             if (m.aoMap && 'aoMapIntensity' in m) m.aoMapIntensity = 1.15;
+            if (IS_MOBILE && 'clearcoat' in m) m.clearcoat = 0;
             for (const tk of ['map', 'normalMap', 'roughnessMap']) {
               if (m[tk]) m[tk].anisotropy = aniso;
             }
