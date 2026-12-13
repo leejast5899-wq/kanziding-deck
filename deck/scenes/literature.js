@@ -127,10 +127,9 @@ export const literature = {
     const archiveRack = loadGLB('hero_archive_rack', { h: 1.95, x: 5.05, y: 0.14, z: 0.35, ry: -Math.PI / 2, envMapIntensity: 1.12 });
     const reelGLB = loadGLB('hero_cinema_reel', { h: 0.56, x: 4.92, y: 0.91, z: 1.15, ry: 0.25, envMapIntensity: 1.2 });
     const deskSpot = makeSoftSpot(W, { color: '#ff9d3b', opacity: 0.08, r: 1.35, h: 2.9, pos: [5.05, 1.85, 0.35] });
-    // Dedicated warm desk fill light illuminating the 7 binders & monitor without washing out the night street
-    const deskLampL = new THREE.PointLight('#ffb866', 4.2, 6.2, 1.8);
-    deskLampL.position.set(4.15, 1.95, 0.45);
-    scene.add(archiveRack.group, reelGLB.group, deskSpot.mesh, deskLampL);
+    // Reuse pooled street light for warm desk fill (keeps NUM_POINT_LIGHTS identical -> zero shader recompiles!)
+    street.useExtraLight('#ffb866', 4.2, 6.2, 1.8, 4.15, 1.95, 0.45);
+    scene.add(archiveRack.group, reelGLB.group, deskSpot.mesh);
 
     // Stock the 3-tier metal rack with all 7 labeled media-gap binders + waterproof archival boxes
     buildStockedArchiveBinders(scene, { x: 5.08, yBase: 0.14, z: -0.38 });

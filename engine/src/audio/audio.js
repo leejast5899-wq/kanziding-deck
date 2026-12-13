@@ -415,16 +415,27 @@ export function createAudio(opts = {}) {
     if (st.bed) { st.bed.stop(2.5); st.old.push(st.bed); st.bed = null; }
     startMusic(key, 2.5);
   };
+  let decodeInFlight = false;
   const load = () => {
     if (!st.E || st.offline) return; const f = files(); if (!f) return;
     const ks = want();
     for (const k of Object.keys(MUS.buf)) if (!ks.has(k) && !(st.mus && st.mus.key === k) && !(st.amb && st.amb.key === k)) delete MUS.buf[k];
-    for (const k of ks) {
-      if (MUS.buf[k] || MUS.busy[k]) continue;
-      MUS.busy[k] = 'loading';
-      const done = (b) => { delete MUS.busy[k]; if (want().has(k)) { MUS.buf[k] = b; arrived(k); } };
-      try { st.ctx.decodeAudioData(b64ToBuffer(f[k]), done, (e) => { MUS.busy[k] = 'failed'; note(e); }); } catch (e) { MUS.busy[k] = 'failed'; note(e); }
-    }
+    if (decodeInFlight) return;
+    // Priority order: current scene's music & ambience first, then cues/SFX, decoded 1 at a time to eliminate CPU spikes!
+    const curMus = plan().loops[st.scene], curAmb = ambOf(st.scene);
+    const pending = [...ks].filter((k) => !MUS.buf[k] && !MUS.busy[k] && f[k]);
+    if (!pending.length) return;
+    pending.sort((a, b) => (a === curMus ? -2 : a === curAmb ? -1 : 0) - (b === curMus ? -2 : b === curAmb ? -1 : 0));
+    const k = pending[0];
+    MUS.busy[k] = 'loading';
+    decodeInFlight = true;
+    const next = () => {
+      decodeInFlight = false;
+      if (pending.length > 1) setTimeout(safe(load), isMobile ? 70 : 20);
+    };
+    const done = (b) => { delete MUS.busy[k]; if (want().has(k)) { MUS.buf[k] = b; arrived(k); } next(); };
+    const fail = (e) => { MUS.busy[k] = 'failed'; note(e); next(); };
+    try { st.ctx.decodeAudioData(b64ToBuffer(f[k]), done, fail); } catch (e) { fail(e); }
   };
   const startBed = (fade) => {
     st.playing = st.scene; load(); swapAmb(Math.max(2, fade));

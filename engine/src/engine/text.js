@@ -62,7 +62,7 @@ export function createType(getPpu) {
     }
     set(text) {
       if (text === this.text) return this;
-      this.text = text; this._layout(); this._ppu = 0; this._raster(); this.animate(this._fn); return this;
+      this.text = text; this._showKey = ''; this._layout(); this._ppu = 0; this._raster(); this.animate(this._fn); return this;
     }
     style(s) { const re = 'size weight align tracking leading maxWidth color valign font'.split(' ').some((k) => k in s); Object.assign(this.o, s); if ('x' in s) this.x = s.x; if ('y' in s) this.y = s.y; if (re) { const t = this.text; this.text = null; this.set(t); } return this; }
     _layout() {
@@ -164,7 +164,18 @@ export function createType(getPpu) {
     // reveal p 0..1, exit q 0..1. styles: rise fade blur type scatter drop track
     show(p, { style = 'rise', q = 0, stagger = 0.5, by = 'glyph', seed = 1, blur = 0 } = {}) {
       const N = by === 'word' ? this.words : by === 'line' ? this.lines.length : this.n;
-      if (p <= 0 || q >= 1) { this.mesh.visible = false; return this; }
+      if (p <= 0 || q >= 1) {
+        this._showKey = 'off';
+        this.mesh.visible = false;
+        return this;
+      }
+      const pk = Math.round(clamp(p) * 1000), qk = Math.round(clamp(q) * 1000);
+      const sk = `${pk}|${qk}|${style}|${stagger}|${by}|${seed}|${blur}|${this._ppu}`;
+      if (sk === this._showKey) {
+        this.mesh.visible = this.alpha > 1e-3;
+        return this;
+      }
+      this._showKey = sk;
       const anim = (g, d) => {
         const idx = by === 'word' ? g.word : by === 'line' ? g.line : g.n, off = N > 1 ? idx / (N - 1) * stagger : 0;
         const v = clamp((p - off) / (1 - stagger)), m = clamp((q - off) / (1 - stagger)), a = E.out4(v), b = E.in3(m);
@@ -187,5 +198,5 @@ export function createType(getPpu) {
     hdr(gain = 1) { this.mat.uniforms.uLinear.value = 1; this.mat.uniforms.uGain.value = gain; return this; }
     dispose() { blocks.delete(this); this.tex.dispose(); this.mat.dispose(); this.smat.dispose(); this.body.geometry.dispose(); }
   }
-  return { TextBlock, text: (t, o) => new TextBlock(t, o), refresh() { for (const b of blocks) { b._ppu = 0; b._raster(); b.animate(b._fn); } } };
+  return { TextBlock, text: (t, o) => new TextBlock(t, o), refresh() { for (const b of blocks) { b._ppu = 0; b._showKey = ''; b._raster(); b.animate(b._fn); } } };
 }

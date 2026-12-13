@@ -316,25 +316,15 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
     grp.add(fbInst);
   }
 
-  // 2b. Practical Corridor Point Lights (3 balanced pools on desktop; 2 strategic pools on mobile)
-  if (lampsOn && !daytime) {
-    const lightStops = IS_MOBILE
-      ? [
-          { x: 4.5, y: 3.1, z: zStart - pitch * 2.2, col: '#ff9633', I: 6.4, d: 14.5, enable: rightSide },
-          { x: -4.5, y: 3.1, z: zStart - pitch * 4.5, col: '#b8e2ff', I: 4.8, d: 13.5, enable: leftSide },
-        ]
-      : [
-          { x: 4.5, y: 3.1, z: zStart - pitch * 1.4, col: '#ff8f2b', I: 6.2, d: 14.5, enable: rightSide },
-          { x: -4.5, y: 3.1, z: zStart - pitch * 3.8, col: '#b8e2ff', I: 5.0, d: 14.5, enable: leftSide },
-          { x: 4.5, y: 3.1, z: zStart - pitch * 6.2, col: '#ff9633', I: 6.0, d: 14.5, enable: rightSide && effBays >= 7 },
-        ];
-    for (const ls of lightStops) {
-      if (!ls.enable) continue;
-      const pl = new THREE.PointLight(ls.col, ls.I, ls.d, 1.75);
-      pl.position.set(ls.x, ls.y, ls.z);
-      grp.add(pl);
-    }
-  }
+  // 2b. Fixed 3-PointLight Pool (ALWAYS 3 PointLights in every scene -> total NUM_POINT_LIGHTS === 4 everywhere!
+  // Prevents Three.js from recompiling 20+ PBR WebGL shaders on the main thread when switching scenes.)
+  const plRight = new THREE.PointLight('#ff9633', (!daytime && lampsOn && rightSide) ? 6.2 : 0, 15.0, 1.75);
+  plRight.position.set(4.5, 3.1, zStart - pitch * 2.2);
+  const plLeft = new THREE.PointLight('#b8e2ff', (!daytime && lampsOn && leftSide) ? 4.8 : 0, 14.5, 1.75);
+  plLeft.position.set(-4.5, 3.1, zStart - pitch * 4.4);
+  const extraLight = new THREE.PointLight('#ff8c1a', 0, 7.0, 1.8);
+  extraLight.position.set(0, 1.0, 0);
+  grp.add(plRight, plLeft, extraLight);
 
   // 3. Overhead Taiwanese Street Power Wires (TubeGeometry catenary arcs across 2F facades)
   if (cables && leftSide && rightSide) {
@@ -358,14 +348,14 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
     grp.add(sc.group);
   }
 
-  // 6. Parked 3D Vehicles + Animated Blinking Amber Hazard Lights
+  // 6. Parked 3D Vehicles + Animated Blinking Amber Hazard Lights (reuses pooled extraLight!)
   const blinkers = [];
+  let extraClaimed = false;
   if (parkedBlueTruck) {
     const bt = loadGLB('hero_taiwan_truck', { h: 2.15, x: parkedBlueTruck.x, y: 0, z: parkedBlueTruck.z, ry: parkedBlueTruck.ry ?? 0.02, envMapIntensity: 1.05 });
     grp.add(bt.group);
     if (hazardLights && !daytime) {
       const bMat = new THREE.MeshBasicMaterial({ color: '#ff961c' });
-      const pt = new THREE.PointLight('#ff8c1a', 2.4, 6.5, 1.8);
       const ry = parkedBlueTruck.ry ?? 0.02;
       const sin = Math.sin(ry), cos = Math.cos(ry);
       for (const [lx, ly, lz] of [[-0.82, 0.82, -2.20], [0.82, 0.82, -2.20], [-0.84, 0.58, 2.24], [0.84, 0.58, 2.24]]) {
@@ -373,9 +363,12 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
         bulb.position.set(parkedBlueTruck.x + lx * cos + lz * sin, ly, parkedBlueTruck.z - lx * sin + lz * cos);
         grp.add(bulb);
       }
-      pt.position.set(parkedBlueTruck.x, 0.95, parkedBlueTruck.z + 2.45);
-      grp.add(pt);
-      blinkers.push({ mat: bMat, light: pt });
+      extraLight.color.set('#ff8c1a');
+      extraLight.intensity = 2.4;
+      extraLight.distance = 6.5;
+      extraLight.decay = 1.8;
+      extraLight.position.set(parkedBlueTruck.x, 0.95, parkedBlueTruck.z + 2.45);
+      blinkers.push({ mat: bMat, light: extraLight });
     }
   }
   if (parkedReeferTruck) {
@@ -390,6 +383,16 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
     group: grp,
     lampCones,
     shutterWraps: shutterPlacements,
+    extraLight,
+    useExtraLight(color, intensity, distance, decay, x, y, z) {
+      extraClaimed = true;
+      extraLight.color.set(color);
+      extraLight.intensity = intensity;
+      extraLight.distance = distance;
+      extraLight.decay = decay;
+      extraLight.position.set(x, y, z);
+      return extraLight;
+    },
     setShuttersClosed(amt) {
       if (!shutterInst || Math.abs(amt - lastShutterAmt) < 1e-4) return;
       lastShutterAmt = amt;
@@ -403,7 +406,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
         const pulse = Math.sin(t * 7.2) > 0.15 ? 1.0 : 0.08;
         for (const b of blinkers) {
           b.mat.color.setRGB(1.0 * pulse, 0.52 * pulse, 0.06 * pulse);
-          b.light.intensity = 2.4 * pulse;
+          if (!extraClaimed) b.light.intensity = 2.4 * pulse;
         }
       }
     },

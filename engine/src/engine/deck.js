@@ -132,13 +132,23 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     cur = to; tr = null; trScale(false); sceneT0 = performance.now(); fire('move'); settle(); if (queued) { queued = 0; deck.advance(); }
   }
   function settle() {
-    const isMobile = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
     // far scenes give their buffers back now; on mobile park all non-current scenes to stay well inside iOS Safari VRAM limits
-    const keepDist = isMobile ? 0 : 1;
+    const keepDist = isMobileDeck ? 0 : 1;
     R.forEach((r, i) => { if (Math.abs(i - cur) > keepDist) r.park(true); });
-    const here = cur; if (!isMobile) setTimeout(() => { if (tr || cur !== here) return; for (const d of [-1, 1]) { const r = R[cur + d]; if (r) r.park(false); } }, 400);
+    const here = cur; if (!isMobileDeck) setTimeout(() => { if (tr || cur !== here) return; for (const d of [-1, 1]) { const r = R[cur + d]; if (r) r.park(false); } }, 400);
     for (const k in T) if (k !== 'fade' && T[k].inst && !T[k].parked && k !== (scenes[cur + 1] || {}).enterWith && k !== scenes[cur].enterWith) { gfx.park(T[k], true); T[k].parked = true; }
-    if (!headless && !isMobile) for (const d of [1, 2]) { const r = R[cur + d]; if (r && !r._warm) setTimeout(() => warm(r, { bg: d === 1 ? true : 'idle' }), 250 * d); }
+    if (!headless) {
+      if (isMobileDeck) {
+        // Mobile zero-hitch pre-warm: silently init & precompile ONLY the single next scene (cur + 1) when idle,
+        // keeping its FBOs parked at 2x2 so VRAM stays flat while eliminating scene-switch GLB/shader freezes!
+        const nextR = R[cur + 1];
+        if (nextR && !nextR._warm) {
+          setTimeout(() => { if (!tr && cur === here && !nextR._warm) warm(nextR, { bg: 'idle' }); }, 900);
+        }
+      } else {
+        for (const d of [1, 2]) { const r = R[cur + d]; if (r && !r._warm) setTimeout(() => warm(r, { bg: d === 1 ? true : 'idle' }), 250 * d); }
+      }
+    }
   }
   // compile every program a callback would draw, without drawing: render() is swapped for compileAsync, which uses
   // KHR_parallel_shader_compile where available, so shader compilation no longer freezes the main thread
@@ -184,7 +194,7 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     finally {
       links.muted = false; audio.quiet = q0; warming = false;
       if (aborted) r._warm = false;   // try again later, when it is off screen
-      else { r.reset(0); if (bg && cur >= 0 && Math.abs(r.i - cur) > 1) r.park(true); }
+      else { r.reset(0); if (bg && cur >= 0 && (isMobileDeck || Math.abs(r.i - cur) > 1)) r.park(true); }
     }
   }
   const thumbRT = gfx.target({ w: 384, h: 216, type: THREE.UnsignedByteType });
@@ -252,11 +262,12 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
   const remember = () => { try { localStorage.setItem(LVKEY, String(lv)); } catch { /* private mode */ } };
   if (!qs.get('lv') && !qs.has('fixq') && !headless) { try { const v = +localStorage.getItem(LVKEY); if (v > 0 && v < LEVELS.length) { lv = v; Q = LEVELS[lv][1]; gfx.q3 = LEVELS[lv][0]; } } catch { /* none */ } }
   if (qs.get('lv')) { lv = Math.min(LEVELS.length - 1, +qs.get('lv') || 0); Q = LEVELS[lv][1]; gfx.q3 = LEVELS[lv][0]; }   // ?lv=N: start at a level (tests)
-  // a transition draws two scenes per frame: if the measured cost says that won't fit, render both a little smaller for the
-  // transition's 1–2 s (3D buffers only — text is untouched), then go back
+  // a transition draws two scenes per frame: scale down 3D pass & skip double Bloom on mobile/heavy GPUs so cuts stay silky 60fps
   function trScale(on) {
-    if (!TQ || qs.has('fixq')) return; const base = LEVELS[lv][0];
+    if (qs.has('fixq')) return; const base = LEVELS[lv][0];
     ev('trScale', on); if (!on) { gfx.setQ3(base); gfx.lite = false; return; }
+    if (isMobileDeck) { gfx.setQ3(Math.min(base, 0.72)); gfx.lite = true; return; }
+    if (!TQ) return;
     const want = 2 * cEma; if (!(want > 10) || readsWait(cEma, lastPeriod)) return;   // a timer that reads the display wait is not a cost
     gfx.setQ3(Math.max(0.68, +(base * Math.sqrt(10 / want)).toFixed(2)));
     gfx.lite = want > 18;                                                    // still heavy: drop bloom for the cut

@@ -205,6 +205,10 @@ export function addPBRStageLights(scene, {
   const ptL = new THREE.PointLight(spot, spotI, spotDist, 1.6);
   ptL.position.set(...spotPos);
   scene.add(hemi, keyL, rimL, ptL);
+  // Uniform FogExp2 across every 3D scene so Three.js NEVER recompiles PBR shaders on scene switches
+  if (!scene.fog) {
+    scene.fog = new THREE.FogExp2(envMode === 'day' ? '#172233' : '#040812', envMode === 'day' ? 0.008 : 0.015);
+  }
   return { hemi, keyL, rimL, ptL };
 }
 

@@ -131,10 +131,8 @@ export const history = {
     deckGrp.add(keelungSpot.mesh);
     scene.add(deckGrp);
 
-    // Subtle cool harbor moonlight on the moored wooden sampan boats so Beat 0 reads crisply
-    const harborMoon = new THREE.PointLight('#68b4e8', 4.5, 13.0, 1.6);
-    harborMoon.position.set(-5.8, 3.2, 2.2);
-    scene.add(harborMoon);
+    // Reuse pooled street light for cool harbor moonlight (keeps NUM_POINT_LIGHTS identical across all scenes -> zero shader recompiles!)
+    street.useExtraLight('#68b4e8', 4.5, 13.0, 1.6, -5.8, 3.2, 2.2);
 
     // Market crates tucked cleanly under the right brick colonnade (never blocking front of display deck!)
     const auctioneer = makeStandee(ctx, 'cast_auctioneer_inspect', { h: 1.72, x: 4.25, y: 0.14, z: -2.45, ry: -0.68 });

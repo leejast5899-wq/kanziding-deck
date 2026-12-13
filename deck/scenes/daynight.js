@@ -86,18 +86,15 @@ function buildCutawayBedroom(scene, { x = -5.08, y = 0.14, z = 8.45 } = {}) {
     jamb.position.set(1.16, 1.44, fz); grp.add(jamb);
   }
 
-  // Baseboards along interior walls + warm glowing bedside light inside room
+  // Baseboards along interior walls (bedside light uses pooled street.extraLight to keep shader count unified)
   const baseB = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.14, 2.84), trimMat);
   baseB.position.set(-1.10, 0.16, 0); grp.add(baseB);
-  const lampL = new THREE.PointLight('#ff9a3c', 4.6, 5.2, 1.8);
-  lampL.position.set(-0.25, 1.45, -0.35);
-  grp.add(lampL);
 
   const bedroomGLB = loadGLB('hero_bedroom_1am', { h: 1.05, x: -0.08, y: 0.10, z: 0.05, ry: 1.18, envMapIntensity: 0.95 });
   grp.add(bedroomGLB.group);
 
   scene.add(grp);
-  return { group: grp, lampL };
+  return { group: grp };
 }
 
 /**
@@ -217,6 +214,7 @@ export const daynight = {
 
     // 00:45 AM Enclosed Taiwanese Cutaway Bedroom tucked cleanly inside left bay i=1 (z = +8.45, behind Beat 2 noon camera!)
     const bedroom = buildCutawayBedroom(scene, { x: -5.08, y: 0.14, z: 8.45 });
+    bedroom.lampL = street.useExtraLight('#ff9a3c', 4.6, 5.2, 1.8, -5.08 - 0.25, 0.14 + 1.45, 8.45 - 0.35);
 
     // Street-Corner 24-Hour Bronze Chronometer standing cleanly on the left sidewalk edge (clear of center lane & shutter doors!)
     const clockGLB = loadGLB('hero_clock_24h', { h: 1.82, x: -2.42, y: 0, z: -3.4, ry: Math.PI + 0.35, envMapIntensity: 1.12 });
