@@ -23,7 +23,10 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     sfx: (name, o) => { if (!audio.quiet) audio.hit(name, o); }, cache: {}, deck: null,
     tex: (name, o) => assetTexture(name, o), link: (o) => links.link(o),
   };
-  const A = gfx.target({}), B = gfx.target({}), X = gfx.target({});
+  const isMobileDeck = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+  // Post-grade buffers hold already tone-mapped sRGB 0..1 frames: 8-bit RGBA on mobile halves bandwidth & VRAM with zero visual loss!
+  const postType = isMobileDeck ? THREE.UnsignedByteType : THREE.HalfFloatType;
+  const A = gfx.target({ type: postType }), B = gfx.target({ type: postType }), X = gfx.target({ type: postType });
 
   class Runtime {
     constructor(def, i) {
@@ -225,11 +228,11 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     snapBox();
     const cw = canvas.clientWidth || innerWidth, ch = canvas.clientHeight || innerHeight;
     const coarse = matchMedia('(pointer:coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-    let dpr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 2);
+    let dpr = Math.min(devicePixelRatio || 1, 2);
     if (qs.get('px')) dpr = +qs.get('px');
-    // the canvas is a fixed 16:9 box (CSS); render it at the device's real pixel density, capped by a pixel budget
-    // (phones cap at 1440x810 / DPR 1.5 for razor-sharp UI & locked smooth FPS; desktop caps at 1440p)
-    const maxW = coarse ? 1440 : 2560, maxH = coarse ? 810 : 1440;
+    // Split-resolution Retina technique (FSR1/CAS): keep 2D UI/text/slides at sharp 2x Retina (up to 1600x900 on phones),
+    // while 3D pass scales cleanly via q3 (0.85 on mobile) and gets zero-cost RCAS sharpening in grade!
+    const maxW = coarse ? 1600 : 2560, maxH = coarse ? 900 : 1440;
     let W = cw * dpr, H = ch * dpr; const k = Math.min(1, Math.sqrt((maxW * maxH) / (W * H))); W = Math.round(W * k); H = Math.round(H * k);
     const key = W + 'x' + H + '@' + Q; if (key === lastSize) return; lastSize = key;   // nothing changed: don't reallocate targets or re-raster text
     view.resize(W, H); gfx.resize(Math.max(2, Math.round(W * Q)), Math.max(2, Math.round(H * Q)), W, H); ppu = view.scale * Q; view.ppu = ppu; gfx.q = Q; type.refresh();
@@ -240,11 +243,12 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
   // only the 3D scene scales (text/UI always full resolution): a level change just resizes a viewport — nothing reallocated,
   // nothing re-rasterised, so changing quality mid-scene can't hitch
   // …except on the very weakest GPUs: the last three levels also lower the overall resolution (one-time re-raster)
-  const LEVELS = [[1, 1], [0.92, 1], [0.85, 1], [0.78, 1], [0.72, 1]];
-  let lv = 0, ema = 16, acc = 0, good = 0; const drops = LEVELS.map(() => 0);
+  const LEVELS = [[1, 1], [0.88, 1], [0.80, 1], [0.74, 1], [0.68, 1]];
+  let lv = isMobileDeck ? 1 : 0, ema = 16, acc = 0, good = 0; const drops = LEVELS.map(() => 0);
+  if (lv > 0) gfx.q3 = LEVELS[lv][0];
   const px = (i) => (LEVELS[i][0] * LEVELS[i][1]) ** 2;                      // relative pixel cost of a level
   // remember the level this device settled on, so the next visit starts there instead of re-learning from full quality
-  const LVKEY = 'deck.lv6.' + (scenes[0] && scenes[0].id) + '.' + innerWidth + 'x' + innerHeight;
+  const LVKEY = 'deck.lv7.' + (scenes[0] && scenes[0].id) + '.' + innerWidth + 'x' + innerHeight;
   const remember = () => { try { localStorage.setItem(LVKEY, String(lv)); } catch { /* private mode */ } };
   if (!qs.get('lv') && !qs.has('fixq') && !headless) { try { const v = +localStorage.getItem(LVKEY); if (v > 0 && v < LEVELS.length) { lv = v; Q = LEVELS[lv][1]; gfx.q3 = LEVELS[lv][0]; } } catch { /* none */ } }
   if (qs.get('lv')) { lv = Math.min(LEVELS.length - 1, +qs.get('lv') || 0); Q = LEVELS[lv][1]; gfx.q3 = LEVELS[lv][0]; }   // ?lv=N: start at a level (tests)

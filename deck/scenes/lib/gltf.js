@@ -279,6 +279,7 @@ export function loadGLB(key, {
           }
         }
       });
+      gltf.scene.updateMatrixWorld(true);
       const box = new THREE.Box3().setFromObject(gltf.scene);
       const size = new THREE.Vector3();
       const center = new THREE.Vector3();
@@ -298,4 +299,125 @@ export function loadGLB(key, {
     });
   }
   return { group: grp, ready: true };
+}
+
+/**
+ * Render N repeated copies of an embedded `.glb` using GPU `THREE.InstancedMesh` (one draw call per sub-mesh
+ * across ALL placements instead of N × sub-meshes). Crucial for staying under the mobile <100 draw-call 60 FPS budget.
+ */
+export function mountInstancedGLB(key, placements, {
+  h = 1.72, centerXZ = true, castShadow = false, envMapIntensity = 1.0,
+} = {}) {
+  const grp = new THREE.Group();
+  if (!placements || !placements.length) return { group: grp, updateAll: () => {} };
+
+  const hasCached = modelCache.has(key);
+  const hasPending = pendingCache.has(key);
+  const uri = typeof window !== 'undefined' && window.__ASSETS && window.__ASSETS[key];
+  if (!hasCached && !hasPending && !uri) return { group: grp, updateAll: () => {} };
+
+  let instMeshes = [];
+  let cachedEntry = null;
+  const _mPlace = new THREE.Matrix4();
+  const _mNorm = new THREE.Matrix4();
+  const _mFinal = new THREE.Matrix4();
+  const _pos = new THREE.Vector3();
+  const _quat = new THREE.Quaternion();
+  const _euler = new THREE.Euler();
+  const _scl = new THREE.Vector3(1, 1, 1);
+
+  const applyMatrices = (list) => {
+    if (!cachedEntry || !instMeshes.length) return;
+    const { box, size, center } = cachedEntry;
+    const s = size.y > 1e-4 ? h / size.y : 1;
+    _mNorm.makeTranslation(centerXZ ? -center.x * s : 0, -box.min.y * s, centerXZ ? -center.z * s : 0);
+    _mNorm.multiply(new THREE.Matrix4().makeScale(s, s, s));
+
+    for (let pi = 0; pi < list.length; pi++) {
+      const p = list[pi];
+      _pos.set(p.x || 0, p.y || 0, p.z || 0);
+      _euler.set(p.rx || 0, p.ry || 0, p.rz || 0);
+      _quat.setFromEuler(_euler);
+      _mPlace.compose(_pos, _quat, _scl);
+      for (const item of instMeshes) {
+        _mFinal.copy(_mPlace).multiply(_mNorm).multiply(item.localMatrix);
+        item.mesh.setMatrixAt(pi, _mFinal);
+      }
+    }
+    for (const item of instMeshes) {
+      item.mesh.instanceMatrix.needsUpdate = true;
+    }
+  };
+
+  const buildInstances = (entry) => {
+    cachedEntry = entry;
+    entry.scene.updateMatrixWorld(true);
+    const doCast = castShadow && !IS_MOBILE;
+    instMeshes = [];
+    entry.scene.traverse((node) => {
+      if (!node.isMesh || !node.geometry) return;
+      const srcMat = node.material;
+      let mat = srcMat;
+      if (Array.isArray(srcMat)) {
+        mat = srcMat.map((m) => {
+          const c = m.clone();
+          if ('envMapIntensity' in c) c.envMapIntensity = envMapIntensity;
+          return c;
+        });
+      } else if (srcMat) {
+        mat = srcMat.clone();
+        if ('envMapIntensity' in mat) mat.envMapIntensity = envMapIntensity;
+      }
+      const im = new THREE.InstancedMesh(node.geometry, mat, placements.length);
+      im.castShadow = doCast;
+      im.receiveShadow = true;
+      im.frustumCulled = false; // Bounding sphere covers all bays along the 48m street
+      grp.add(im);
+      instMeshes.push({ mesh: im, localMatrix: node.matrixWorld.clone() });
+    });
+    applyMatrices(placements);
+  };
+
+  if (hasCached) {
+    buildInstances(modelCache.get(key));
+  } else if (hasPending) {
+    pendingCache.get(key).push(buildInstances);
+  } else {
+    const waiters = [buildInstances];
+    pendingCache.set(key, waiters);
+    const buf = dataUriToArrayBuffer(uri);
+    loader.parse(buf, '', (gltf) => {
+      const aniso = IS_MOBILE ? 2 : 8;
+      gltf.scene.traverse((node) => {
+        if (node.isMesh && node.material) {
+          const mats = Array.isArray(node.material) ? node.material : [node.material];
+          for (const m of mats) {
+            if (m.aoMap && 'aoMapIntensity' in m) m.aoMapIntensity = 1.15;
+            if (IS_MOBILE && 'clearcoat' in m) m.clearcoat = 0;
+            for (const tk of ['map', 'normalMap', 'roughnessMap']) {
+              if (m[tk]) m[tk].anisotropy = aniso;
+            }
+          }
+        }
+      });
+      gltf.scene.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      const entry = { scene: gltf.scene, box, size, center };
+      modelCache.set(key, entry);
+      pendingCache.delete(key);
+      if (typeof window !== 'undefined' && window.__ASSETS && window.__ASSETS[key]) {
+        delete window.__ASSETS[key];
+      }
+      for (const fn of waiters) fn(entry);
+    }, (err) => {
+      pendingCache.delete(key);
+      console.error(`[mountInstancedGLB] failed to parse "${key}":`, err);
+    });
+  }
+
+  return { group: grp, updateAll: applyMatrices };
 }

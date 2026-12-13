@@ -91,15 +91,28 @@ export function createGfx(canvas, { headless = false } = {}) {
     void main(){ vec3 c=vec3(0); for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ float w=(x==0?2.:1.)*(y==0?2.:1.); c+=w*texture(tA,vUv+vec2(x,y)*uPx).rgb; } o=vec4(texture(tB,vUv).rgb+c/16.*uR,1.); }`,
     { tA: null, tB: null, uPx: new THREE.Vector2(), uR: 1 });
   const grade = g.pass(COLOR + HASH + `
-    uniform sampler2D tA,tB; uniform vec2 uSS; uniform float uExp,uBloom,uTone,uCon,uSat,uVig,uGrain,uCA,uHal,uFade,uWarm; uniform vec3 uLift,uGain,uFadeC;
+    uniform sampler2D tA,tB; uniform vec2 uSS,uPx; uniform float uExp,uBloom,uTone,uCon,uSat,uVig,uGrain,uCA,uHal,uFade,uWarm,uSharp; uniform vec3 uLift,uGain,uFadeC;
     vec3 agx(vec3 v){ const mat3 M=mat3(.842479062253094,.0423282422610123,.0423756549057051,.0784335999999992,.878468636469772,.0784336,.0792237451477643,.0791661274605434,.879142973793104);
       v=M*v; v=clamp(log2(max(v,1e-10)),-12.47393,4.026069); v=(v+12.47393)/(4.026069+12.47393);
       vec3 x2=v*v,x4=x2*x2; v=15.5*x4*x2-40.14*x4*v+31.96*x4-6.868*x2*v+.4298*x2+.1191*v-.00232;
       const mat3 I=mat3(1.19687900512017,-.0528968517574562,-.0529716355144438,-.0980208811401368,1.15190312990417,-.0980434501171241,-.0990297440797205,-.0989611768448433,1.15107367264116);
       return pow(max(I*v,0.),vec3(2.2)); }
     vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-    void main(){ vec2 d=vUv-.5; vec3 c;
-      if(uCA>0.){ vec2 k=d*dot(d,d)*uCA; c=vec3(texture(tA,(vUv-k)*uSS).r,texture(tA,vUv*uSS).g,texture(tA,(vUv+k)*uSS).b); } else c=texture(tA,vUv*uSS).rgb;
+    void main(){ vec2 d=vUv-.5; vec2 uvC=vUv*uSS; vec3 c;
+      if(uCA>0.){ vec2 k=d*dot(d,d)*uCA; c=vec3(texture(tA,(vUv-k)*uSS).r,texture(tA,uvC).g,texture(tA,(vUv+k)*uSS).b); } else c=texture(tA,uvC).rgb;
+      if(uSharp>.001){
+        vec2 uvMax=uSS-uPx*.5;
+        vec3 n=clamp(texture(tA,min(uvC+vec2(0.,-uPx.y),uvMax)).rgb,0.,12.);
+        vec3 s=clamp(texture(tA,min(uvC+vec2(0., uPx.y),uvMax)).rgb,0.,12.);
+        vec3 w=clamp(texture(tA,min(uvC+vec2(-uPx.x,0.),uvMax)).rgb,0.,12.);
+        vec3 e=clamp(texture(tA,min(uvC+vec2( uPx.x,0.),uvMax)).rgb,0.,12.);
+        vec3 cc=clamp(c,0.,12.);
+        vec3 mn=min(min(min(n,s),min(w,e)),cc);
+        vec3 mx=max(max(max(n,s),max(w,e)),cc);
+        vec3 amp=sqrt(clamp(min(mn,2.-mx)/max(mx,vec3(1e-4)),0.,1.));
+        vec3 wt=amp*(-.155*uSharp);
+        c=max((cc+(n+s+w+e)*wt)/(1.+4.*wt),0.);
+      }
       c=max(c,0.); vec3 b=texture(tB,vUv).rgb; c+=b*uBloom*vec3(1.+uHal*.35,1.,1.-uHal*.35); c*=uExp;
       c*=mix(vec3(1.),vec3(1.06,1.,.92),uWarm);
       if(uTone>1.5) c=aces(c); else if(uTone>.5) c=agx(c); else c=clamp(c,0.,1.);
@@ -107,7 +120,7 @@ export function createGfx(canvas, { headless = false } = {}) {
       c*=1.-uVig*smoothstep(.25,1.05,length(d*vec2(uRes.x/uRes.y,1.)*1.1)); c=mix(c,uFadeC,uFade);
       if(uGrain>0.){ float n=hash13(vec3(gl_FragCoord.xy,fract(uTime*7.3)*97.)); c+=(n-.5)*uGrain*(1.-abs(luma(c)-.5)); }
       o=vec4(clamp(c,0.,1.),1.); }`,
-    { tA: null, tB: null, uSS: new THREE.Vector2(1, 1), uExp: 1, uBloom: 0, uTone: 1, uCon: 1, uSat: 1, uVig: 0, uGrain: 0, uCA: 0, uHal: 0, uFade: 0, uWarm: 0, uLift: new THREE.Vector3(), uGain: new THREE.Vector3(1, 1, 1), uFadeC: new THREE.Vector3() });
+    { tA: null, tB: null, uSS: new THREE.Vector2(1, 1), uPx: new THREE.Vector2(1 / 1280, 1 / 720), uExp: 1, uBloom: 0, uTone: 1, uCon: 1, uSat: 1, uVig: 0, uGrain: 0, uCA: 0, uHal: 0, uFade: 0, uWarm: 0, uSharp: 0, uLift: new THREE.Vector3(), uGain: new THREE.Vector3(1, 1, 1), uFadeC: new THREE.Vector3() });
   const black = up[LV - 1];
 
   // look: { exposure, bloom, threshold, knee, radius, tone:'agx'|'aces'|'none', contrast, saturation, vignette, grain, ca, halation, lift, gain, fade, fadeColor, warm, time }
@@ -121,9 +134,12 @@ export function createGfx(canvas, { headless = false } = {}) {
       for (let i = LV - 2; i >= 0; i--) { uP.u.tA.value = u.texture; uP.u.tB.value = down[i].texture; uP.u.uPx.value.set(1 / u.width, 1 / u.height); uP.u.uR.value = radius; uP.render(up[i]); u = up[i]; }
     }
     const G = grade.u;
-    G.tA.value = src.texture; if (src._vs) G.uSS.value.set(...src._vs); else G.uSS.value.set(1, 1); G.tB.value = bloom > 0 && !g.lite ? up[0].texture : black.texture; G.uExp.value = exposure; G.uBloom.value = bloom / LV * 1.6;
+    G.tA.value = src.texture; if (src._vs) G.uSS.value.set(...src._vs); else G.uSS.value.set(1, 1); G.uPx.value.set(1 / src.width, 1 / src.height);
+    G.tB.value = bloom > 0 && !g.lite ? up[0].texture : black.texture; G.uExp.value = exposure; G.uBloom.value = bloom / LV * 1.6;
+    // AMD FidelityFX-style RCAS sharpening in existing grade pass (zero extra FBO): restores razor-sharp detail on 3D pass
+    G.uSharp.value = isMobile ? 0.85 : 0.35;
     // Keep subtle film grain on mobile too (0.65x) so dark night frames never look flat/muddy
-    G.uTone.value = tone === 'aces' ? 2 : tone === 'agx' ? 1 : 0; G.uCon.value = contrast; G.uSat.value = saturation; G.uVig.value = vignette; G.uGrain.value = g.still ? 0 : (isMobile ? grain * 0.65 : grain);
+    G.uTone.value = tone === 'aces' ? 2 : tone === 'agx' ? 1 : 0; G.uCon.value = contrast; G.uSat.value = saturation; G.uVig.value = vignette; G.uGrain.value = g.still ? 0 : (isMobile ? grain * 0.55 : grain);
     G.uCA.value = ca; G.uHal.value = halation; G.uLift.value.set(...lift); G.uGain.value.set(...gain); G.uFade.value = fade; G.uFadeC.value.set(...fadeColor); G.uWarm.value = warm; G.uTime.value = time;
     grade.render(dst);
   };
