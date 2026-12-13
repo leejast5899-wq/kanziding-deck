@@ -40,8 +40,8 @@
     }
   },
   "music": {
-    "level": 0.58,
-    "stingerLevel": 0.65,
+    "level": 0.72,
+    "stingerLevel": 0.78,
     "loops": {
       "prologue": "arena",
       "history": "daily",

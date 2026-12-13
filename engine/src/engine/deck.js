@@ -227,9 +227,10 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     const coarse = matchMedia('(pointer:coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
     let dpr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 3);
     if (qs.get('px')) dpr = +qs.get('px');
-    // the canvas is a fixed 16:9 box (CSS); render it at the device's real pixel density, capped by a pixel budget (phones ~720p,
-    // desktop 4K — a weaker GPU is handled by the adaptive 3D scale, which keeps text and UI at full resolution)
-    let W = cw * dpr, H = ch * dpr; const k = Math.min(1, Math.sqrt((coarse ? 1280 * 720 : 3840 * 2160) / (W * H))); W = Math.round(W * k); H = Math.round(H * k);
+    // the canvas is a fixed 16:9 box (CSS); render it at the device's real pixel density, capped by a pixel budget
+    // (phones cap at 1080p / DPR 2 so text & 3D stay crisp without GPU overload; desktop caps at 4K)
+    const maxW = coarse ? 1920 : 3840, maxH = coarse ? 1080 : 2160;
+    let W = cw * dpr, H = ch * dpr; const k = Math.min(1, Math.sqrt((maxW * maxH) / (W * H))); W = Math.round(W * k); H = Math.round(H * k);
     const key = W + 'x' + H + '@' + Q; if (key === lastSize) return; lastSize = key;   // nothing changed: don't reallocate targets or re-raster text
     view.resize(W, H); gfx.resize(Math.max(2, Math.round(W * Q)), Math.max(2, Math.round(H * Q)), W, H); ppu = view.scale * Q; view.ppu = ppu; gfx.q = Q; type.refresh();
     for (const r of R) if (r.ready && r.inst.resize) r.inst.resize();

@@ -1,8 +1,8 @@
 {
   "level": {
-    "amb": 0.24,
-    "sfx": 0.46,
-    "cue": 0.62
+    "amb": 0.36,
+    "sfx": 0.68,
+    "cue": 0.85
   },
   "scenes": {
     "prologue": {

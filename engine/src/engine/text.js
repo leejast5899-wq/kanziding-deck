@@ -165,7 +165,7 @@ export function createType(getPpu) {
     show(p, { style = 'rise', q = 0, stagger = 0.5, by = 'glyph', seed = 1, blur = 0 } = {}) {
       const N = by === 'word' ? this.words : by === 'line' ? this.lines.length : this.n;
       if (p <= 0 || q >= 1) { this.mesh.visible = false; return this; }
-      return this.animate((g, d) => {
+      const anim = (g, d) => {
         const idx = by === 'word' ? g.word : by === 'line' ? g.line : g.n, off = N > 1 ? idx / (N - 1) * stagger : 0;
         const v = clamp((p - off) / (1 - stagger)), m = clamp((q - off) / (1 - stagger)), a = E.out4(v), b = E.in3(m);
         if (style === 'rise') { d.dy = (1 - a) * g.size * 1.1 - b * g.size * 1.1; d.clip = 1; d.alpha = v > 0 ? 1 - b * 0.2 : 0; if (blur) d.blur = (1 - a) * blur; }
@@ -175,7 +175,9 @@ export function createType(getPpu) {
         else if (style === 'scatter') { const h = Math.sin((g.n + seed * 17) * 127.1) * 43758.5; const an = (h - Math.floor(h)) * 6.283, R = (1 - a) * (220 + 400 * ((g.n * 7 + seed) % 5) / 5) + b * 500; d.dx = Math.cos(an) * R; d.dy = Math.sin(an) * R; d.rot = (1 - a + b) * ((g.n % 7) / 7 - 0.5) * 4; d.alpha = E.out2(v * 2) * (1 - b); d.blur = (1 - a) * 8; }
         else if (style === 'track') { d.dx = (g.cx - this.box.x - this.box.w / 2) * ((1 - a) * 0.3 + b * 0.4); d.alpha = E.out2(v) * (1 - b); d.blur = (1 - a + b) * 6; }
         else if (style === 'drop') { const y = E.outBack(v, 1.8); d.dy = (1 - y) * -g.size * 0.9 + b * g.size; d.rot = (1 - y) * (((g.n * 13 + seed) % 9) / 9 - 0.5) * 0.8; d.alpha = E.out2(v * 2) * (1 - b); }
-      });
+      };
+      this._fn = anim;
+      return this.animate(anim);
     }
     // place this block in a 3D world; units: world units per logical px
     in3D(s = 0.01, { gain = 1, depthTest = true, linear = true } = {}) {
