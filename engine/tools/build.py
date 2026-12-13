@@ -71,11 +71,19 @@ for f in all_files:
     if key.startswith('cast_') and ('maquette_' + key[5:]) in all_keys: continue
     assets[key] = 'data:' + MIME[f.suffix.lower()] + ';base64,' + base64.b64encode(f.read_bytes()).decode()
 fonts_js += 'window.__ASSETS={' + ','.join(f'"{k}":"{v}"' for k, v in assets.items()) + '};'
-# recorded music: deck/audio/*.ogg → window.__AUDIO = {key: base64}. Its own <script> AFTER the film's code, so the
+# recorded music: deck/audio/*.mp3 (preferred for Safari/iOS/universal playback) or *.ogg → window.__AUDIO = {key: base64}. Its own <script> AFTER the film's code, so the
 # loader shows before the browser parses ~9 MB of base64; the audio engine reads it lazily (after the first click).
 AUDIO_DIR = DECK / 'audio'
 skip = set((meta.get('music') or {}).get('exclude', []))   # e.g. a title-card loop: nothing can play before the first click
-audio = {f.stem: base64.b64encode(f.read_bytes()).decode() for f in (sorted(AUDIO_DIR.glob('*.ogg')) if AUDIO_DIR.exists() else []) if f.stem not in skip}
+audio_files = {}
+if AUDIO_DIR.exists():
+    for f in sorted(AUDIO_DIR.glob('*.ogg')):
+        if f.stem not in skip:
+            audio_files[f.stem] = f
+    for f in sorted(AUDIO_DIR.glob('*.mp3')):
+        if f.stem not in skip:
+            audio_files[f.stem] = f
+audio = {k: base64.b64encode(audio_files[k].read_bytes()).decode() for k in sorted(audio_files)}
 audio_js = 'window.__AUDIO={' + ','.join(f'"{k}":"{v}"' for k, v in audio.items()) + '};' if audio else ''
 # deck/audio/sfx.json: ambience beds + one-shot pools + fixed cues (see engine/src/audio/ambience.js)
 if (AUDIO_DIR / 'sfx.json').exists(): audio_js += 'window.__SFX=' + json.dumps(json.loads((AUDIO_DIR / 'sfx.json').read_text(encoding='utf-8')), ensure_ascii=False) + ';'

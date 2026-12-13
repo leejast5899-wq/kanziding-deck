@@ -68,8 +68,11 @@ export async function boot({ scenes, transitions, audio }) {
     await new Promise((res) => {
       // on phones the first tap also goes fullscreen and asks for landscape (Android honours it; iOS ignores it quietly)
       const immerse = () => { if (!touch) return; const de = document.documentElement; try { const p = de.requestFullscreen && de.requestFullscreen({ navigationUI: 'hide' }); p && p.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {}); } catch { /* not supported */ } };
-      let done = false; const go = (e) => { if (done) return; done = true; if (e && e.type === 'pointerdown') immerse(); removeEventListener('keydown', go); try { deck.audio.unlock(); } catch { /* no audio */ } res(); };
-      load.addEventListener('pointerdown', (e) => { e.stopPropagation(); go(e); }); addEventListener('keydown', go);
+      let done = false; const go = (e) => { try { deck.audio.unlock(); } catch { /* no audio */ } if (done) return; done = true; if (e && (e.type === 'pointerdown' || e.type === 'click')) immerse(); removeEventListener('keydown', go); res(); };
+      load.addEventListener('pointerdown', (e) => { e.stopPropagation(); go(e); });
+      load.addEventListener('click', (e) => { e.stopPropagation(); go(e); });
+      load.addEventListener('touchend', (e) => { e.stopPropagation(); go(e); });
+      addEventListener('keydown', go);
       if (qs.has('title')) { /* hold on the title card (stills, posters) */ } else if (navigator.webdriver || qs.has('quick')) go(); else if (qs.has('auto')) setTimeout(go, 2600);
     });
   }
@@ -86,6 +89,10 @@ export async function boot({ scenes, transitions, audio }) {
   const m = /^#([a-z0-9]+)(?:-(\d+))?$/.exec(location.hash || '');
   const id = m && scenes.some((s) => s.id === m[1]) ? m[1] : scenes[0].id;
   await deck.start(id, m && m[2] ? +m[2] - 1 : 0);
+  if (!qs.has('headless')) {
+    const unlockNext = () => { try { if (!deck.audio.running()) deck.audio.unlock(); } catch { /* no audio */ } };
+    for (const evt of ['click', 'touchend', 'keydown']) document.addEventListener(evt, unlockNext, { passive: true, capture: true });
+  }
   if (!qs.has('headless')) { const hold = () => deck.freeze(document.body.classList.contains('upright')); addEventListener('resize', hold); addEventListener('rotate-sync', hold); hold(); }
   if (!qs.has('headless')) installUI(deck, scenes);
   // on desktop, prepare remaining scenes in background; on mobile, load on demand to prevent iOS Safari Jetsam RAM reload

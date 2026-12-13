@@ -167,7 +167,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
     if (rightSide) {
       const bayR = new THREE.Group();
       bayR.position.set(3.52, 0, bz);
-      const bR = loadGLB(keyR, { h: hModelR, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: !IS_MOBILE, envMapIntensity: daytime ? 0.88 : 0.72 });
+      const bR = loadGLB(keyR, { h: hModelR, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: false, envMapIntensity: daytime ? 0.88 : 0.72 });
       bayR.add(bR.group);
       attachBaySignboards(bayR, {
         isA,
@@ -205,7 +205,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
         lampCones.push({ cone, phase: i * 1.15, baseOp });
       }
       if (shuttersClosed || animatedShutters) {
-        const sh = loadGLB('hero_shutter_door', { h: 2.76, x: 6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: 0, centerXZ: true, castShadow: !IS_MOBILE, envMapIntensity: 0.90 });
+        const sh = loadGLB('hero_shutter_door', { h: 2.76, x: 6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: 0, centerXZ: true, castShadow: false, envMapIntensity: 0.90 });
         grp.add(sh.group);
         shutterWraps.push({ group: sh.group, closedY: 0.14, openY: 2.68 });
       }
@@ -215,7 +215,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
       const bayL = new THREE.Group();
       bayL.position.set(-3.52, 0, bz);
       bayL.rotation.y = Math.PI;
-      const bL = loadGLB(keyL, { h: hModelL, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: !IS_MOBILE, envMapIntensity: daytime ? 0.88 : 0.72 });
+      const bL = loadGLB(keyL, { h: hModelL, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: false, envMapIntensity: daytime ? 0.88 : 0.72 });
       bayL.add(bL.group);
       attachBaySignboards(bayL, {
         isA: !isA,
@@ -233,7 +233,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
         lampCones.push({ cone: coneL, phase: i * 1.15 + 0.7, baseOp });
       }
       if (shuttersClosed || animatedShutters) {
-        const shL = loadGLB('hero_shutter_door', { h: 2.76, x: -6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: Math.PI, centerXZ: true, castShadow: !IS_MOBILE, envMapIntensity: 0.90 });
+        const shL = loadGLB('hero_shutter_door', { h: 2.76, x: -6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: Math.PI, centerXZ: true, castShadow: false, envMapIntensity: 0.90 });
         grp.add(shL.group);
         shutterWraps.push({ group: shL.group, closedY: 0.14, openY: 2.68 });
       }
@@ -244,7 +244,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
     }
   }
 
-  // 2b. Practical Corridor Point Lights (5 on desktop; 2 strategic pools on mobile to keep PBR fragment cost ultra-low)
+  // 2b. Practical Corridor Point Lights (3 balanced pools on desktop; 2 strategic pools on mobile to keep PBR fragment cost ultra-low)
   if (lampsOn && !daytime) {
     const lightStops = IS_MOBILE
       ? [
@@ -252,11 +252,9 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
           { x: -4.5, y: 3.1, z: zStart - pitch * 4.5, col: '#b8e2ff', I: 4.8, d: 13.5, enable: leftSide },
         ]
       : [
-          { x: 4.5, y: 3.1, z: zStart - pitch * 1.0, col: '#ff8f2b', I: 5.5, d: 11.5, enable: rightSide },
-          { x: -4.5, y: 3.1, z: zStart - pitch * 2.5, col: '#b8e2ff', I: 4.2, d: 11.0, enable: leftSide },
-          { x: 4.5, y: 3.1, z: zStart - pitch * 4.2, col: '#ff9633', I: 6.2, d: 12.5, enable: rightSide },
-          { x: -4.5, y: 3.1, z: zStart - pitch * 5.8, col: '#ff8a24', I: 5.0, d: 11.5, enable: leftSide },
-          { x: 4.5, y: 3.1, z: zStart - pitch * 7.5, col: '#a8d8ff', I: 4.2, d: 11.5, enable: rightSide && effBays >= 8 },
+          { x: 4.5, y: 3.1, z: zStart - pitch * 1.4, col: '#ff8f2b', I: 6.2, d: 14.5, enable: rightSide },
+          { x: -4.5, y: 3.1, z: zStart - pitch * 3.8, col: '#b8e2ff', I: 5.0, d: 14.5, enable: leftSide },
+          { x: 4.5, y: 3.1, z: zStart - pitch * 6.2, col: '#ff9633', I: 6.0, d: 14.5, enable: rightSide && effBays >= 7 },
         ];
     for (const ls of lightStops) {
       if (!ls.enable) continue;
@@ -293,7 +291,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
       bayE.position.set(es.cx, 0, zEnd - 2.2);
       bayE.rotation.y = Math.PI / 2;
       const endB = loadGLB(es.isA ? 'hero_shophouse_3f_a' : 'hero_shophouse_3f_b', {
-        h: es.isA ? 10.39 : 9.98, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: !IS_MOBILE, envMapIntensity: 0.68,
+        h: es.isA ? 10.39 : 9.98, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: false, envMapIntensity: 0.68,
       });
       bayE.add(endB.group);
       attachBaySignboards(bayE, {

@@ -423,7 +423,24 @@ export function createAudio(opts = {}) {
       if (st.offline) return;
       if (!st.ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return; st.ctx = new C({ latencyHint: 'interactive' }); }
       ensure();
-      if (st.ctx.state !== 'running' && st.ctx.state !== 'closed') { const p = st.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+      try {
+        const b = st.ctx.createBuffer(1, 1, 22050);
+        const s = st.ctx.createBufferSource();
+        s.buffer = b;
+        s.connect(st.ctx.destination);
+        s.start(0);
+      } catch (e) { /* ignore silent unlock buffer error */ }
+      if (st.ctx.state !== 'running' && st.ctx.state !== 'closed') {
+        const p = st.ctx.resume();
+        if (p && p.then) {
+          p.then(safe(() => {
+            ensure();
+            if (st.scene && !st.started) { startBed(1.0); st.started = true; } else load();
+          }), () => {});
+        }
+      } else {
+        if (st.scene && !st.started) { startBed(1.0); st.started = true; } else load();
+      }
     }),
     mute: safe((on) => {
       st.muted = on === undefined ? !st.muted : !!on;

@@ -189,8 +189,8 @@ export function addPBRStageLights(scene, {
   const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
   const keyL = new THREE.DirectionalLight(key, keyI);
   keyL.position.set(...keyPos);
-  keyL.castShadow = true;
-  const smSize = IS_MOBILE ? 512 : 2048;
+  keyL.castShadow = !IS_MOBILE;
+  const smSize = 1024;
   keyL.shadow.mapSize.set(smSize, smSize);
   keyL.shadow.camera.left = -shadowExtent;
   keyL.shadow.camera.right = shadowExtent;
