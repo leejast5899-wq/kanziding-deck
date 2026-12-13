@@ -16,13 +16,14 @@ export const finale = {
     const bg = gfx.pass(`uniform sampler2D tA; uniform vec4 uView; uniform float uZ,uA,uT;
       void main(){ vec2 L=vec2(uView.x+vUv.x*uView.z, uView.y+(1.-vUv.y)*uView.w); vec2 q=L/vec2(1920.,1080.);
         vec2 c=vec2(.62,.44); vec2 u=(q-c)/uZ+c; vec3 a=texture(tA,vec2(u.x,1.-u.y)).rgb;
-        float l=dot(a,vec3(.3,.59,.11)); a=mix(vec3(l),a,.88)*vec3(1.02,.96,.94);
-        float veil=.54+.28*smoothstep(.42,.75,q.x)+.18*(1.-smoothstep(.0,.35,q.x))*smoothstep(.1,.6,q.y);
-        veil+=.24*(1.-smoothstep(.1,.5,q.x))*smoothstep(.38,.8,q.y);
-        veil+=.25*smoothstep(.55,1.1,length((q-vec2(.5))*vec2(1.3,1.)));
-        vec3 night=vec3(.043,.086,.173); a=mix(a,night,clamp(veil,0.,.92));
+        float l=dot(a,vec3(.3,.59,.11)); a=mix(vec3(l),a,.78)*vec3(1.0,.94,.90);
+        // Deep high-contrast documentary slate veil over left title/credit column & right 01-08 roadmap column
+        float leftCol=1.-smoothstep(.38,.56,q.x);
+        float rightCol=smoothstep(.48,.62,q.x);
+        float veil=.76+.12*max(leftCol,rightCol)+.08*smoothstep(.45,1.05,length((q-vec2(.5))*vec2(1.25,1.)));
+        vec3 night=vec3(.028,.055,.112); a=mix(a,night,clamp(veil,.74,.90));
         float g=fract(sin(dot(vUv*vec2(1920.,1080.)+uT,vec2(12.9898,78.233)))*43758.5453)-.5;
-        o=vec4(a*uA+g*.012,1.); }`,
+        o=vec4(a*uA+g*.010,1.); }`,
       { tA: art, uView: new THREE.Vector4(), uZ: 1.06, uA: 0, uT: 0 });
 
     const ov = st.ov, T = (str, o) => ov.add(ctx.text(str, { shadow: 0, valign: 'middle', order: 5, ...o }));

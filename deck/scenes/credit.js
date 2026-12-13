@@ -1,13 +1,12 @@
-// 04 credit — 黑金高反差單燈拍賣舞台（全黑劇場＋單道聚光＋Blender 雕塑碎冰魚箱＆紅白毛巾＋金色無紙契約光弧）
+// 04 credit — 孝一路 02:30 騎樓魚籃中央近距離慢推：毛巾蓋手無紙契約的信用重量 × 喊錯當場自賠 × 食魚轉型引路人
 import * as THREE from 'three';
 import { stage, E, clamp } from '@engine/scene.js';
 import { byId } from '../script.js';
 import { shell } from './lib/shell.js';
 import { rig } from './lib/kit.js';
 import { paperWorld, backdrop } from './lib/paper.js';
-import {
-  makeStandee, makeDioramaCard, makePaperSlate, makeSoftSpot, makePulseRings, makeDust,
-} from './lib/kanziding.js';
+import { makeStandee, makeSoftSpot, makePulseRings, makeDust, makeRain } from './lib/kanziding.js';
+import { buildXiaoFirstRoad1to1 } from './lib/kanziding_street.js';
 import { loadGLB, addPBRStageLights } from './lib/gltf.js';
 
 const S = byId('credit');
@@ -16,115 +15,97 @@ export const credit = {
   id: S.id, title: S.title, enterWith: S.enterWith, bed: S.bed, beats: S.beats, notes: S.notes,
   create(ctx) {
     const st = stage(ctx, {
-      sky: null, fov: 33, near: 0.05, far: 300,
-      look: { exposure: 0.96, bloom: 0.46, threshold: 0.92, knee: 0.55, contrast: 1.18, saturation: 1.06, vignette: 0.62, grain: 0.036 },
+      sky: null, fov: 33, near: 0.05, far: 260,
+      look: { exposure: 1.04, bloom: 0.56, threshold: 0.88, knee: 0.55, contrast: 1.16, saturation: 1.07, vignette: 0.52, grain: 0.036 },
     });
     const { scene, cam } = st;
     const W = paperWorld(scene, {
-      key: '#ffd18a', keyDir: [0.1, 0.96, 0.25], keyI: 1.7,
-      sky: '#0c1018', ground: '#040508', hemiI: 0.20,
-      fog: '#040508', density: 0.032,
-      lamp: '#ffae42', lampI: 2.6, lampR: 6.5, lampP: [0, 3.2, 0],
+      key: '#ffc980', keyDir: [0.22, 0.88, 0.42], keyI: 1.4,
+      sky: '#0c1628', ground: '#040812', hemiI: 0.22,
+      fog: '#040812', density: 0.026,
+      lamp: '#ff962e', lampI: 3.6, lampR: 9.0, lampP: [2.2, 3.1, 0.1],
     });
     const lights = addPBRStageLights(scene, {
-      ctx, envMode: 'noir', envI: 0.65,
-      sky: '#223048', ground: '#080604', hemiI: 0.55,
-      key: '#ffd89e', keyI: 1.9, keyPos: [1.5, 5.5, 2.5],
-      rim: '#58c0e6', rimI: 1.5, rimPos: [-3.2, 2.8, -2.5],
-      spot: '#ffae42', spotI: 2.4, spotPos: [0, 3.2, 0.2], spotDist: 9,
+      ctx, envMode: 'noir', envI: 0.62,
+      sky: '#182b48', ground: '#04070d', hemiI: 0.26,
+      key: '#ffd294', keyI: 2.1, keyPos: [-1.8, 5.8, 3.8],
+      rim: '#48b4e6', rimI: 1.45, rimPos: [-3.5, 3.0, -3.2],
+      spot: '#ff9836', spotI: 5.4, spotPos: [2.3, 2.95, 0.25], spotDist: 10,
+      shadowExtent: 9, shadowFar: 26,
     });
-    scene.add(backdrop(W, { top: '#020306', mid: '#06080f', bottom: '#0e0a08', horizon: 0.12 }));
+    scene.add(backdrop(W, { top: '#02040a', mid: '#040812', bottom: '#0a1426', horizon: 0.14 }));
 
-    // Obsidian black theater stage floor with concentric gold auction rings
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(14, 64),
-      new THREE.MeshStandardMaterial({ color: '#07090f', roughness: 0.28, metalness: 0.55 })
-    );
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+    // Full 1:1 Xiao 1st Road enveloping the midnight auction circle
+    const street = buildXiaoFirstRoad1to1(scene, ctx, W, {
+      zStart: 12.0, bays: 8, daytime: false,
+      leftSide: true, rightSide: true, endClosure: true, cables: true, lampsOn: true,
+      parkedBlueTruck: { x: -2.08, z: -4.4, ry: 0.06 },
+      parkedReeferTruck: { x: 2.02, z: -10.2, ry: Math.PI },
+      hazardLights: true,
+      scaleSpots: [-1.45],
+      roadSignBay: -1,
+    });
 
-    for (const [r0, r1, col, op] of [
-      [1.35, 1.39, '#ffae42', 0.82],
-      [2.55, 2.58, '#e8c98a', 0.35],
-      [3.95, 3.97, '#58c0e6', 0.22],
-    ]) {
-      const ring = new THREE.Mesh(
-        new THREE.RingGeometry(r0, r1, 72),
-        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op, side: THREE.DoubleSide })
-      );
-      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.008; scene.add(ring);
-    }
-
-    // Single dramatic overhead halogen pendant & volumetric light cone
-    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 2.4, 8), new THREE.MeshBasicMaterial({ color: '#1b1d22' }));
-    cord.position.set(0, 4.4, 0); scene.add(cord);
-    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.26, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#26201c', roughness: 0.4, metalness: 0.7, side: THREE.DoubleSide }));
-    shade.position.set(0, 3.2, 0); scene.add(shade);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshBasicMaterial({ color: '#fff3c4' }));
-    bulb.position.set(0, 3.12, 0); scene.add(bulb);
-    const heroSpot = makeSoftSpot(W, { color: '#ffae42', opacity: 0.22, r: 2.1, h: 3.4, pos: [0, 1.62, 0] });
+    // Subtle overhead warm halogen rim cone positioned slightly behind/above so it NEVER fogs the auctioneer's face
+    const heroSpot = makeSoftSpot(W, { color: '#ff9d3b', opacity: 0.085, r: 1.55, h: 3.1, pos: [2.45, 2.15, -0.45] });
     scene.add(heroSpot.mesh);
 
-    // Centerpiece: Polished Blender fish crate with physically grounded draped towel (zero floating!)
-    const crateGLB = loadGLB('hero_auction_crate', { h: 0.72, x: 0, y: 0, z: 0.05, ry: 0.22, envMapIntensity: 0.95 });
-    const clutterSide = loadGLB('hero_market_clutter', { h: 0.84, x: -2.75, y: 0, z: -1.45, ry: 0.55, envMapIntensity: 0.85 });
+    // Centerpiece: wet crushed-ice 現流仔 styrofoam box with draped red-and-white auction towel + clutter
+    const crateGLB = loadGLB('hero_auction_crate', { h: 0.74, x: 2.25, y: 0, z: 0.20, ry: -0.24, envMapIntensity: 1.15 });
+    const clutterSide = loadGLB('hero_market_clutter', { h: 0.88, x: 4.55, y: 0.14, z: -1.85, ry: -0.35, envMapIntensity: 0.95 });
     scene.add(crateGLB.group, clutterSide.group);
 
-    // Plan A 1:35 Architectural Maquettes facing across the fish crate (cleanly framed inside 16:9!)
-    const auctioneer = makeStandee(ctx, 'cast_auctioneer', { h: 1.76, x: 1.18, y: 0, z: 0.16, ry: -0.78 });
-    const buyer = makeStandee(ctx, 'cast_buyer', { h: 1.74, x: -1.18, y: 0, z: 0.16, ry: 0.78 });
-    const guide = makeStandee(ctx, 'cast_guide', { h: 1.68, x: 3.45, y: 0, z: -1.65, ry: -0.52 });
+    // Intimate bidding circle right under the warm brick colonnade (oriented within ±50° best-lit camera angles)
+    const auctioneer = makeStandee(ctx, 'cast_auctioneer', { h: 1.78, x: 3.35, y: 0.14, z: -0.15, ry: -0.68 });
+    const buyer = makeStandee(ctx, 'cast_buyer', { h: 1.75, x: 1.10, y: 0, z: -0.05, ry: 0.56 });
+    const apprentice = makeStandee(ctx, 'cast_apprentice', { h: 1.72, x: 3.52, y: 0.14, z: -1.55, ry: -0.52 });
+    const guide = makeStandee(ctx, 'cast_guide', { h: 1.68, x: 0.35, y: 0, z: -2.25, ry: 0.32 });
     guide.group.visible = false;
-    scene.add(auctioneer.group, buyer.group, guide.group);
+    scene.add(auctioneer.group, buyer.group, apprentice.group, guide.group);
 
-    // Subtle low golden "Unwritten Credit Arc" curving right above the fish crate (never slashes across background poster!)
+    // Subtle glowing "Unwritten Credit Arc" linking auctioneer hand and buyer across the draped towel
     const arcCurve = new THREE.QuadraticBezierCurve3(
-      new THREE.Vector3(-0.92, 0.92, 0.12),
-      new THREE.Vector3(0, 1.24, 0.12),
-      new THREE.Vector3(0.92, 0.92, 0.12)
+      new THREE.Vector3(1.55, 0.96, 0.32),
+      new THREE.Vector3(2.25, 1.32, 0.14),
+      new THREE.Vector3(3.05, 1.05, -0.04)
     );
     const arcMat = new THREE.MeshBasicMaterial({ color: '#FF9233', transparent: true, opacity: 0 });
-    const creditArc = new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 40, 0.011, 8, false), arcMat);
-    scene.add(creditArc);
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(arcCurve, 40, 0.012, 8, false), arcMat));
 
-    // Glowing hero close-up diorama card lifted cleanly behind the stage (visual subtraction: removed cluttered floating sl0/sl1/sl2!)
-    const cardBid = makeDioramaCard(ctx, W, 'card_towel_bid', {
-      h: 1.62, title: '毛巾蓋手・無紙契約的信用重量', sub: '三秒看魚鰓定價，喊錯價當場自賠', accent: '#FF9233',
-    });
-    cardBid.group.position.set(0, 2.28, -2.95); scene.add(cardBid.group);
+    const rings = makePulseRings(scene, { pos: [2.25, 0.02, 0.20], color: '#FF9233', count: 3, maxR: 2.0 });
+    const rain = makeRain(scene, { count: 95, area: [10, 7, 15], color: '#cbe4f8', opacity: 0.12 });
+    const dust = makeDust(scene, { color: '#F7F3E8', color2: '#FF9233', count: 80 });
 
-    const rings = makePulseRings(scene, { pos: [0, 0.015, 0.05], color: '#FF9233', count: 3, maxR: 2.3 });
-    const dust = makeDust(scene, { color: '#F7F3E8', color2: '#FF9233', count: 85 });
-
+    // Slow intimate push-in from street mid-shot toward draped-towel finger bidding & eye-contact credit (generous headroom!)
     const camRig = rig(cam, [
-      { p: [0.0, 1.68, 4.95], t: [0.0, 1.12, -0.15], fov: 35 },
-      { p: [-0.35, 1.62, 4.05], t: [0.0, 1.15, -0.15], fov: 33, ease: 2.4 },
-      { p: [1.15, 1.82, 4.45], t: [1.35, 1.32, -1.0], fov: 34, ease: 2.2 },
+      { p: [0.35, 1.72, 4.75], t: [2.25, 1.15, 0.05], fov: 35 },
+      { p: [0.68, 1.66, 3.78], t: [2.25, 1.24, 0.08], fov: 34, ease: 4.5 },
+      { p: [-0.25, 1.74, 3.45], t: [1.55, 1.26, -0.75], fov: 33, ease: 2.4 },
     ], {
-      drift(s, P) { P.x += Math.sin(s.t * 0.20) * 0.10; P.y += Math.cos(s.t * 0.16) * 0.03; },
+      drift(s, P) { P.x += Math.sin(s.t * 0.20) * 0.05; P.y += Math.cos(s.t * 0.16) * 0.02; },
     });
 
     const sh = shell(ctx, st, 'credit', { scrimStrength: 0.44 });
     return {
       update(s) {
         W.tick(s, cam);
+        street.update(s.t);
+        rain.update(s.t);
         if (dust.U) dust.U.uT.value = s.t;
 
-        crateGLB.group.rotation.y = 0.22 + Math.sin(s.t * 0.36) * 0.20;
-        heroSpot.u.uA.value = 0.20 + 0.03 * Math.sin(s.t * 2.3);
+        heroSpot.u.uA.value = 0.08 + 0.015 * Math.sin(s.t * 2.3);
+        const b1 = s.k(1, 0.15, 1.1, E.out3);
+        const b2 = s.k(2, 0.15, 1.1, E.out3);
 
-        // Living bidding interplay between auctioneer and buyer
-        const b1 = s.k(1, 0.15, 1.0, E.out3);
-        const b2 = s.k(2, 0.15, 1.0, E.out3);
-        auctioneer.group.rotation.y = -0.78 + Math.sin(s.t * 2.2) * 0.045;
-        buyer.group.rotation.y = 0.78 + Math.sin(s.t * 1.4 + 0.9) * 0.03;
-        arcMat.opacity = clamp(b1 * (1 - b2 * 0.5)) * (0.75 + 0.25 * Math.sin(s.t * 3.5));
-        rings.update(s.t, 0.35 + 0.65 * b1);
+        auctioneer.group.rotation.y = -0.68 + Math.sin(s.t * 2.2) * 0.04;
+        buyer.group.rotation.y = 0.56 + Math.sin(s.t * 1.4 + 0.9) * 0.028;
+        apprentice.group.rotation.y = -0.52 + Math.cos(s.t * 1.1) * 0.024;
+        arcMat.opacity = clamp(b1 * (1 - b2 * 0.35)) * (0.76 + 0.24 * Math.sin(s.t * 3.5));
+        rings.update(s.t, 0.32 + 0.68 * b1);
 
-        // Warm-to-hopeful golden rim shift on beat 2 when guide steps cleanly into focus
-        lights.ptL.position.x = b2 * 2.1;
+        lights.ptL.position.set(2.3 - b2 * 0.9, 2.9, 0.25 - b2 * 1.2);
         guide.group.visible = b2 > 0.02;
-        guide.group.position.x = 3.45 - 0.85 * b2;
-        guide.group.position.z = -2.15 + 0.65 * b2;
+        guide.group.position.set(0.35 + 0.55 * b2, 0, -2.55 + 0.55 * b2);
 
         camRig(s);
         sh.update(s);

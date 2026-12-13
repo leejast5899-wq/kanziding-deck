@@ -1,70 +1,159 @@
 {
   "level": {
-    "amb": 0.18,
-    "sfx": 0.42,
-    "cue": 0.68
+    "amb": 0.24,
+    "sfx": 0.46,
+    "cue": 0.62
   },
   "scenes": {
     "prologue": {
-      "amb": "amb-room",
+      "amb": "amb-kanziding-night",
       "ambGain": 1.15,
-      "pool": ["sfx-shutter"],
-      "every": [11, 18],
-      "gain": [0.35, 0.58]
+      "pool": [
+        "sfx-bid-open",
+        "sfx-bid-rapid",
+        "sfx-ice-crush",
+        "sfx-handtruck-roll",
+        "sfx-truck-idle-horn"
+      ],
+      "every": [
+        3.8,
+        6.6
+      ],
+      "gain": [
+        0.42,
+        0.72
+      ]
     },
     "history": {
-      "amb": "amb-room",
-      "ambGain": 0.95
+      "amb": "amb-kanziding-harbor",
+      "ambGain": 1.05,
+      "pool": [
+        "sfx-crate-thud",
+        "sfx-bid-fresh"
+      ],
+      "every": [
+        7.5,
+        13.0
+      ],
+      "gain": [
+        0.32,
+        0.55
+      ]
     },
     "literature": {
-      "amb": "amb-room",
-      "ambGain": 0.90,
-      "pool": ["sfx-shutter"],
-      "every": [12, 20],
-      "gain": [0.30, 0.50]
+      "amb": "amb-kanziding-harbor",
+      "ambGain": 0.95,
+      "pool": [
+        "sfx-bid-towel",
+        "sfx-handtruck-roll"
+      ],
+      "every": [
+        6.5,
+        11.5
+      ],
+      "gain": [
+        0.34,
+        0.58
+      ]
     },
     "credit": {
-      "amb": "amb-room",
-      "ambGain": 1.20
+      "amb": "amb-kanziding-night",
+      "ambGain": 1.18,
+      "pool": [
+        "sfx-bid-towel",
+        "sfx-bid-rapid",
+        "sfx-ice-crush",
+        "sfx-crate-thud"
+      ],
+      "every": [
+        4.2,
+        7.2
+      ],
+      "gain": [
+        0.44,
+        0.72
+      ]
     },
     "daynight": {
-      "amb": "amb-room",
-      "ambGain": 1.00,
-      "pool": ["sfx-ping"],
-      "every": [12, 18],
-      "gain": [0.25, 0.45]
+      "amb": "amb-kanziding-dawn",
+      "ambGain": 1.05,
+      "pool": [
+        "sfx-water-hose",
+        "sfx-shutter-halogen"
+      ],
+      "every": [
+        6.0,
+        11.0
+      ],
+      "gain": [
+        0.36,
+        0.6
+      ]
     },
     "blocking": {
-      "amb": "amb-room",
-      "ambGain": 1.10,
-      "pool": ["sfx-shutter"],
-      "every": [10, 16],
-      "gain": [0.35, 0.55]
+      "amb": "amb-kanziding-night",
+      "ambGain": 1.12,
+      "pool": [
+        "sfx-handtruck-roll",
+        "sfx-bid-open",
+        "sfx-truck-idle-horn"
+      ],
+      "every": [
+        4.5,
+        7.8
+      ],
+      "gain": [
+        0.4,
+        0.68
+      ]
     },
     "interviews": {
-      "amb": "amb-room",
-      "ambGain": 0.95
+      "amb": "amb-kanziding-dawn",
+      "ambGain": 0.95,
+      "pool": [
+        "sfx-crate-thud",
+        "sfx-bid-fresh"
+      ],
+      "every": [
+        7.5,
+        12.5
+      ],
+      "gain": [
+        0.3,
+        0.52
+      ]
     },
     "production": {
-      "amb": "amb-room",
-      "ambGain": 1.05,
-      "pool": ["sfx-ping"],
-      "every": [12, 18],
-      "gain": [0.28, 0.48]
+      "amb": "amb-kanziding-dawn",
+      "ambGain": 0.92,
+      "pool": [
+        "sfx-water-hose",
+        "sfx-shutter-halogen"
+      ],
+      "every": [
+        9.0,
+        14.0
+      ],
+      "gain": [
+        0.28,
+        0.48
+      ]
     },
     "finale": {
-      "amb": "amb-room",
-      "ambGain": 0.90
+      "amb": "amb-kanziding-dawn",
+      "ambGain": 0.9
     }
   },
   "cues": {
-    "prologue:1": "sfx-lock",
-    "history:1": "sfx-ping",
-    "literature:2": "sfx-shutter",
-    "credit:1": "sfx-lock",
-    "daynight:0": "sfx-ping",
-    "blocking:1": "sfx-shutter",
-    "interviews:1": "sfx-ping",
-    "production:1": "sfx-lock"
+    "prologue:1": "sfx-bid-rapid",
+    "prologue:2": "sfx-handtruck-roll",
+    "history:1": "sfx-crate-thud",
+    "literature:2": "sfx-bid-towel",
+    "credit:1": "sfx-bid-towel",
+    "daynight:1": "sfx-water-hose",
+    "daynight:2": "sfx-shutter-halogen",
+    "blocking:1": "sfx-handtruck-roll",
+    "interviews:1": "sfx-bid-open",
+    "production:1": "sfx-shutter-halogen"
   }
 }

@@ -40,7 +40,7 @@
     }
   },
   "music": {
-    "level": 0.72,
+    "level": 0.58,
     "stingerLevel": 0.65,
     "loops": {
       "prologue": "arena",
@@ -59,9 +59,9 @@
   "audio": {
     "minFileLUFS": -40,
     "maxFilePeak": -0.5,
-    "maxSceneOverLU": 2,
+    "maxSceneOverLU": 2.8,
     "ambUnder": [
-      12,
+      8,
       22
     ]
   }

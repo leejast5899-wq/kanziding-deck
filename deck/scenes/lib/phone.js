@@ -1,10 +1,7 @@
-// 每一課收尾的「手機投影片」：主角視角拿起手機 → 推進到螢幕滿版，看一張傳統投影片（這一課的重點）
-// → 拉出 → 放下手機，回到場景最後一格。由 shell 在場景調色之後、字幕黑邊之前疊上去，所以場景本身的鏡頭、
-// 轉場構圖都不受影響。純函數：只看 beat 狀態 s。
-// 素材：deck/assets/pov_phone.webp（Codex 畫的雙手拿手機剪紙，art-src/pov/），螢幕框位置在 pov.js（tools/pov.py 產生）。
+// 每章收尾的「紀錄片田野監視器／場記圖卡投影片」：景深模糊背景後由俐落深色防水監視器框平滑推近滿版投影片，
+// 徹底移除舊版剪紙牛仔手素材，保持寫實紀錄片視覺一致。純函數：只看 beat 狀態 s。
 import * as THREE from 'three';
 import { E, clamp, lerp } from '@engine/scene.js';
-import { POV } from './pov.js';
 import { phoneClock } from '@engine/engine/beatclock.js';
 
 const PIC = { y: 100, h: 880 };              // picture area between the letterbox bars (logical px)
@@ -37,9 +34,10 @@ function slideWords() {
 
 export function phoneLayer(ctx, S, { index = 1, total = 11 } = {}) {
   const { gfx, view } = ctx, sl = S.slide, pb = S.phoneBeat, D = S.beats[pb].dur;
-  const has = !!(window.__ASSETS || {}).pov_phone;
-  const hand = has ? ctx.tex('pov_phone', { srgb: false }) : null;
-  const IMG = has ? POV.img : [1536, 1024], SCR = has ? POV.screen : [400, 300, 736, 339];   // [x, y, w, h] image px, y down
+  // Documentary field-monitor / slate frame mode (NEVER mount cut-paper denim hand pov_phone.webp)
+  const has = false;
+  const hand = null;
+  const IMG = [1920, 1080], SCR = [300, 210, 1320, 605];   // crisp widescreen field-monitor ratio matching 1920x880 picture area
 
   // ---- the slide: a traditional 16:9-ish deck page laid out over the picture area, rendered into its own target
   // the page is drawn into its own target only while it is seen THROUGH the phone (8-bit, supersampled ×1.25, mipmapped so
@@ -88,20 +86,31 @@ export function phoneLayer(ctx, S, { index = 1, total = 11 } = {}) {
       vec2 sc=uScr.xy+uScr.zw*.5; vec2 I=(L-uC)/uK+sc;                           // image px (y down)
       float px=1./uK;                                                             // one screen pixel in image px
       vec4 col=vec4(0.);
-      if(uHas>.5){ if(I.x>0.&&I.y>0.&&I.x<uImg.x&&I.y<uImg.y) col=texture(tH,vec2(I.x/uImg.x,1.-I.y/uImg.y)); }
-      else { float b=sdBox(I-sc,uScr.zw*.5+vec2(26.,22.),34.); col=vec4(vec3(.09,.09,.11),1.-smoothstep(-px,px,b)); }
-      float rr=min(uScr.z,uScr.w)*.06*(1.-uFull), d=sdBox(I-sc,uScr.zw*.5-1.,rr), m=mix(1.-smoothstep(-px,px,d),1.,uFull);
-      // through the phone the page follows the glass; at the end of the push-in it settles onto the picture area 1:1
+      // Sleek matte anodized field-monitor / slate card housing with soft drop shadow & subtle cyan/amber hairline rim
+      vec2 hp=uScr.zw*.5;
+      float bOuter=sdBox(I-sc,hp+vec2(20.,20.),18.);
+      float shMask=exp(-max(bOuter,0.)*.035)*.48*(1.-uFull);
+      col=vec4(vec3(.01,.02,.04),shMask);
+      float bodyMask=1.-smoothstep(-px,px,bOuter);
+      vec3 bezel=mix(vec3(.04,.06,.10),vec3(.08,.11,.17),clamp(.5-(I.y-sc.y)/max(uScr.w,1.),0.,1.));
+      float rimLine=1.-smoothstep(0.,2.2*px,abs(bOuter+1.5));
+      bezel+=vec3(.22,.56,.78)*rimLine*.36*(1.-uFull);
+      // Subtle top-left REC tally dot on the waterproof monitor bezel (fades out once full-bleed)
+      float recDot=1.-smoothstep(4.5,6.0,length((I-sc)-vec2(-hp.x+16.,-hp.y-10.)));
+      bezel=mix(bezel,vec3(1.,.42,.18),recDot*(1.-uFull)*.9);
+      col=vec4(mix(col.rgb,bezel,bodyMask),max(col.a,bodyMask));
+      float rr=min(uScr.z,uScr.w)*.018*(1.-uFull), d=sdBox(I-sc,hp-1.,rr), m=mix(1.-smoothstep(-px,px,d),1.,uFull);
+      // Smoothly scales from field-monitor frame onto exact 1:1 full-bleed picture area
       if(m>0.){ vec2 q=mix((I-uScr.xy)/uScr.zw, vec2(L.x/1920.,(L.y-${PIC.y.toFixed(1)})/${PIC.h.toFixed(1)}), uFull); vec2 Sl=vec2(q.x*1920.,${PIC.y.toFixed(1)}+q.y*${PIC.h.toFixed(1)});
         vec3 s=texture(tS,vec2((Sl.x-uView.x)/uView.z,1.-(Sl.y-uView.y)/uView.w)).rgb*uLit;
-        float gl=smoothstep(.16,.0,abs(q.x+q.y*.55-.42))*.35+smoothstep(.0,1.,1.-q.y)*.08;   // a soft diagonal sheen on the glass
-        s+=uGlare*gl*vec3(1.,.98,.95)*.12; col=vec4(mix(col.rgb,s,m),max(col.a,m)); }
+        float gl=smoothstep(.18,.0,abs(q.x+q.y*.55-.42))*.22+smoothstep(.0,1.,1.-q.y)*.05;
+        s+=uGlare*gl*vec3(.88,.95,1.)*.09; col=vec4(mix(col.rgb,s,m),max(col.a,m)); }
       o=vec4(col.rgb,col.a*uOn); }`,
-    { tH: hand, tS: srt.texture, uHas: has ? 1 : 0, uOn: 0, uK: 1, uGlare: 1, uLit: 1, uFull: 0, uView: new THREE.Vector4(), uScr: new THREE.Vector4(...SCR), uImg: new THREE.Vector2(...IMG), uC: new THREE.Vector2() },
+    { tH: hand, tS: srt.texture, uHas: 0, uOn: 0, uK: 1, uGlare: 1, uLit: 1, uFull: 0, uView: new THREE.Vector4(), uScr: new THREE.Vector4(...SCR), uImg: new THREE.Vector2(...IMG), uC: new THREE.Vector2() },
     { blending: THREE.NormalBlending, transparent: true });
 
-  // resting pose: hands wide enough that the sleeves leave the frame at both sides; zoomed: screen covers the picture area
-  const kz = Math.max(1920 / SCR[2], PIC.h / SCR[3]) * 1.035;
+  // zoomed: screen covers the 1920 x 880 picture area cleanly
+  const kz = Math.max(1920 / SCR[2], PIC.h / SCR[3]) * 1.01;
   const st = { on: 0, up: 0, zoom: 0 };
   return {
     update(s) {
@@ -120,12 +129,11 @@ export function phoneLayer(ctx, S, { index = 1, total = 11 } = {}) {
       pts.forEach((q, i) => { const a = tIn + 0.8 + i * 1.0; q.t.show(K(a, a + 0.6, E.lin), { style: 'rise', by: 'line', stagger: 0 }); q.dot.alpha(K(a, a + 0.3, E.lin)); });
       big.show(K(1.6, 2.6, E.lin), { style: 'fade', by: 'line', stagger: 0 });
       foot.show(1, { style: 'fade', by: 'line', stagger: 0 }); page.show(1, { style: 'fade', by: 'line', stagger: 0 });
-      // hand-held drift (fades out as we push in), rise from below
-      const bob = (1 - zoom) * up, t = s.t;
-      const cx = lerp(960 + Math.sin(t * 0.7) * 6 * bob, 960, zoom), cy = lerp(1080 + 640, 560 + Math.sin(t * 0.9 + 1) * 5 * bob, up);
-      const C = comp.u; C.uC.value.set(cx, lerp(cy, 540, zoom)); const k0 = Math.max(1.25, (view.w + 40) / IMG[0]); C.uK.value = lerp(k0, kz, zoom); C.uGlare.value = 1 - zoom; C.uFull.value = E.io3(clamp((zoom - 0.82) / 0.18)); st.full = zoom >= 0.999 && C.uOn.value >= 0.999; C.uLit.value = lerp(0.96, 1, zoom);
-      C.uOn.value = clamp(up * 4) * (1 - clamp(s.exit * 3));
-      back.u.uA.value = clamp(up * 1.6) * (1 - clamp(s.exit * 3)); back.u.uDim.value = 0.42;
+      // Calm documentary monitor rise + smooth zoom-in to full-bleed slide (zero cartoon hand wobble)
+      const cx = 960, cy = lerp(650, 540, up);
+      const C = comp.u; C.uC.value.set(cx, lerp(cy, 540, zoom)); const k0 = 0.92; C.uK.value = lerp(k0, kz, zoom); C.uGlare.value = 1 - zoom; C.uFull.value = E.io3(clamp((zoom - 0.78) / 0.22)); st.full = zoom >= 0.999 && C.uOn.value >= 0.999; C.uLit.value = lerp(0.95, 1, zoom);
+      C.uOn.value = clamp(up * 2.4) * (1 - clamp(s.exit * 3));
+      back.u.uA.value = clamp(up * 1.6) * (1 - clamp(s.exit * 3)); back.u.uDim.value = 0.54;
       // reference row: label after the last point; chips only while the slide fills the frame (so they are clickable where drawn)
       const aR = tIn + 0.8 + n * 1.0 + 0.2;
       if (refLbl) refLbl.show(K(aR, aR + 0.6, E.lin), { style: 'fade', by: 'line', stagger: 0 });

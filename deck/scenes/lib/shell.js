@@ -16,6 +16,7 @@ const L = 120;
 
 export function shell(ctx, st, id, { headY = 930, heroY = 930, align = 'left', scrimMode = 'bl', scrimStrength = 0.5, headColor = PAPER } = {}) {
   const S = byId(id); if (!S) throw new Error('no script for ' + id);
+  const cleanMode = typeof location !== 'undefined' && new URLSearchParams(location.search).has('clean');
   const ov = st.ov, n = S.beats.length;
   const sc = scrim(ctx, { mode: scrimMode, strength: scrimStrength });
   const cx = align === 'center' ? 960 : L;
@@ -36,6 +37,11 @@ export function shell(ctx, st, id, { headY = 930, heroY = 930, align = 'left', s
     S, heads, caps,
     // headline timing (seconds into each beat); scenes may override per beat via opts.headAt[b]
     update(s, { headAt = null } = {}) {
+      if (cleanMode) {
+        place.show(0); srcs.forEach((c) => c && c.show(0)); tag.show(0); tagRule.alpha(0);
+        heads.forEach((h) => h && h.show(0)); caps.forEach((c) => c && c.show(0));
+        sc.set(0); return;
+      }
       const out = 1 - clamp(s.exit * 2);
       place.alpha = 0.55; place.show(s.k(0, 0.2, 1.4, E.lin) * out, { style: 'fade', by: 'line', stagger: 0 });
       srcs.forEach((c, b) => { if (!c) return; c.alpha = 0.42; reveal(c, s, b, { a: 1.6, z: 2.4, style: 'fade', by: 'line', stagger: 0 }); });
@@ -47,7 +53,7 @@ export function shell(ctx, st, id, { headY = 930, heroY = 930, align = 'left', s
       sc.set(scrimStrength * w * (1 - clamp(s.exit * 1.5)));
       if (phone) phone.update(s);
     },
-    post(rt) { sc.draw(rt); if (phone) phone.draw(rt); bars.render(rt); },
+    post(rt) { if (cleanMode) return; sc.draw(rt); if (phone) phone.draw(rt); bars.render(rt); },
   };
   const prevPost = st.post; st.post = (rt, s) => { if (prevPost) prevPost(rt, s); api.post(rt); };
   return api;

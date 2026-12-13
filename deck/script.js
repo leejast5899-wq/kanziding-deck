@@ -6,7 +6,7 @@ export const SCRIPT = [
     id: 'prologue', title: '02:15 孝一路', place: '基隆・孝一路騎樓　深夜',
     core: '電腦定價的年代，為何百年騎樓半夜仍靠糶手三秒眼力拿荷包擔保？',
     enterWith: 'fade', bed: 'arena', heroBeat: 1,
-    beats: [{ dur: 6, delay: 1.5, hold: 2 }, { dur: 11, hold: 3.5 }, { dur: 6, hold: 2.5 }],
+    beats: [{ dur: 7, delay: 1.5, hold: 2 }, { dur: 13, hold: 4 }, { dur: 6.5, hold: 2.5 }],
     headlines: ['', '午夜亮燈，三秒喊價定音', '為何這場交易只留在騎樓？'],
     captions: [
       '白天拉下鐵門的老騎樓，午夜十二點燈一亮，半小時就變成北台灣魚市戰場。',
@@ -136,11 +136,11 @@ export const SCRIPT = [
     headlines: ['15 分鐘長版 × 10 分鐘專題版', '自有 ZV-E1 零外租・自籌五千', '12/18 定稿，寒假實拍五月投件'],
     captions: [
       '15 分鐘長版投《社會光明面》《神腦》《永續獎》，再剪 10 分鐘內版投《PeoPo》。',
-      '自有 Sony ZV-E1＋20-70mm F4、雙軌收音與 T7 SSD 全自備零外租，自籌 NT$5,000。',
+      '自有 Sony ZV-E1＋24-70mm F2.8、雙軌收音與 T7 SSD 全自備，自籌 NT$5,000。',
       '12/18 定稿後先輕裝夜間場勘，寒假至三月實拍、三至五月精剪調光並完成投件。',
     ],
     notes: [
-      '【李丞凱主講・低風險高可行性】六、七、八、九與四之四整合呈現：主機 Sony ZV-E1＋20-70mm F4、一對二領夾與超指向槍麥、單腳架、T7 SSD 全數自有零外租。',
+      '【李丞凱主講・低風險高可行性】六、七、八、九與四之四整合呈現：主機 Sony ZV-E1＋24-70mm F2.8、一對二領夾與超指向槍麥、單腳架、T7 SSD 全數自有零外租。',
       '【精準預算 NT$5,000】深夜交通 $2,000 ＋ 受訪禮品早點 $1,500 ＋ 防潮雨鞋耗材 $800 ＋ 配樂列印雜支 $700。',
       '【收尾交棒】下學期續修延續製作，時間與成本完全可控；按一下進入最後一張器材預算簡報，再看終章地圖。',
     ],
@@ -247,7 +247,7 @@ export const SLIDES = {
     title: '08｜刊出、器材、預算與時程',
     points: [
       '雙軌：15分鐘投光明面／神腦，10分內投 PeoPo',
-      '器材：自有 ZV-E1＋20-70mm F4 與雙軌收音 0元',
+      '器材：自有 ZV-E1＋24-70mm F2.8 零外租',
       '預算：自籌 NT$5,000（交通2千、禮品1千5、防潮）',
       '時程：12/18定稿→寒假實拍→明年3至5月參賽',
     ],
@@ -262,7 +262,7 @@ for (const s of SCRIPT) {
   const sl = SLIDES[s.id]; if (!sl) continue;
   s.slide = { ...sl, refs: REFS[s.id] || null };
   s.phoneBeat = s.beats.length;
-  s.beats.push({ dur: phoneDur(sl.points.length), hold: readTime(sl.points.length), phone: true });
+  s.beats.push({ dur: phoneDur(sl.points.length), read: readTime(sl.points.length), hold: 2.0, phone: true });
   s.headlines.push(''); s.captions.push(sl.cap); s.notes.push(sl.note); s.sources.push(null); s.illustration.push(false);
 }
 

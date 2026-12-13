@@ -14,15 +14,31 @@ fails = []
 def check(name, ok, detail=''):
     print(('ok   ' if ok else 'FAIL ') + name + (f'  [{detail}]' if detail else '')); (None if ok else fails.append(name))
 
-async def page_pixel(pg, x=0.5, y=0.45):
+async def page_pixel(pg, x=0.04, y=0.50):
     import io
     from PIL import Image
-    im = Image.open(io.BytesIO(await pg.screenshot())).convert('RGB'); return list(im.getpixel((int(im.width * x), int(im.height * y))))
-def is_page(px): return all(abs(a - b) < 26 for a, b in zip(px, (251, 249, 244)))
+    im = Image.open(io.BytesIO(await pg.screenshot())).convert('RGB')
+    bg = list(im.getpixel((int(im.width * x), int(im.height * y))))
+    bar_l = list(im.getpixel((int(im.width * 0.05), int(im.height * 104 / 1080))))
+    bar_r = list(im.getpixel((int(im.width * 0.95), int(im.height * 104 / 1080))))
+    return {'bg': bg, 'bar_l': bar_l, 'bar_r': bar_r}
+
+def is_page(px):
+    # Support both dark-indigo Kanziding slide (#0B162C + top #38BDF8->#FF9233 band) and legacy cream (#FBF9F4)
+    bg, bl, br = px['bg'], px['bar_l'], px['bar_r']
+    is_legacy = all(abs(a - b) < 26 for a, b in zip(bg, (251, 249, 244)))
+    is_dark_bg = bg[0] < 45 and bg[1] < 65 and 22 <= bg[2] <= 95 and bg[2] > bg[0]
+    is_cyan_bar = bl[2] > 170 and bl[1] > 120 and bl[0] < 130
+    is_amber_bar = br[0] > 170 and br[1] > 90 and br[2] < 110
+    return is_legacy or (is_dark_bg and is_cyan_bar and is_amber_bar)
 
 async def main():
     async with async_playwright() as pw:
-        b = await pw.chromium.launch(channel='chromium', headless=False, args=['--ignore-gpu-blocklist', '--mute-audio', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows'])
+        launch_args = ['--ignore-gpu-blocklist', '--mute-audio', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', '--use-gl=angle', '--use-angle=metal']
+        try:
+            b = await pw.chromium.launch(channel='chrome', headless=True, args=launch_args)
+        except Exception:
+            b = await pw.chromium.launch(channel='chromium', headless=True, args=launch_args)
         pg = await b.new_page(viewport={'width': 1600, 'height': 900})
         await pg.goto(HTML + '?quick'); await pg.wait_for_function('window.__deck && __deck.cur >= 0', timeout=120000); await pg.wait_for_timeout(1500)
         await pg.evaluate("__deck.gfx.r.getContext().getContextAttributes()")  # warm

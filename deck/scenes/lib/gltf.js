@@ -35,27 +35,27 @@ export function getCinemaEnv(renderer, mode = 'night') {
   const envScene = new THREE.Scene();
   const palettes = {
     night: {
-      bg: '#08101c',
+      bg: '#03060d',
       panels: [
-        // Overhead warm halogen market softbox strip
-        { pos: [0, 7, 0.5], rot: [Math.PI / 2, 0, 0], size: [10, 4.5], col: '#ffba5c', k: 4.8 },
-        // Right warm brick bounce
-        { pos: [8, 2.5, 0], rot: [0, -Math.PI / 2, 0], size: [9, 5], col: '#d96e3a', k: 2.2 },
-        // Left cool Keelung harbor skylight strip
-        { pos: [-8, 3.5, -1], rot: [0, Math.PI / 2, 0], size: [10, 6], col: '#58c0e6', k: 2.6 },
-        // Rear subtle golden rim
-        { pos: [0, 3.2, -8], rot: [0, 0, 0], size: [8, 3.5], col: '#ffe2b0', k: 2.4 },
-        // Wet asphalt warm/blue floor bounce
-        { pos: [0, -6, 0], rot: [-Math.PI / 2, 0, 0], size: [14, 14], col: '#182436', k: 0.75 },
+        // Overhead warm 2700K halogen market strip (crisp specular reflections on wet asphalt & fish)
+        { pos: [0, 7, 0.5], rot: [Math.PI / 2, 0, 0], size: [8.5, 3.6], col: '#ffaa44', k: 4.2 },
+        // Right warm brick/shopfront spill
+        { pos: [8, 2.5, 0], rot: [0, -Math.PI / 2, 0], size: [8, 4.2], col: '#c85e28', k: 1.65 },
+        // Left cool Keelung rainy harbor edge rim
+        { pos: [-8, 3.5, -1], rot: [0, Math.PI / 2, 0], size: [9, 5], col: '#48b4e6', k: 1.75 },
+        // Rear subtle warm street sign glow
+        { pos: [0, 3.2, -8], rot: [0, 0, 0], size: [7, 3.0], col: '#ffd294', k: 1.6 },
+        // Deep wet asphalt dark floor bounce
+        { pos: [0, -6, 0], rot: [-Math.PI / 2, 0, 0], size: [14, 14], col: '#070b14', k: 0.28 },
       ],
     },
     noir: {
-      bg: '#040508',
+      bg: '#020408',
       panels: [
-        { pos: [0, 7.5, 0], rot: [Math.PI / 2, 0, 0], size: [5.5, 5.5], col: '#ffc46b', k: 6.2 },
-        { pos: [-8, 2.5, -2], rot: [0, Math.PI / 2, 0], size: [7, 4], col: '#48b0dc', k: 2.0 },
-        { pos: [8, 2.0, 2], rot: [0, -Math.PI / 2, 0], size: [6, 3.5], col: '#e89b4a', k: 1.8 },
-        { pos: [0, -6, 0], rot: [-Math.PI / 2, 0, 0], size: [12, 12], col: '#0c0f16', k: 0.45 },
+        { pos: [0, 7.5, 0], rot: [Math.PI / 2, 0, 0], size: [5.0, 5.0], col: '#ffba58', k: 5.4 },
+        { pos: [-8, 2.5, -2], rot: [0, Math.PI / 2, 0], size: [6.5, 3.8], col: '#3ea4d4', k: 1.45 },
+        { pos: [8, 2.0, 2], rot: [0, -Math.PI / 2, 0], size: [5.5, 3.2], col: '#d98438', k: 1.35 },
+        { pos: [0, -6, 0], rot: [-Math.PI / 2, 0, 0], size: [12, 12], col: '#06080d', k: 0.22 },
       ],
     },
     day: {
@@ -119,12 +119,12 @@ export function getCinemaEnv(renderer, mode = 'night') {
         const skyGeo = new THREE.SphereGeometry(18, 32, 16);
         const skyMat = new THREE.MeshBasicMaterial({
           map: eqTex,
-          color: mode === 'noir' ? new THREE.Color(0.55, 0.55, 0.58) : new THREE.Color(0.85, 0.88, 0.96),
+          color: mode === 'noir' ? new THREE.Color(0.28, 0.30, 0.36) : new THREE.Color(0.42, 0.46, 0.54),
           side: THREE.BackSide,
         });
         upScene.add(new THREE.Mesh(skyGeo, skyMat));
-        // Keep warm overhead Keelung halogen softbox accent for crisp wet-fish & boot highlights
-        const boxMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffba5c').multiplyScalar(3.6), side: THREE.DoubleSide });
+        // Keep warm overhead Keelung halogen softbox accent for crisp wet-asphalt & fish highlights
+        const boxMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffaa46').multiplyScalar(3.4), side: THREE.DoubleSide });
         const boxMesh = new THREE.Mesh(new THREE.PlaneGeometry(9, 4), boxMat);
         boxMesh.position.set(0, 7, 0.5);
         boxMesh.rotation.set(Math.PI / 2, 0, 0);
@@ -162,6 +162,7 @@ export function addPBRStageLights(scene, {
   key = '#ffd296', keyI = 2.8, keyPos = [3.5, 6.0, 4.5],
   rim = '#60c8f5', rimI = 1.9, rimPos = [-4.0, 3.8, -3.5],
   spot = '#ffae42', spotI = 3.2, spotPos = [0, 3.6, 0.5], spotDist = 11,
+  shadowExtent = 7.5, shadowFar = 24,
 } = {}) {
   const renderer = ctx?.gfx?.r || null;
   if (renderer) {
@@ -183,12 +184,12 @@ export function addPBRStageLights(scene, {
   keyL.position.set(...keyPos);
   keyL.castShadow = true;
   keyL.shadow.mapSize.set(2048, 2048);
-  keyL.shadow.camera.left = -6;
-  keyL.shadow.camera.right = 6;
-  keyL.shadow.camera.top = 6;
-  keyL.shadow.camera.bottom = -6;
+  keyL.shadow.camera.left = -shadowExtent;
+  keyL.shadow.camera.right = shadowExtent;
+  keyL.shadow.camera.top = shadowExtent;
+  keyL.shadow.camera.bottom = -shadowExtent;
   keyL.shadow.camera.near = 0.5;
-  keyL.shadow.camera.far = 18;
+  keyL.shadow.camera.far = shadowFar;
   keyL.shadow.bias = -0.0006;
   keyL.shadow.normalBias = 0.02;
   const rimL = new THREE.DirectionalLight(rim, rimI);

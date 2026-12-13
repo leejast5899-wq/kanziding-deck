@@ -44,44 +44,96 @@ function loadEmbeddedTex(key, { srgb = true, repeat = [7, 5], anisotropy = 8 } =
   return t;
 }
 
-export function wetStreetMat(daytime = false) {
-  const diff = loadEmbeddedTex('ground_asphalt_diff', { srgb: true, repeat: [14, 10] });
-  const nor = loadEmbeddedTex('ground_asphalt_nor', { srgb: false, repeat: [14, 10] });
-  const roughMap = loadEmbeddedTex('ground_asphalt_rough', { srgb: false, repeat: [14, 10] });
+function makeWetAsphaltRoughnessMap(daytime = false, repeat = [3, 14]) {
+  const tex = signTex((g, w, h) => {
+    // Micro-dry asphalt baseline: roughness ~0.55 at night (#8c8c8c), ~0.78 daytime (#c7c7c7)
+    g.fillStyle = daytime ? '#c7c7c7' : '#8c8c8c';
+    g.fillRect(0, 0, w, h);
 
-  if (diff && nor && roughMap) {
+    // Fine aggregate micro-roughness speckle
+    for (let i = 0; i < 2400; i++) {
+      const x = (i * 173 + (i % 19) * 37) % w;
+      const y = (i * 109 + (i % 23) * 41) % h;
+      const v = daytime ? (175 + (i % 55)) : (112 + (i % 56));
+      g.fillStyle = `rgb(${v},${v},${v})`;
+      g.fillRect(x, y, 2 + (i % 4), 2 + ((i * 3) % 4));
+    }
+
+    // Organic wheel-rut & rainy-night puddle sheen streaks (roughness = 0.05 -> rgb(13,13,13))
+    const pools = daytime
+      ? [[0.28, 0.30, 0.20, 0.32], [0.72, 0.68, 0.18, 0.30]]
+      : [
+          [0.24, 0.22, 0.22, 0.42], [0.74, 0.56, 0.24, 0.46],
+          [0.48, 0.78, 0.28, 0.34], [0.34, 0.62, 0.18, 0.38],
+          [0.66, 0.18, 0.20, 0.36], [0.16, 0.84, 0.18, 0.28],
+          [0.82, 0.32, 0.16, 0.30], [0.52, 0.40, 0.22, 0.28],
+        ];
+    for (const [cx, cy, rx, ry] of pools) {
+      g.save();
+      g.translate(w * cx, h * cy);
+      g.scale(rx, ry);
+      const rg = g.createRadialGradient(0, 0, 0.08, 0, 0, 1.0);
+      if (daytime) {
+        rg.addColorStop(0.0, 'rgba(62,62,62,0.72)');
+        rg.addColorStop(0.55, 'rgba(110,110,110,0.45)');
+        rg.addColorStop(1.0, 'rgba(199,199,199,0)');
+      } else {
+        rg.addColorStop(0.0, 'rgba(13,13,13,0.98)');   // roughness ~0.05 mirror wet reflection
+        rg.addColorStop(0.48, 'rgba(26,26,26,0.85)');  // slick wet film
+        rg.addColorStop(0.78, 'rgba(78,78,78,0.45)');  // damp transition
+        rg.addColorStop(1.0, 'rgba(140,140,140,0)');
+      }
+      g.fillStyle = rg;
+      g.beginPath();
+      g.arc(0, 0, 1.0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+
+    // Subtle rain runoff drag lines along street length
+    if (!daytime) {
+      for (let i = 0; i < 42; i++) {
+        const x = ((i * 67) % w);
+        const y = ((i * 89) % h);
+        g.fillStyle = i % 2 === 0 ? 'rgba(16,16,16,0.42)' : 'rgba(150,150,150,0.16)';
+        g.fillRect(x, y, 6 + (i % 14), 48 + (i % 90));
+      }
+    }
+  }, 512, 512);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeat[0], repeat[1]);
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+export function wetStreetMat(daytime = false, { repeat = [14, 10] } = {}) {
+  const diff = loadEmbeddedTex('ground_asphalt_diff', { srgb: true, repeat });
+  const nor = loadEmbeddedTex('ground_asphalt_nor', { srgb: false, repeat });
+  const wetRough = makeWetAsphaltRoughnessMap(daytime, [Math.max(1.5, repeat[0] * 0.55), Math.max(2.0, repeat[1] * 0.42)]);
+
+  if (diff && nor) {
     return new THREE.MeshStandardMaterial({
       map: diff,
       normalMap: nor,
-      normalScale: new THREE.Vector2(daytime ? 0.65 : 0.90, daytime ? 0.65 : 0.90),
-      roughnessMap: roughMap,
-      color: daytime ? new THREE.Color('#8e96a2') : new THREE.Color('#273140'),
-      roughness: daytime ? 0.78 : 0.34,
-      metalness: daytime ? 0.06 : 0.28,
-      envMapIntensity: daytime ? 0.75 : 1.95,
+      normalScale: new THREE.Vector2(daytime ? 0.72 : 1.1, daytime ? 0.72 : 1.1),
+      roughnessMap: wetRough,
+      color: daytime ? new THREE.Color('#6f7782') : new THREE.Color('#0b0f17'),
+      roughness: 1.0, // Driven directly by wetRough (0.05 mirror puddles .. 0.55 micro-dry asphalt)
+      metalness: daytime ? 0.05 : 0.16,
+      envMapIntensity: daytime ? 0.78 : 2.65,
     });
   }
 
   const map = wetStreetTex(daytime);
-  const rough = signTex((g, w, h) => {
-    g.fillStyle = daytime ? '#d8d8d8' : '#b8b8b8';
-    g.fillRect(0, 0, w, h);
-    if (!daytime) {
-      for (const [cx, cy, r] of [[0.48, 0.52, 0.24], [0.68, 0.40, 0.17], [0.32, 0.64, 0.18], [0.56, 0.74, 0.15]]) {
-        const rg = g.createRadialGradient(w * cx, h * cy, 6, w * cx, h * cy, w * r);
-        rg.addColorStop(0, '#141414');
-        rg.addColorStop(0.65, '#2b2b2b');
-        rg.addColorStop(1, 'rgba(184,184,184,0)');
-        g.fillStyle = rg; g.fillRect(0, 0, w, h);
-      }
-    }
-  }, 256, 256);
   return new THREE.MeshStandardMaterial({
     map,
-    roughnessMap: rough,
-    roughness: daytime ? 0.88 : 0.92,
-    metalness: daytime ? 0.04 : 0.22,
-    envMapIntensity: daytime ? 0.65 : 1.45,
+    roughnessMap: wetRough,
+    color: daytime ? new THREE.Color('#7a828d') : new THREE.Color('#0b0f17'),
+    roughness: 1.0,
+    metalness: daytime ? 0.04 : 0.16,
+    envMapIntensity: daytime ? 0.65 : 2.2,
   });
 }
 
@@ -118,16 +170,21 @@ export function blueprintFloorTex() {
   }, 512, 512);
 }
 
-// ---- 2. Animated Keelung midnight rain streaks
-export function makeRain(scene, { count = 140, area = [10, 6.5, 10], color = '#8fd4f2', opacity = 0.34 } = {}) {
-  const geo = new THREE.BoxGeometry(0.008, 0.42, 0.008);
-  const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
+// ---- 2. Animated Keelung midnight fine slanted silver-white rain streaks
+export function makeRain(scene, { count = 140, area = [10, 6.5, 10], color = '#cbe4f8', opacity = 0.12 } = {}) {
+  const geo = new THREE.BoxGeometry(0.0025, 0.34, 0.0025);
+  const mat = new THREE.MeshBasicMaterial({
+    color,
+    transparent: true,
+    opacity: Math.min(opacity, 0.13),
+    depthWrite: false,
+  });
   const mesh = new THREE.InstancedMesh(geo, mat, count);
   const drops = Array.from({ length: count }, (_, i) => ({
     x: ((i * 73 % 100) / 100 - 0.5) * area[0],
     y0: ((i * 41 % 100) / 100) * area[1],
     z: ((i * 59 % 100) / 100 - 0.5) * area[2],
-    spd: 4.5 + (i % 5) * 0.65,
+    spd: 5.4 + (i % 5) * 0.75,
   }));
   const dummy = new THREE.Object3D();
   scene.add(mesh);
@@ -137,8 +194,8 @@ export function makeRain(scene, { count = 140, area = [10, 6.5, 10], color = '#8
       for (let i = 0; i < count; i++) {
         const d = drops[i];
         const y = area[1] - ((d.y0 + t * d.spd) % area[1]);
-        dummy.position.set(d.x - (area[1] - y) * 0.04, y, d.z);
-        dummy.rotation.set(0, 0, -0.05);
+        dummy.position.set(d.x - (area[1] - y) * 0.06, y, d.z);
+        dummy.rotation.set(0, 0, -0.075);
         dummy.updateMatrix();
         mesh.setMatrixAt(i, dummy.matrix);
       }
@@ -397,6 +454,21 @@ export function buildTaiwanComparison(scene, W) {
 }
 
 // ---- 8. Plan A 1:35 Architectural Faceless Miniature Maquette loader (auto-maps cast_* -> maquette_*.glb)
+let _contactShadowAlpha = null;
+function contactShadowAlpha() {
+  if (_contactShadowAlpha) return _contactShadowAlpha;
+  _contactShadowAlpha = signTex((g, w, h) => {
+    const rg = g.createRadialGradient(w / 2, h / 2, 2, w / 2, h / 2, w * 0.48);
+    rg.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+    rg.addColorStop(0.42, 'rgba(255,255,255,0.52)');
+    rg.addColorStop(0.76, 'rgba(255,255,255,0.14)');
+    rg.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, w, h);
+  }, 128, 128);
+  return _contactShadowAlpha;
+}
+
 export function makeStandee(ctx, key, { h = 1.72, x = 0, y = 0, z = 0, ry = 0 } = {}) {
   const asp = CAST[key] || 0.34;
   const w = h * asp;
@@ -404,10 +476,16 @@ export function makeStandee(ctx, key, { h = 1.72, x = 0, y = 0, z = 0, ry = 0 } 
   grp.position.set(x, y, z); grp.rotation.y = ry;
 
   const sh = new THREE.Mesh(
-    new THREE.CircleGeometry(Math.max(w * 0.66, 0.38), 28),
-    new THREE.MeshBasicMaterial({ color: '#020408', transparent: true, opacity: 0.56, depthWrite: false })
+    new THREE.PlaneGeometry(Math.max(w * 1.45, 0.82), Math.max(w * 1.45, 0.82)),
+    new THREE.MeshBasicMaterial({
+      color: '#020408',
+      alphaMap: contactShadowAlpha(),
+      transparent: true,
+      opacity: 0.32,
+      depthWrite: false,
+    })
   );
-  sh.rotation.x = -Math.PI / 2; sh.position.y = 0.012;
+  sh.rotation.x = -Math.PI / 2; sh.position.y = 0.008;
   grp.add(sh);
 
   const role = key.startsWith('cast_') ? key.slice(5) : null;

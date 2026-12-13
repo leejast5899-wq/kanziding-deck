@@ -1,35 +1,87 @@
-// 03 literature — 深夜文獻檔案室 × 電影剪輯燈箱室（弧形 7 類媒體展牆＋Blender 35mm 電影捲盤＋微反應觀景框鎖定）
+// 03 literature — 孝一路騎樓拱門淨空視角田野文獻工作台（7類報導缺口立體檔案架＋ZV-E1監看螢幕）× 街邊未排練微反應觀景框鎖定
 import * as THREE from 'three';
-import { stage, E, clamp } from '@engine/scene.js';
+import { stage, E } from '@engine/scene.js';
 import { byId } from '../script.js';
 import { shell } from './lib/shell.js';
 import { rig } from './lib/kit.js';
-import { paperWorld, paperMat, backdrop } from './lib/paper.js';
-import {
-  woodFloorTex, makeStandee, makeDioramaCard, makePaperSlate, makeSoftSpot,
-  makeDust, makeViewfinderReticle, signTex,
-} from './lib/kanziding.js';
+import { paperWorld, backdrop } from './lib/paper.js';
+import { makeStandee, makeSoftSpot, makeDust, makeViewfinderReticle, makeRain, signTex } from './lib/kanziding.js';
+import { buildXiaoFirstRoad1to1 } from './lib/kanziding_street.js';
 import { loadGLB, addPBRStageLights } from './lib/gltf.js';
 
 const S = byId('literature');
 
-function makeArchivePanel(tag, title, gap, accent) {
-  const tex = signTex((g, w, h) => {
-    g.fillStyle = '#0B162C'; g.fillRect(0, 0, w, h);
-    g.fillStyle = accent; g.fillRect(0, 0, w, 12);
-    g.strokeStyle = 'rgba(56,189,248,0.28)'; g.lineWidth = 3; g.strokeRect(8, 8, w - 16, h - 16);
-    g.fillStyle = accent; g.font = '700 26px "JetBrainsMono", monospace'; g.textAlign = 'left';
-    g.fillText(tag, 28, 58);
-    g.fillStyle = '#F7F3E8'; g.font = '700 38px "NotoSerifTC", serif';
-    g.fillText(title, 28, 124);
-    g.fillStyle = '#9BB8D8'; g.font = '500 24px "NotoSansTC", sans-serif';
-    g.fillText('盲區：' + gap, 28, 184);
-  }, 512, 240);
+/**
+ * Populate the 3-tier metal archive rack with clearly readable 3D hardcover research binders & waterproof field dossier boxes
+ * representing the 7 existing media report gaps (so the rack is richly stocked, never an empty bare frame).
+ */
+function buildStockedArchiveBinders(parent, { x = 5.05, yBase = 0.14, z = -0.36 } = {}) {
   const grp = new THREE.Group();
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.65), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.78 }));
-  const back = new THREE.Mesh(new THREE.BoxGeometry(1.44, 0.70, 0.04), new THREE.MeshStandardMaterial({ color: '#101D38', roughness: 0.72, metalness: 0.25 }));
-  back.position.z = -0.025;
-  grp.add(back, face);
+  grp.position.set(x, yBase, z);
+
+  const dossiers = [
+    // Shelf 3 (top, y = 1.38): 4 binders
+    { sy: 1.38, dz: -0.26, w: 0.085, h: 0.34, d: 0.28, bg: '#163d6b', acc: '#38BDF8', code: '01', name: '公視紀實' },
+    { sy: 1.38, dz: -0.14, w: 0.085, h: 0.34, d: 0.28, bg: '#1b4b61', acc: '#7dd3fc', code: '02', name: '行腳綜藝' },
+    { sy: 1.38, dz: -0.02, w: 0.085, h: 0.34, d: 0.28, bg: '#682e18', acc: '#FF9233', code: '03', name: '鏡週刊文' },
+    { sy: 1.38, dz: 0.10, w: 0.085, h: 0.34, d: 0.28, bg: '#1e3c68', acc: '#93c5fd', code: '04', name: '中央新聞' },
+    // Shelf 2 (mid, y = 0.88): 3 binders + labeled field tape case
+    { sy: 0.88, dz: -0.24, w: 0.085, h: 0.34, d: 0.28, bg: '#14486e', acc: '#38BDF8', code: '05', name: '浪流連劇' },
+    { sy: 0.88, dz: -0.12, w: 0.085, h: 0.34, d: 0.28, bg: '#703416', acc: '#ffae42', code: '06', name: '雨都走讀' },
+    { sy: 0.88, dz: 0.00, w: 0.085, h: 0.34, d: 0.28, bg: '#602a1c', acc: '#FF9233', code: '07', name: '海大專刊' },
+  ];
+
+  const pageMat = new THREE.MeshStandardMaterial({ color: '#dcd5c7', roughness: 0.85 });
+  for (const item of dossiers) {
+    const spineTex = signTex((g, cw, ch) => {
+      g.fillStyle = item.bg; g.fillRect(0, 0, cw, ch);
+      g.fillStyle = item.acc; g.fillRect(0, 14, cw, 22);
+      g.strokeStyle = item.acc; g.lineWidth = 6; g.strokeRect(4, 4, cw - 8, ch - 8);
+      g.fillStyle = '#f8f3e8'; g.font = '700 32px "JetBrainsMono", monospace';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(item.code, cw / 2, 68);
+      g.font = '700 34px "NotoSerifTC", serif';
+      [...item.name].forEach((chStr, idx) => {
+        g.fillText(chStr, cw / 2, 128 + idx * 46);
+      });
+    }, 128, 384);
+    const spineMat = new THREE.MeshStandardMaterial({
+      map: spineTex, emissive: new THREE.Color('#ffffff'), emissiveMap: spineTex, emissiveIntensity: 0.22, roughness: 0.48,
+    });
+    const bodyMat = new THREE.MeshStandardMaterial({ color: item.bg, roughness: 0.62 });
+    const mats = [bodyMat, spineMat, bodyMat, bodyMat, pageMat, bodyMat]; // -X face (index 1) faces street camera!
+    const binder = new THREE.Mesh(new THREE.BoxGeometry(item.d, item.h, item.w), mats);
+    binder.position.set(0.0, item.sy + item.h * 0.5, item.dz);
+    binder.castShadow = true;
+    binder.receiveShadow = true;
+    grp.add(binder);
+  }
+
+  // Waterproof field tape & T7 SSD archival storage cases filling Shelf 1 (bottom, y = 0.36) & Shelf 2 right side
+  const caseTex = signTex((g, cw, ch) => {
+    g.fillStyle = '#182230'; g.fillRect(0, 0, cw, ch);
+    g.strokeStyle = '#ff9233'; g.lineWidth = 6; g.strokeRect(10, 10, cw - 20, ch - 20);
+    g.fillStyle = '#f7f3e8'; g.font = '700 30px "NotoSansTC", sans-serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('T14 田野母帶・七類缺口', cw / 2, ch * 0.42);
+    g.fillStyle = '#38bdf8'; g.font = '600 22px "JetBrainsMono", monospace';
+    g.fillText('KANZIDING ARCHIVE 2026', cw / 2, ch * 0.74);
+  }, 512, 192);
+  const caseMat = new THREE.MeshStandardMaterial({ color: '#1b2430', roughness: 0.50, metalness: 0.25 });
+  const caseLabelMat = new THREE.MeshStandardMaterial({
+    map: caseTex, emissive: new THREE.Color('#ffffff'), emissiveMap: caseTex, emissiveIntensity: 0.20, roughness: 0.45,
+  });
+  for (const [sy, dz, w, h] of [[0.36, -0.14, 0.36, 0.24], [0.36, 0.20, 0.28, 0.24], [0.88, 0.22, 0.26, 0.22]]) {
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(0.32, h, w),
+      [caseMat, caseLabelMat, caseMat, caseMat, caseMat, caseMat]
+    );
+    box.position.set(0.0, sy + h * 0.5, dz);
+    box.castShadow = true;
+    grp.add(box);
+  }
+
+  parent.add(grp);
   return grp;
 }
 
@@ -37,102 +89,95 @@ export const literature = {
   id: S.id, title: S.title, enterWith: S.enterWith, bed: S.bed, beats: S.beats, notes: S.notes,
   create(ctx) {
     const st = stage(ctx, {
-      sky: null, fov: 35, near: 0.05, far: 300,
-      look: { exposure: 1.06, bloom: 0.62, threshold: 0.88, knee: 0.55, contrast: 1.14, saturation: 1.06, vignette: 0.50, grain: 0.036 },
+      sky: null, fov: 35, near: 0.05, far: 260,
+      look: { exposure: 1.03, bloom: 0.58, threshold: 0.86, knee: 0.55, contrast: 1.15, saturation: 1.07, vignette: 0.46, grain: 0.034 },
     });
     const { scene, cam } = st;
     const W = paperWorld(scene, {
-      key: '#ffd8a4', keyDir: [0.35, 0.78, 0.48], keyI: 1.9,
-      sky: '#1c2438', ground: '#140e0a', hemiI: 0.34,
-      fog: '#0c1018', density: 0.020,
-      lamp: '#ffbe6b', lampI: 3.0, lampR: 8.0, lampP: [0, 3.0, 0.2],
+      key: '#ffd194', keyDir: [0.30, 0.78, 0.48], keyI: 1.4,
+      sky: '#0c182c', ground: '#040812', hemiI: 0.24,
+      fog: '#040812', density: 0.024,
+      lamp: '#ff9c38', lampI: 3.4, lampR: 10.5, lampP: [4.6, 2.8, 0.35],
     });
-    addPBRStageLights(scene, { ctx, envMode: 'night', envI: 1.25, key: '#ffe0b2', keyI: 3.4, rim: '#60c8f5', rimI: 2.2, spot: '#ffbe5c', spotI: 4.5, spotPos: [0, 2.8, 0.3] });
-    scene.add(backdrop(W, { top: '#05070e', mid: '#0e1320', bottom: '#1b1714', horizon: 0.14 }));
+    addPBRStageLights(scene, {
+      ctx, envMode: 'night', envI: 0.68,
+      sky: '#1c3252', ground: '#050810', hemiI: 0.28,
+      key: '#ffdfb0', keyI: 2.2, keyPos: [-2.4, 5.5, 3.8],
+      rim: '#38bdf8', rimI: 1.6, rimPos: [3.8, 3.6, -3.5],
+      spot: '#ff9c38', spotI: 5.4, spotPos: [4.25, 2.55, 0.35], spotDist: 10,
+      shadowExtent: 10, shadowFar: 28,
+    });
+    scene.add(backdrop(W, { top: '#02050b', mid: '#040812', bottom: '#0a1426', horizon: 0.14 }));
 
-    // Warm dark wood archive room floor + circular brass rug ring
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(34, 26), new THREE.MeshBasicMaterial({ map: woodFloorTex(true) }));
-    floor.rotation.x = -Math.PI / 2; scene.add(floor);
-    const rugRing = new THREE.Mesh(
-      new THREE.RingGeometry(2.6, 2.66, 64),
-      new THREE.MeshBasicMaterial({ color: '#e8c98a', transparent: true, opacity: 0.45, side: THREE.DoubleSide })
-    );
-    rugRing.rotation.x = -Math.PI / 2; rugRing.position.y = 0.01; scene.add(rugRing);
-
-    // Semicircular 7-category media archive gallery wall (cohesive deep-indigo / bright-blue / warm-orange mood!)
-    const categories = [
-      ['01 電視紀實', '公視《市場待一天》', '缺單一糶手白日作息', '#38BDF8'],
-      ['02 行腳綜藝', '八大《台灣第一等》', '偏重美食獵奇搶尾市', '#7AA7D8'],
-      ['03 深度圖文', '光華雜誌／鏡週刊', '缺買家專業評價互證', '#FF9233'],
-      ['04 即時新聞', '中央社疫情報導', '未追疫後冷鏈衝擊', '#7AA7D8'],
-      ['05 影視戲劇', '浪流連／《春行》', '僅作背景未拆定價', '#38BDF8'],
-      ['06 地方走讀', '雨都漫步踏查書', '少見魚行真實感受', '#FF9233'],
-      ['07 食魚專刊', '海大文化解構專刊', '靜態圖鑑缺臨場張力', '#FF9233'],
-    ];
-    const archivePanels = categories.map(([tag, title, gap, accent], i) => {
-      const ang = -1.08 + (i / 6) * 2.16;
-      const r = 4.75;
-      const p = makeArchivePanel(tag, title, gap, accent);
-      p.position.set(Math.sin(ang) * r, 2.25 + (i % 2 === 0 ? 0.22 : -0.30), -Math.cos(ang) * r + 0.4);
-      p.rotation.y = -ang;
-      scene.add(p);
-      return { mesh: p, baseY: p.position.y, phase: i * 0.85 };
+    // Real 1:1 Xiao 1st Road framing the field workstation under the right colonnade
+    // Note: With zStart = 12.0 & pitch = 3.80, brick pillars sit at z = +2.26 (i=3) and z = -1.54 (i=4),
+    // leaving a completely clear 3.20m-wide open archway from z = -1.25 to +1.95!
+    const street = buildXiaoFirstRoad1to1(scene, ctx, W, {
+      zStart: 12.0, bays: 8, daytime: false,
+      leftSide: true, rightSide: true, endClosure: true, cables: true, lampsOn: true,
+      parkedBlueTruck: { x: -2.12, z: 3.6, ry: 0.05 },
+      parkedReeferTruck: null,
+      hazardLights: true,
+      scaleSpots: [-2.9],
+      roadSignBay: -1,
     });
 
-    // Centerpiece: Editorial Wooden Desk + Blender 35mm Cinema Reel & Lightbox (.glb)
-    const deskM = paperMat(W, { color: '#302218', color2: '#1B140E', solid: true, gold: 0.35 });
-    const desk = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.08, 1.35), deskM);
-    desk.position.set(0, 0.86, 0.25); scene.add(desk);
-    for (const lx of [-1.05, 1.05]) for (const lz of [-0.52, 0.52]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.86, 0.08), deskM);
-      leg.position.set(lx, 0.43, 0.25 + lz); scene.add(leg);
-    }
-    const reelGLB = loadGLB('hero_cinema_reel', { h: 1.02, x: 0, y: 0.90, z: 0.25, ry: 0.15 });
-    scene.add(reelGLB.group);
+    // Inside Right Colonnade open arch bay (z = +0.35, terrazzo y = 0.14):
+    // Oriented ry = -Math.PI/2 so the ZV-E1 monitor & 7 hardcover binders face -X directly through the open archway!
+    const archiveRack = loadGLB('hero_archive_rack', { h: 1.95, x: 5.05, y: 0.14, z: 0.35, ry: -Math.PI / 2, envMapIntensity: 1.12 });
+    const reelGLB = loadGLB('hero_cinema_reel', { h: 0.56, x: 4.92, y: 0.91, z: 1.15, ry: 0.25, envMapIntensity: 1.2 });
+    const deskSpot = makeSoftSpot(W, { color: '#ff9d3b', opacity: 0.08, r: 1.35, h: 2.9, pos: [5.05, 1.85, 0.35] });
+    // Dedicated warm desk fill light illuminating the 7 binders & monitor without washing out the night street
+    const deskLampL = new THREE.PointLight('#ffb866', 4.2, 6.2, 1.8);
+    deskLampL.position.set(4.15, 1.95, 0.45);
+    scene.add(archiveRack.group, reelGLB.group, deskSpot.mesh, deskLampL);
 
-    // Overhead warm studio desk spotlight cone
-    const deskSpot = makeSoftSpot(W, { color: '#FF9233', opacity: 0.16, r: 1.85, h: 3.5, pos: [0, 1.9, 0.25] });
-    scene.add(deskSpot.mesh);
+    // Stock the 3-tier metal rack with all 7 labeled media-gap binders + waterproof archival boxes
+    buildStockedArchiveBinders(scene, { x: 5.08, yBase: 0.14, z: -0.38 });
 
-    // Beat 2 Featured Story Card: Micro-Reaction Close-up + Clean Viewfinder Reticle (removed redundant floating slMaster!)
-    const cardMicro = makeDioramaCard(ctx, W, 'card_towel_bid', {
-      h: 1.42, title: '張念慈記者觀察法：未排練微反應', sub: '魚貨破損・買家猶豫時眼神替各方圓場', accent: '#FF9233',
-    });
-    cardMicro.group.position.set(2.35, 1.65, 0.55); cardMicro.group.rotation.y = -0.58; scene.add(cardMicro.group);
+    // Just Outside the Brick Archway in the wet street (z = -2.45): live fish auction micro-reaction observation!
+    const crateLive = loadGLB('hero_auction_crate', { h: 0.72, x: 2.05, y: 0, z: -2.45, ry: -0.22, envMapIntensity: 1.15 });
+    const handtruck = loadGLB('hero_handtruck', { h: 1.32, x: -1.15, y: 0, z: -3.6, ry: 0.08, envMapIntensity: 0.95 });
+    const auctioneer = makeStandee(ctx, 'cast_auctioneer_inspect', { h: 1.75, x: 2.78, y: 0, z: -2.65, ry: -0.68 });
+    const buyer = makeStandee(ctx, 'cast_buyer', { h: 1.74, x: 1.25, y: 0, z: -2.30, ry: 0.58 });
+    scene.add(crateLive.group, handtruck.group, auctioneer.group, buyer.group);
 
-    const auctioneer = makeStandee(ctx, 'cast_auctioneer_inspect', { h: 1.72, x: -2.15, y: 0, z: 0.72, ry: 0.52 });
-    scene.add(auctioneer.group);
-
-    const reticle = makeViewfinderReticle({ w: 2.38, h: 1.40, color: '#FF9233', label: 'OBS · 微反應觀察清單' });
-    reticle.mesh.position.set(2.31, 1.68, 0.62); reticle.mesh.rotation.y = -0.58;
+    // 3D Viewfinder Reticle sized & centered so it NEVER clips viewport edges or overlaps lower-left headline (Beat 2)
+    const reticle = makeViewfinderReticle({ w: 1.92, h: 1.18, color: '#FF9233', label: 'OBS · 未排練微反應（眼神圓場）' });
+    reticle.mesh.position.set(2.05, 1.32, -2.45);
     scene.add(reticle.mesh);
 
-    const dust = makeDust(scene, { color: '#F7F3E8', color2: '#38BDF8', count: 80 });
+    const rain = makeRain(scene, { count: 110, area: [10, 7, 16], color: '#cbe4f8', opacity: 0.12 });
+    const dust = makeDust(scene, { color: '#F7F3E8', color2: '#38BDF8', count: 75 });
 
+    // ZERO PILLAR / POWER-BOX OCCLUSION:
+    // Beat 0 & Beat 1 look straight through the 3.20m clear arch opening (z = 0.35..0.95, >1.5m clear of pillars at z=+2.26 / -1.54!)
+    // Beat 2 glides purely on the street side (x < 2.2) toward the unscripted micro-reaction auction outside the arch
     const camRig = rig(cam, [
-      { p: [0.0, 2.25, 5.6], t: [0.0, 1.75, -1.6], fov: 38 },
-      { p: [-1.15, 1.78, 3.05], t: [0.0, 1.38, 0.25], fov: 32, ease: 2.4 },
-      { p: [0.55, 1.72, 3.35], t: [2.25, 1.62, 0.55], fov: 29, ease: 2.2 },
+      { p: [1.35, 1.62, 0.85], t: [5.05, 1.12, 0.22], fov: 36 },
+      { p: [2.75, 1.48, 0.72], t: [5.05, 1.12, 0.30], fov: 33, ease: 2.4 },
+      { p: [0.35, 1.62, 1.75], t: [2.05, 1.18, -2.45], fov: 35, ease: 2.6 },
     ], {
-      drift(s, P) { P.x += Math.sin(s.t * 0.22) * 0.09; P.y += Math.cos(s.t * 0.18) * 0.03; },
+      drift(s, P) { P.x += Math.sin(s.t * 0.22) * 0.04; P.y += Math.cos(s.t * 0.17) * 0.018; },
     });
 
-    const sh = shell(ctx, st, 'literature', { scrimStrength: 0.48 });
+    const sh = shell(ctx, st, 'literature', { scrimStrength: 0.44 });
     return {
       update(s) {
         W.tick(s, cam);
+        street.update(s.t);
+        rain.update(s.t);
         if (dust.U) dust.U.uT.value = s.t;
 
-        archivePanels.forEach((p) => {
-          p.mesh.position.y = p.baseY + Math.sin(s.t * 1.0 + p.phase) * 0.035;
-        });
+        reelGLB.group.rotation.y = 0.25 + Math.sin(s.t * 0.52) * 0.22;
+        handtruck.group.position.z = -2.6 - ((s.t * 0.55) % 8.5);
+        auctioneer.group.rotation.y = -0.68 + Math.sin(s.t * 1.4) * 0.038;
+        buyer.group.rotation.y = 0.58 + Math.cos(s.t * 1.2) * 0.028;
 
-        reelGLB.group.rotation.y = 0.15 + Math.sin(s.t * 0.52) * 0.18;
-        auctioneer.group.rotation.y = 0.52 + Math.sin(s.t * 1.4) * 0.03;
-
-        const b2 = s.k(2, 0.15, 0.95, E.out3);
-        reticle.mesh.material.opacity = b2 * (0.78 + 0.16 * Math.sin(s.t * 4.0));
-        const sc = 1.15 - 0.15 * b2;
+        const b2 = s.k(2, 0.15, 1.0, E.out3);
+        reticle.mesh.lookAt(cam.position);
+        reticle.mesh.material.opacity = b2 * (0.86 + 0.12 * Math.sin(s.t * 3.8));
+        const sc = 1.12 - 0.12 * b2;
         reticle.mesh.scale.set(sc, sc, 1);
 
         camRig(s);
