@@ -1,0 +1,10 @@
+deck/build/
+engine/vendor/fonts/*.ttf
+art-src/props_p1/
+art-src/props_polished/
+art-src/tripo_h25_refined/
+node_modules/
+verify-out/
+*.log
+.DS_Store
+._*

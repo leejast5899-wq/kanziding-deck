@@ -1,0 +1,68 @@
+{
+  "name": "kanziding-deck",
+  "title": "凌晨兩點的崁仔頂：百年魚市糶手的眼力與手藝去留",
+  "lang": "zh-Hant",
+  "card": {
+    "kicker": "115-1 傳播企畫期末專題提案　·　第 14 組（T14）",
+    "title": "凌晨兩點的崁仔頂",
+    "sub": "基隆百年街屋魚市「糶手」的眼力與手藝去留",
+    "credit": "大傳 3B 李丞凱（B3233362） · 孔祥暐（B3232056） ｜ 指導：王毓莉老師"
+  },
+  "slide": {
+    "lesson": "章節 {n}",
+    "footer": "《凌晨兩點的崁仔頂》T14 企畫提案　·　大傳 3B 李丞凱、孔祥暐",
+    "refs": "參考出處"
+  },
+  "lint": {
+    "minScenes": 3,
+    "maxScenes": 15
+  },
+  "perf": {
+    "gpu": {
+      "jankPct": 2,
+      "worstInterval": 150,
+      "costP50": 8,
+      "sceneCostP50": 10,
+      "sceneJankPct": 5,
+      "playbackLongTaskMs": 200,
+      "transitionCostP50": 12,
+      "transitionJankPct": 5
+    },
+    "igpu": {
+      "jankPct": 8,
+      "worstInterval": 250,
+      "costP50": 14,
+      "sceneCostP50": 16,
+      "sceneJankPct": 15,
+      "playbackLongTaskMs": 250,
+      "transitionCostP50": 18,
+      "transitionJankPct": 10
+    }
+  },
+  "music": {
+    "level": 0.72,
+    "stingerLevel": 0.65,
+    "loops": {
+      "prologue": "arena",
+      "history": "daily",
+      "literature": "daily",
+      "credit": "tension",
+      "daynight": "daily",
+      "blocking": "tension",
+      "interviews": "daily",
+      "production": "climax",
+      "finale": "climax"
+    },
+    "stingers": {},
+    "exclude": []
+  },
+  "audio": {
+    "minFileLUFS": -40,
+    "maxFilePeak": -0.5,
+    "maxSceneOverLU": 2,
+    "ambUnder": [
+      12,
+      22
+    ]
+  }
+}

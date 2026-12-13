@@ -1,0 +1,70 @@
+{
+  "level": {
+    "amb": 0.18,
+    "sfx": 0.42,
+    "cue": 0.68
+  },
+  "scenes": {
+    "prologue": {
+      "amb": "amb-room",
+      "ambGain": 1.15,
+      "pool": ["sfx-shutter"],
+      "every": [11, 18],
+      "gain": [0.35, 0.58]
+    },
+    "history": {
+      "amb": "amb-room",
+      "ambGain": 0.95
+    },
+    "literature": {
+      "amb": "amb-room",
+      "ambGain": 0.90,
+      "pool": ["sfx-shutter"],
+      "every": [12, 20],
+      "gain": [0.30, 0.50]
+    },
+    "credit": {
+      "amb": "amb-room",
+      "ambGain": 1.20
+    },
+    "daynight": {
+      "amb": "amb-room",
+      "ambGain": 1.00,
+      "pool": ["sfx-ping"],
+      "every": [12, 18],
+      "gain": [0.25, 0.45]
+    },
+    "blocking": {
+      "amb": "amb-room",
+      "ambGain": 1.10,
+      "pool": ["sfx-shutter"],
+      "every": [10, 16],
+      "gain": [0.35, 0.55]
+    },
+    "interviews": {
+      "amb": "amb-room",
+      "ambGain": 0.95
+    },
+    "production": {
+      "amb": "amb-room",
+      "ambGain": 1.05,
+      "pool": ["sfx-ping"],
+      "every": [12, 18],
+      "gain": [0.28, 0.48]
+    },
+    "finale": {
+      "amb": "amb-room",
+      "ambGain": 0.90
+    }
+  },
+  "cues": {
+    "prologue:1": "sfx-lock",
+    "history:1": "sfx-ping",
+    "literature:2": "sfx-shutter",
+    "credit:1": "sfx-lock",
+    "daynight:0": "sfx-ping",
+    "blocking:1": "sfx-shutter",
+    "interviews:1": "sfx-ping",
+    "production:1": "sfx-lock"
+  }
+}

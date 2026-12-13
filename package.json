@@ -1,0 +1,19 @@
+{
+  "name": "cinematic-deck",
+  "private": true,
+  "version": "1.5.1",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "lint": "node tools/lint-deck.mjs",
+    "audit": "node tools/audit-offline.mjs engine/src deck",
+    "build": "node tools/build.mjs",
+    "verify": "node tools/verify.mjs",
+    "new-scene": "node tools/new-scene.mjs",
+    "e2e": "python -X utf8 -I tools/e2e-slides.py docs/index.html",
+    "perf": "node tools/perf-run.mjs gpu",
+    "perf:igpu": "node tools/perf-run.mjs igpu",
+    "art": "node tools/art.mjs",
+    "audio": "node tools/audio-run.mjs"
+  }
+}
