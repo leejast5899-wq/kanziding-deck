@@ -60,9 +60,15 @@ fonts_js = 'window.__DECK=' + json.dumps(meta, ensure_ascii=False) + ';window.__
 assets = {}
 MIME = {'.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary'}
 ASSET_DIR = DECK / 'assets' if (DECK / 'assets').exists() else REPO_DECK / 'assets'   # dev decks share the film's cast
-for f in (sorted(ASSET_DIR.rglob('*')) if ASSET_DIR.exists() else []):
+all_files = sorted(ASSET_DIR.rglob('*')) if ASSET_DIR.exists() else []
+all_keys = {f.relative_to(ASSET_DIR).as_posix().rsplit('.', 1)[0] for f in all_files if f.suffix.lower() in MIME}
+SKIP_ASSETS = {'pov_phone', 'ground_asphalt_rough'}
+for f in all_files:
     if f.suffix.lower() not in MIME: continue
     key = f.relative_to(ASSET_DIR).as_posix().rsplit('.', 1)[0]
+    # Skip unused legacy cut-paper hand / unused roughness map / 2D cast fallbacks when 3D maquettes exist
+    if key in SKIP_ASSETS: continue
+    if key.startswith('cast_') and ('maquette_' + key[5:]) in all_keys: continue
     assets[key] = 'data:' + MIME[f.suffix.lower()] + ';base64,' + base64.b64encode(f.read_bytes()).decode()
 fonts_js += 'window.__ASSETS={' + ','.join(f'"{k}":"{v}"' for k, v in assets.items()) + '};'
 # recorded music: deck/audio/*.ogg → window.__AUDIO = {key: base64}. Its own <script> AFTER the film's code, so the

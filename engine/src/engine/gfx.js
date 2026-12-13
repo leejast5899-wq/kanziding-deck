@@ -79,8 +79,9 @@ export function createGfx(canvas, { headless = false } = {}) {
   };
   const copyP = g.pass('uniform sampler2D tA; void main(){ o=texture(tA,vUv); }', { tA: null });
 
-  // ---- bloom: 6-level energy-conserving down/up chain
-  const LV = 6, down = [], up = [];
+  // ---- bloom: 6-level energy-conserving down/up chain (4-level lightweight chain on mobile GPUs)
+  const isMobile = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+  const LV = isMobile ? 4 : 6, down = [], up = [];
   for (let i = 0; i < LV; i++) { const s = 1 / (2 << i); down.push(g.target({ scale: s })); up.push(g.target({ scale: s })); }
   const dP = g.pass(`uniform sampler2D tA; uniform vec2 uPx,uSS; uniform float uThr,uKnee,uFirst;
     vec3 s(vec2 d){ vec3 c=texture(tA,min((vUv+d*uPx/uSS)*uSS,uSS-uPx*.5)).rgb; c=clamp(c,0.,400.); if(uFirst>.5){ float l=max(c.r,max(c.g,c.b)); float rq=clamp(l-uThr+uKnee,0.,2.*uKnee); rq=rq*rq/(4.*uKnee+1e-4); float k=max(rq,l-uThr)/max(l,1e-4); c*=k; c/=1.+dot(c,vec3(.2126,.7152,.0722))*.1; } return c; }

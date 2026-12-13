@@ -1,16 +1,19 @@
 // 1:1 Scale Keelung Xiao 1st Road (崁仔頂孝一路) Full-3D Double-Sided Street Builder
 import * as THREE from 'three';
 import { wetStreetMat, makeSoftSpot } from './kanziding.js';
-import { loadGLB } from './gltf.js';
+import { loadGLB, IS_MOBILE } from './gltf.js';
 
 const signLoader = new THREE.TextureLoader();
+const signAtlasCache = new Map();
 
 function loadSignAtlas(key) {
+  if (signAtlasCache.has(key)) return signAtlasCache.get(key);
   const uri = typeof window !== 'undefined' && window.__ASSETS?.[key];
   if (!uri) return null;
   const t = signLoader.load(uri);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = IS_MOBILE ? 2 : 8;
+  signAtlasCache.set(key, t);
   return t;
 }
 
@@ -109,10 +112,11 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
   roadSignBay = 1,          // Only ONE "孝一路" street sign mounted at this bay index (set -1 to disable)
 } = {}) {
   const grp = new THREE.Group();
+  const effBays = IS_MOBILE ? Math.min(bays, 8) : bays;
   const pitch = 3.80;
-  const totalLen = bays * pitch + 20;
-  const zMid = zStart - (bays - 1) * pitch * 0.5;
-  const zEnd = zStart - bays * pitch + 0.8;
+  const totalLen = effBays * pitch + 20;
+  const zMid = zStart - (effBays - 1) * pitch * 0.5;
+  const zEnd = zStart - effBays * pitch + 0.8;
 
   const hAtlas = loadSignAtlas('signboards_horiz_atlas');
   const vAtlas = loadSignAtlas('signboards_vert_atlas');
@@ -152,7 +156,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
   const rightSignOrder = [0, 1, 2, 3, 4, 5, 6, 7, 1, 3, 5, 2];
   const leftSignOrder = [2, 4, 6, 7, 1, 3, 5, 0, 4, 6, 2, 7];
 
-  for (let i = 0; i < bays; i++) {
+  for (let i = 0; i < effBays; i++) {
     const bz = zStart - i * pitch;
     const isA = (i % 2 === 0);
     const keyR = isA ? 'hero_shophouse_3f_a' : 'hero_shophouse_3f_b';
@@ -163,7 +167,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
     if (rightSide) {
       const bayR = new THREE.Group();
       bayR.position.set(3.52, 0, bz);
-      const bR = loadGLB(keyR, { h: hModelR, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, envMapIntensity: daytime ? 0.88 : 0.72 });
+      const bR = loadGLB(keyR, { h: hModelR, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: !IS_MOBILE, envMapIntensity: daytime ? 0.88 : 0.72 });
       bayR.add(bR.group);
       attachBaySignboards(bayR, {
         isA,
@@ -193,7 +197,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
       }
       grp.add(bayR);
 
-      if (lampsOn && !daytime && i < 8) {
+      if (lampsOn && !daytime && i < (IS_MOBILE ? 5 : 8)) {
         // Subtle volumetric glow cone (kept low opacity so faces retain crisp contrast)
         const baseOp = isA ? 0.065 : 0.035;
         const cone = makeSoftSpot(W, { color: isA ? '#ff942e' : '#a8dcff', opacity: baseOp, r: 1.40, h: 3.10, pos: [4.85, 1.72, bz] });
@@ -201,7 +205,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
         lampCones.push({ cone, phase: i * 1.15, baseOp });
       }
       if (shuttersClosed || animatedShutters) {
-        const sh = loadGLB('hero_shutter_door', { h: 2.76, x: 6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: 0, centerXZ: true, envMapIntensity: 0.90 });
+        const sh = loadGLB('hero_shutter_door', { h: 2.76, x: 6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: 0, centerXZ: true, castShadow: !IS_MOBILE, envMapIntensity: 0.90 });
         grp.add(sh.group);
         shutterWraps.push({ group: sh.group, closedY: 0.14, openY: 2.68 });
       }
@@ -211,7 +215,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
       const bayL = new THREE.Group();
       bayL.position.set(-3.52, 0, bz);
       bayL.rotation.y = Math.PI;
-      const bL = loadGLB(keyL, { h: hModelL, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, envMapIntensity: daytime ? 0.88 : 0.72 });
+      const bL = loadGLB(keyL, { h: hModelL, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: !IS_MOBILE, envMapIntensity: daytime ? 0.88 : 0.72 });
       bayL.add(bL.group);
       attachBaySignboards(bayL, {
         isA: !isA,
@@ -222,34 +226,38 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
       });
       grp.add(bayL);
 
-      if (lampsOn && !daytime && i < 8) {
+      if (lampsOn && !daytime && i < (IS_MOBILE ? 5 : 8)) {
         const baseOp = !isA ? 0.060 : 0.032;
         const coneL = makeSoftSpot(W, { color: !isA ? '#ff942e' : '#a8dcff', opacity: baseOp, r: 1.38, h: 3.10, pos: [-4.85, 1.72, bz] });
         grp.add(coneL.mesh);
         lampCones.push({ cone: coneL, phase: i * 1.15 + 0.7, baseOp });
       }
       if (shuttersClosed || animatedShutters) {
-        const shL = loadGLB('hero_shutter_door', { h: 2.76, x: -6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: Math.PI, centerXZ: true, envMapIntensity: 0.90 });
+        const shL = loadGLB('hero_shutter_door', { h: 2.76, x: -6.18, y: shuttersClosed ? 0.14 : 2.68, z: bz, ry: Math.PI, centerXZ: true, castShadow: !IS_MOBILE, envMapIntensity: 0.90 });
         grp.add(shL.group);
         shutterWraps.push({ group: shL.group, closedY: 0.14, openY: 2.68 });
       }
     }
 
-    if (cables && i % 2 === 0 && i < bays - 1) {
+    if (cables && i % 2 === 0 && i < effBays - 1) {
       cableAnchors.push(bz);
     }
   }
 
-  // 2b. Practical Corridor Point Lights (2700K halogen warm pools + cool fluorescent shop interiors)
-  // Carefully budgeted (max 5 point lights) so wet black asphalt reflects warm/cool pools smoothly
+  // 2b. Practical Corridor Point Lights (5 on desktop; 2 strategic pools on mobile to keep PBR fragment cost ultra-low)
   if (lampsOn && !daytime) {
-    const lightStops = [
-      { x: 4.5, y: 3.1, z: zStart - pitch * 1.0, col: '#ff8f2b', I: 5.5, d: 11.5, enable: rightSide },
-      { x: -4.5, y: 3.1, z: zStart - pitch * 2.5, col: '#b8e2ff', I: 4.2, d: 11.0, enable: leftSide },
-      { x: 4.5, y: 3.1, z: zStart - pitch * 4.2, col: '#ff9633', I: 6.2, d: 12.5, enable: rightSide },
-      { x: -4.5, y: 3.1, z: zStart - pitch * 5.8, col: '#ff8a24', I: 5.0, d: 11.5, enable: leftSide },
-      { x: 4.5, y: 3.1, z: zStart - pitch * 7.5, col: '#a8d8ff', I: 4.2, d: 11.5, enable: rightSide && bays >= 8 },
-    ];
+    const lightStops = IS_MOBILE
+      ? [
+          { x: 4.5, y: 3.1, z: zStart - pitch * 2.2, col: '#ff9633', I: 6.4, d: 14.5, enable: rightSide },
+          { x: -4.5, y: 3.1, z: zStart - pitch * 4.5, col: '#b8e2ff', I: 4.8, d: 13.5, enable: leftSide },
+        ]
+      : [
+          { x: 4.5, y: 3.1, z: zStart - pitch * 1.0, col: '#ff8f2b', I: 5.5, d: 11.5, enable: rightSide },
+          { x: -4.5, y: 3.1, z: zStart - pitch * 2.5, col: '#b8e2ff', I: 4.2, d: 11.0, enable: leftSide },
+          { x: 4.5, y: 3.1, z: zStart - pitch * 4.2, col: '#ff9633', I: 6.2, d: 12.5, enable: rightSide },
+          { x: -4.5, y: 3.1, z: zStart - pitch * 5.8, col: '#ff8a24', I: 5.0, d: 11.5, enable: leftSide },
+          { x: 4.5, y: 3.1, z: zStart - pitch * 7.5, col: '#a8d8ff', I: 4.2, d: 11.5, enable: rightSide && effBays >= 8 },
+        ];
     for (const ls of lightStops) {
       if (!ls.enable) continue;
       const pl = new THREE.PointLight(ls.col, ls.I, ls.d, 1.75);
@@ -285,7 +293,7 @@ export function buildXiaoFirstRoad1to1(scene, ctx, W, {
       bayE.position.set(es.cx, 0, zEnd - 2.2);
       bayE.rotation.y = Math.PI / 2;
       const endB = loadGLB(es.isA ? 'hero_shophouse_3f_a' : 'hero_shophouse_3f_b', {
-        h: es.isA ? 10.39 : 9.98, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, envMapIntensity: 0.68,
+        h: es.isA ? 10.39 : 9.98, x: 0, y: 0, z: 0, ry: 0, centerXZ: false, castShadow: !IS_MOBILE, envMapIntensity: 0.68,
       });
       bayE.add(endB.group);
       attachBaySignboards(bayE, {

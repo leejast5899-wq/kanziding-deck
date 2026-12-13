@@ -4,8 +4,14 @@ import { GLTFLoader } from '@three-addons/GLTFLoader.js';
 
 const loader = new GLTFLoader();
 const modelCache = new Map();
+const pendingCache = new Map();
 const envCache = new WeakMap();
 const nightUpgradeCallbacks = new WeakMap();
+
+export const IS_MOBILE = typeof window !== 'undefined' && (
+  (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) ||
+  /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '')
+);
 
 function dataUriToArrayBuffer(uri) {
   const b64 = uri.slice(uri.indexOf(',') + 1);
@@ -106,7 +112,8 @@ export function getCinemaEnv(renderer, mode = 'night') {
   byMode.set(mode, rt.texture);
 
   // Async upgrade for night/noir modes using real Poly Haven street panorama equirectangular texture
-  if ((mode === 'night' || mode === 'noir') && typeof window !== 'undefined' && window.__ASSETS?.env_night_keelung) {
+  // Skip double PMREM rebuild on mobile to prevent iOS Safari VRAM spike & stutter
+  if (!IS_MOBILE && (mode === 'night' || mode === 'noir') && typeof window !== 'undefined' && window.__ASSETS?.env_night_keelung) {
     const img = new Image();
     img.onload = () => {
       try {
@@ -167,12 +174,12 @@ export function addPBRStageLights(scene, {
   const renderer = ctx?.gfx?.r || null;
   if (renderer) {
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = IS_MOBILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     const envTex = getCinemaEnv(renderer, envMode);
     if (envTex) {
       scene.environment = envTex;
       scene.environmentIntensity = envI;
-      if (envMode === 'night' || envMode === 'noir') {
+      if (!IS_MOBILE && (envMode === 'night' || envMode === 'noir')) {
         let set = nightUpgradeCallbacks.get(renderer);
         if (!set) { set = new Set(); nightUpgradeCallbacks.set(renderer, set); }
         set.add(scene);
@@ -183,7 +190,8 @@ export function addPBRStageLights(scene, {
   const keyL = new THREE.DirectionalLight(key, keyI);
   keyL.position.set(...keyPos);
   keyL.castShadow = true;
-  keyL.shadow.mapSize.set(2048, 2048);
+  const smSize = IS_MOBILE ? 512 : 2048;
+  keyL.shadow.mapSize.set(smSize, smSize);
   keyL.shadow.camera.left = -shadowExtent;
   keyL.shadow.camera.right = shadowExtent;
   keyL.shadow.camera.top = shadowExtent;
@@ -202,41 +210,38 @@ export function addPBRStageLights(scene, {
 
 /**
  * Load an embedded `.glb` asset from `deck/assets/<key>.glb` into a positioned THREE.Group.
- * Auto-normalizes height to `h`, grounds bottom center at y = 0, and tunes PBR envMapIntensity.
+ * Deduplicates concurrent in-flight parses so repeated buildings share ONE parsed geometry/texture set,
+ * frees the raw Base64 data URI from JS heap after parse (critical for iOS Safari RAM), and normalizes height to `h`.
  */
 export function loadGLB(key, {
-  h = 1.72, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0, envMapIntensity = 1.25, centerXZ = true, onReady = null,
+  h = 1.72, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0,
+  envMapIntensity = 1.25, centerXZ = true, castShadow = true, onReady = null,
 } = {}) {
   const grp = new THREE.Group();
   grp.position.set(x, y, z);
   grp.rotation.set(rx, ry, rz);
 
+  const hasCached = modelCache.has(key);
+  const hasPending = pendingCache.has(key);
   const uri = typeof window !== 'undefined' && window.__ASSETS && window.__ASSETS[key];
-  if (!uri) return { group: grp, ready: false };
+  if (!hasCached && !hasPending && !uri) return { group: grp, ready: false };
 
-  const mount = (srcScene) => {
+  const mount = (entry) => {
+    const { scene: srcScene, box, size, center } = entry;
     const model = srcScene.clone(true);
+    const doCast = castShadow && (!IS_MOBILE || h < 4.0);
     model.traverse((node) => {
       if (node.isMesh) {
-        node.castShadow = true;
+        node.castShadow = doCast;
         node.receiveShadow = true;
         if (node.material) {
           const mats = Array.isArray(node.material) ? node.material : [node.material];
           for (const m of mats) {
             if ('envMapIntensity' in m) m.envMapIntensity = envMapIntensity;
-            if (m.aoMap && 'aoMapIntensity' in m) m.aoMapIntensity = 1.15;
-            for (const tk of ['map', 'normalMap', 'roughnessMap']) {
-              if (m[tk]) m[tk].anisotropy = 8;
-            }
           }
         }
       }
     });
-    const box = new THREE.Box3().setFromObject(model);
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    box.getSize(size);
-    box.getCenter(center);
     const s = size.y > 1e-4 ? h / size.y : 1;
     model.scale.setScalar(s);
     model.position.set(centerXZ ? -center.x * s : 0, -box.min.y * s, centerXZ ? -center.z * s : 0);
@@ -244,14 +249,42 @@ export function loadGLB(key, {
     if (onReady) onReady(model, grp);
   };
 
-  if (modelCache.has(key)) {
+  if (hasCached) {
     mount(modelCache.get(key));
+  } else if (hasPending) {
+    pendingCache.get(key).push(mount);
   } else {
+    const waiters = [mount];
+    pendingCache.set(key, waiters);
     const buf = dataUriToArrayBuffer(uri);
     loader.parse(buf, '', (gltf) => {
-      modelCache.set(key, gltf.scene);
-      mount(gltf.scene);
+      const aniso = IS_MOBILE ? 2 : 8;
+      gltf.scene.traverse((node) => {
+        if (node.isMesh && node.material) {
+          const mats = Array.isArray(node.material) ? node.material : [node.material];
+          for (const m of mats) {
+            if (m.aoMap && 'aoMapIntensity' in m) m.aoMapIntensity = 1.15;
+            for (const tk of ['map', 'normalMap', 'roughnessMap']) {
+              if (m[tk]) m[tk].anisotropy = aniso;
+            }
+          }
+        }
+      });
+      const box = new THREE.Box3().setFromObject(gltf.scene);
+      const size = new THREE.Vector3();
+      const center = new THREE.Vector3();
+      box.getSize(size);
+      box.getCenter(center);
+      const entry = { scene: gltf.scene, box, size, center };
+      modelCache.set(key, entry);
+      pendingCache.delete(key);
+      // Release large Base64 string from JS heap now that GPU geometry/textures are parsed & cached
+      if (typeof window !== 'undefined' && window.__ASSETS && window.__ASSETS[key]) {
+        delete window.__ASSETS[key];
+      }
+      for (const fn of waiters) fn(entry);
     }, (err) => {
+      pendingCache.delete(key);
       console.error(`[loadGLB] failed to parse "${key}":`, err);
     });
   }

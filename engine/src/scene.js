@@ -6,7 +6,8 @@ import { E, clamp, lerp } from './engine/util.js';
 export function stage(ctx, { sky = 'dawn', fov = 40, near = 1, far = 30000, look = {}, clear = 0x000000, msaa = 4 } = {}) {
   const { gfx } = ctx;
   const qm = new URLSearchParams(location.search).get('msaa');   // ?msaa=N overrides (perf experiments)
-  const hdr = gfx.target({ samples: qm !== null ? +qm : msaa, depth: true, dyn: true });
+  const isMobile = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+  const hdr = gfx.target({ samples: qm !== null ? +qm : (isMobile ? 0 : msaa), depth: true, dyn: true });
   const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(fov, 16 / 9, near, far);
   const S = sky ? makeSky(sky) : null; if (S) scene.add(S.mesh);
   const ov = ctx.overlay();

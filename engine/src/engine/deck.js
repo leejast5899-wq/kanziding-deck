@@ -129,11 +129,13 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     cur = to; tr = null; trScale(false); sceneT0 = performance.now(); fire('move'); settle(); if (queued) { queued = 0; deck.advance(); }
   }
   function settle() {
-    // far scenes give their buffers back now; the neighbours get theirs a moment after arrival (not inside the cut)
-    R.forEach((r, i) => { if (Math.abs(i - cur) > 1) r.park(true); });
-    const here = cur; setTimeout(() => { if (tr || cur !== here) return; for (const d of [-1, 1]) { const r = R[cur + d]; if (r) r.park(false); } }, 400);
+    const isMobile = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+    // far scenes give their buffers back now; on mobile park all non-current scenes to stay well inside iOS Safari VRAM limits
+    const keepDist = isMobile ? 0 : 1;
+    R.forEach((r, i) => { if (Math.abs(i - cur) > keepDist) r.park(true); });
+    const here = cur; if (!isMobile) setTimeout(() => { if (tr || cur !== here) return; for (const d of [-1, 1]) { const r = R[cur + d]; if (r) r.park(false); } }, 400);
     for (const k in T) if (k !== 'fade' && T[k].inst && !T[k].parked && k !== (scenes[cur + 1] || {}).enterWith && k !== scenes[cur].enterWith) { gfx.park(T[k], true); T[k].parked = true; }
-    if (!headless) for (const d of [1, 2]) { const r = R[cur + d]; if (r && !r._warm) setTimeout(() => warm(r, { bg: d === 1 ? true : 'idle' }), 250 * d); }
+    if (!headless && !isMobile) for (const d of [1, 2]) { const r = R[cur + d]; if (r && !r._warm) setTimeout(() => warm(r, { bg: d === 1 ? true : 'idle' }), 250 * d); }
   }
   // compile every program a callback would draw, without drawing: render() is swapped for compileAsync, which uses
   // KHR_parallel_shader_compile where available, so shader compilation no longer freezes the main thread
@@ -221,11 +223,13 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
   }
   function resize() {
     snapBox();
-    const cw = canvas.clientWidth || innerWidth, ch = canvas.clientHeight || innerHeight; const coarse = matchMedia('(pointer:coarse)').matches; let dpr = Math.min(devicePixelRatio || 1, 3);
+    const cw = canvas.clientWidth || innerWidth, ch = canvas.clientHeight || innerHeight;
+    const coarse = matchMedia('(pointer:coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+    let dpr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 3);
     if (qs.get('px')) dpr = +qs.get('px');
-    // the canvas is a fixed 16:9 box (CSS); render it at the device's real pixel density, capped by a pixel budget (phones ~1080p,
+    // the canvas is a fixed 16:9 box (CSS); render it at the device's real pixel density, capped by a pixel budget (phones ~720p,
     // desktop 4K — a weaker GPU is handled by the adaptive 3D scale, which keeps text and UI at full resolution)
-    let W = cw * dpr, H = ch * dpr; const k = Math.min(1, Math.sqrt((coarse ? 1920 * 1080 : 3840 * 2160) / (W * H))); W = Math.round(W * k); H = Math.round(H * k);
+    let W = cw * dpr, H = ch * dpr; const k = Math.min(1, Math.sqrt((coarse ? 1280 * 720 : 3840 * 2160) / (W * H))); W = Math.round(W * k); H = Math.round(H * k);
     const key = W + 'x' + H + '@' + Q; if (key === lastSize) return; lastSize = key;   // nothing changed: don't reallocate targets or re-raster text
     view.resize(W, H); gfx.resize(Math.max(2, Math.round(W * Q)), Math.max(2, Math.round(H * Q)), W, H); ppu = view.scale * Q; view.ppu = ppu; gfx.q = Q; type.refresh();
     for (const r of R) if (r.ready && r.inst.resize) r.inst.resize();
