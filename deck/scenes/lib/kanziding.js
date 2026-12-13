@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { CAST } from './cast.js';
 import { paperMat, card, scatter } from './paper.js';
 import { signTex, makeSoftSpot, makeDust, makeCinemaCam, makeSightline, makeViewfinderReticle } from './noir.js';
-import { loadGLB } from './gltf.js';
+import { loadGLB, hasGLB } from './gltf.js';
 
 export { signTex, makeSoftSpot, makeDust, makeCinemaCam, makeSightline, makeViewfinderReticle };
 
@@ -491,9 +491,7 @@ export function makeStandee(ctx, key, { h = 1.72, x = 0, y = 0, z = 0, ry = 0 } 
   const role = key.startsWith('cast_') ? key.slice(5) : null;
   const tripoKey = role ? `tripo_${role}` : null;
   const maqKey = role ? `maquette_${role}` : null;
-  const glbKey = (typeof window !== 'undefined' && window.__ASSETS)
-    ? (window.__ASSETS[tripoKey] ? tripoKey : (window.__ASSETS[maqKey] ? maqKey : null))
-    : null;
+  const glbKey = hasGLB(tripoKey) ? tripoKey : (hasGLB(maqKey) ? maqKey : null);
   if (glbKey) {
     const figurine = loadGLB(glbKey, { h, x: 0, y: 0, z: 0, ry: 0, envMapIntensity: 1.05, centerXZ: false });
     grp.add(figurine.group);

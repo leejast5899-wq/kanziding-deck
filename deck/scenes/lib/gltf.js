@@ -208,6 +208,14 @@ export function addPBRStageLights(scene, {
   return { hemi, keyL, rimL, ptL };
 }
 
+export function hasGLB(key) {
+  return Boolean(key) && (
+    modelCache.has(key) ||
+    pendingCache.has(key) ||
+    Boolean(typeof window !== 'undefined' && window.__ASSETS && window.__ASSETS[key])
+  );
+}
+
 /**
  * Load an embedded `.glb` asset from `deck/assets/<key>.glb` into a positioned THREE.Group.
  * Deduplicates concurrent in-flight parses so repeated buildings share ONE parsed geometry/texture set,
