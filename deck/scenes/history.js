@@ -93,8 +93,8 @@ export const history = {
 
     const auctioneer = makeStandee(ctx, 'cast_auctioneer_inspect', { h: 1.62, x: 3.65, y: 0.36, z: -0.15, ry: -0.58 });
     scene.add(auctioneer.group);
-    const cardHist = makeDioramaCard(ctx, W, 'card_market_overview', {
-      h: 1.45, title: '1970 年代旭川河加蓋轉型', sub: '義隆魚行帶頭由乾貨改做生鮮「現流仔」', accent: '#FF9233',
+    const cardHist = makeDioramaCard(ctx, W, 'photo_02_history', {
+      h: 1.45, title: '百年街屋騎樓開盤實景', sub: '鏡週刊・徐婉卿（2016）｜全台唯一市中心私營魚市', accent: '#FF9233',
     });
     cardHist.group.position.set(-3.55, 2.15, -3.25); cardHist.group.rotation.y = 0.28; scene.add(cardHist.group);
 

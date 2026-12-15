@@ -6,7 +6,7 @@ import { shell } from './lib/shell.js';
 import { rig } from './lib/kit.js';
 import { paperWorld, paperMat, backdrop } from './lib/paper.js';
 import {
-  blueprintFloorTex, makeStandee, makePaperSlate, makePulseRings, makeSightline, makeDust, signTex,
+  blueprintFloorTex, makeStandee, makeDioramaCard, makePaperSlate, makePulseRings, makeSightline, makeDust, signTex,
 } from './lib/kanziding.js';
 import { loadGLB, addPBRStageLights } from './lib/gltf.js';
 
@@ -104,9 +104,14 @@ export const blocking = {
     const lavRings = makePulseRings(scene, { pos: [1.35, 0.025, -0.55], color: '#FF9233', count: 3, maxR: 1.35 });
     const boomRings = makePulseRings(scene, { pos: [0.25, 0.025, 1.35], color: '#38BDF8', count: 3, maxR: 1.65 });
 
-    // Single tactical zone callout above the red unloading lane (visual subtraction: removed crowded sl1/sl2!)
+    // Single tactical zone callout above the red unloading lane + real site reference card at corridor end
     const sl0 = makePaperSlate('紅區：拖板車卸貨動線・嚴禁架腳架', { w: 2.25, h: 0.34, border: '#ff5247' });
     sl0.position.set(-1.65, 2.02, 0.4); sl0.lookAt(-1.65, 2.02, 6.0); scene.add(sl0);
+
+    const cardSite = makeDioramaCard(ctx, W, 'photo_06_blocking', {
+      h: 1.26, title: '孝一路窄巷實景對照', sub: '三立新聞現場直擊｜單腳架貼柱一秒讓路', accent: '#38BDF8',
+    });
+    cardSite.group.position.set(1.05, 2.48, -3.15); cardSite.group.rotation.y = 0.0; scene.add(cardSite.group);
 
     const dust = makeDust(scene, { color: '#38BDF8', color2: '#FF9233', count: 75 });
 

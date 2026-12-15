@@ -100,6 +100,11 @@ export const literature = {
     });
     cardMicro.group.position.set(2.35, 1.65, 0.55); cardMicro.group.rotation.y = -0.58; scene.add(cardMicro.group);
 
+    const cardPts = makeDioramaCard(ctx, W, 'photo_03_literature', {
+      h: 1.24, title: '公視《我又在市場待了一整天》', sub: '既有代表作品｜重氛圍而缺糶手白日作息', accent: '#38BDF8',
+    });
+    cardPts.group.position.set(-2.55, 1.88, -1.05); cardPts.group.rotation.y = 0.46; scene.add(cardPts.group);
+
     const auctioneer = makeStandee(ctx, 'cast_auctioneer_inspect', { h: 1.72, x: -2.15, y: 0, z: 0.72, ry: 0.52 });
     scene.add(auctioneer.group);
 

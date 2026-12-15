@@ -6,7 +6,7 @@ import { shell } from './lib/shell.js';
 import { rig } from './lib/kit.js';
 import { paperWorld, paperMat, backdrop } from './lib/paper.js';
 import {
-  woodFloorTex, makeStandee, makePaperSlate, makeSoftSpot, makeDust,
+  woodFloorTex, makeStandee, makeDioramaCard, makePaperSlate, makeSoftSpot, makeDust,
 } from './lib/kanziding.js';
 import { loadGLB, addPBRStageLights } from './lib/gltf.js';
 
@@ -87,6 +87,17 @@ export const interviews = {
     // Sculpted Blender Hinoki Sushi Counter + Yanagiba Sashimi Knife + Indigo Ceramic Plate!
     const sushiGLB = loadGLB('hero_sushi_counter', { h: 0.86, x: 1.25, y: 0.24, z: 0.08, ry: -0.28, envMapIntensity: 1.15 });
     scene.add(sushiGLB.group);
+
+    // Real field photo cards framing the auctioneer & sushi chef cross-verification
+    const cardAuc = makeDioramaCard(ctx, W, 'photo_07a_auctioneer', {
+      h: 1.28, title: '老糶手魚籃喊價實景', sub: '圖片來源：食力 foodNEXT', accent: '#FF9233',
+    });
+    cardAuc.group.position.set(-2.35, 2.35, -2.55); cardAuc.group.rotation.y = 0.28; scene.add(cardAuc.group);
+
+    const cardChef = makeDioramaCard(ctx, W, 'photo_07b_chef', {
+      h: 1.28, title: '日料主廚板前現流鮮魚', sub: '圖片來源：食力 foodNEXT', accent: '#38BDF8',
+    });
+    cardChef.group.position.set(2.35, 2.35, -2.55); cardChef.group.rotation.y = -0.28; scene.add(cardChef.group);
 
     // 3 Subtle Cross-Verification Light Arcs connecting all 4 mirrors
     const arcMats = [];

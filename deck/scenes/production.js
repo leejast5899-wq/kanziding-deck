@@ -6,7 +6,7 @@ import { shell } from './lib/shell.js';
 import { rig } from './lib/kit.js';
 import { paperWorld, paperMat, backdrop } from './lib/paper.js';
 import {
-  woodFloorTex, makeStandee, makePaperSlate, makeSoftSpot, makeDust, signTex,
+  woodFloorTex, makeStandee, makeDioramaCard, makePaperSlate, makeSoftSpot, makeDust, signTex,
 } from './lib/kanziding.js';
 import { loadGLB, addPBRStageLights } from './lib/gltf.js';
 
@@ -112,6 +112,11 @@ export const production = {
     const dp = makeStandee(ctx, 'cast_dp', { h: 1.72, x: -3.25, y: 0, z: -0.35, ry: 0.42 });
     const snd = makeStandee(ctx, 'cast_sound', { h: 1.75, x: 3.30, y: 0, z: -0.35, ry: -0.42 });
     scene.add(dp.group, snd.group);
+
+    const cardGear = makeDioramaCard(ctx, W, 'photo_08_gear', {
+      h: 1.16, title: '自有 FE 20-70mm F4 G', sub: '搭配 Sony ZV-E1 零外租高感光實拍', accent: '#38BDF8',
+    });
+    cardGear.group.position.set(3.25, 2.65, -1.65); cardGear.group.rotation.y = -0.36; scene.add(cardGear.group);
 
     const dust = makeDust(scene, { color: '#F7F3E8', color2: '#38BDF8', count: 80 });
 

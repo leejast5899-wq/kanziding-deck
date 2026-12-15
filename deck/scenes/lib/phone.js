@@ -51,15 +51,28 @@ export function phoneLayer(ctx, S, { index = 1, total = 11 } = {}) {
   P({ x: 0, y: PIC.y, w: 1920, h: 8, color: BLUE, color2: ORANGE, gradAngle: 0, order: 1 });       // top bright-blue -> warm-orange band
   P({ x: X, y: 1080 - PIC.y - 86, w: 1920 - 2 * X, h: 1, color: '#243B61', order: 1 });           // subtle indigo footer rule
   const WORDS = slideWords();
-  const kick = sov.add(ctx.text(`${WORDS.lesson.replace('{n}', num)}　${S.title}`, { x: X, y: 178, size: 25, weight: 600, font: 'mono', color: BLUE, tracking: 0.16, valign: 'middle', order: 2, shadow: 0 }));
-  const title = sov.add(ctx.text(sl.title, { x: X, y: 222, size: 78, weight: 900, font: 'serif', color: INK, tracking: 0.02, valign: 'top', maxWidth: 1620, leading: 1.15, order: 2, shadow: 0 }));
-  const big = sov.add(ctx.text(num, { x: 1920 - X + 10, y: 560, size: 390, weight: 600, font: 'mono', color: '#142544', tracking: -0.04, align: 'right', valign: 'middle', order: 1, shadow: 0 }));
-  const rule = P({ x: X, y: 352, w: 128, h: 6, color: ORANGE, order: 2 });
-  const n = sl.points.length, gap = n > 3 ? 104 : 124, y0 = 438;
+  const hasPhoto = !!(sl.photo && (window.__ASSETS || {})[sl.photo]);
+  const kick = sov.add(ctx.text(`${WORDS.lesson.replace('{n}', num)}　${S.title}`, { x: X, y: 174, size: 25, weight: 600, font: 'mono', color: BLUE, tracking: 0.16, valign: 'middle', order: 2, shadow: 0 }));
+  const title = sov.add(ctx.text(sl.title, { x: X, y: 214, size: hasPhoto ? 72 : 78, weight: 900, font: 'serif', color: INK, tracking: 0.02, valign: 'top', maxWidth: 1620, leading: 1.15, order: 2, shadow: 0 }));
+  const big = sov.add(ctx.text(num, { x: 1920 - X + 10, y: hasPhoto ? 228 : 560, size: hasPhoto ? 196 : 390, weight: 600, font: 'mono', color: '#142544', tracking: -0.04, align: 'right', valign: 'middle', order: 1, shadow: 0 }));
+  const rule = P({ x: X, y: hasPhoto ? 336 : 352, w: 128, h: 6, color: ORANGE, order: 2 });
+  const n = sl.points.length, gap = hasPhoto ? (n > 3 ? 112 : 132) : (n > 3 ? 104 : 124), y0 = hasPhoto ? 426 : 438;
   const pts = sl.points.map((t, i) => ({
     dot: P({ x: X + 4, y: y0 + i * gap - 9, w: 18, h: 18, r: 4, color: i === 0 ? ORANGE : BLUE, order: 2 }),
-    t: sov.add(ctx.text(t, { x: X + 52, y: y0 + i * gap, size: 46, weight: 500, font: 'sans', color: INK, tracking: 0.01, valign: 'middle', maxWidth: 1560, order: 2, shadow: 0 })),
+    t: sov.add(ctx.text(t, { x: X + 48, y: y0 + i * gap, size: hasPhoto ? 36 : 46, weight: 500, font: 'sans', color: INK, tracking: 0.01, valign: 'middle', maxWidth: hasPhoto ? 820 : 1560, leading: 1.32, order: 2, shadow: 0 })),
   }));
+  // Right-side editorial photo card (1200x800 exact 3:2) with caption & source credit
+  let photoCard = null;
+  if (hasPhoto) {
+    const cx = 1060, cy = 352, cw = 710, ch = 518, pad = 14, pw = cw - pad * 2, ph = Math.round(pw / 1.5);
+    const pTex = ctx.tex(sl.photo, { srgb: false });
+    pTex.flipY = false;
+    const frame = P({ x: cx, y: cy, w: cw, h: ch, r: 14, color: '#0F1F3D', stroke: '#2A4570', strokeW: 2, shadow: 0.26, order: 2, alpha: 0 });
+    const bar = P({ x: cx + 18, y: cy, w: 132, h: 5, r: 2, color: ORANGE, order: 3, alpha: 0 });
+    const pic = sov.add(new ctx.Img(pTex, { x: cx + pad, y: cy + pad, w: pw, h: ph, r: 8, order: 3, alpha: 0 }));
+    const capTxt = sl.photoCap ? sov.add(ctx.text(sl.photoCap, { x: cx + pad + 2, y: cy + pad + ph + 26, size: 20, weight: 400, font: 'sans', color: '#B8CDE4', tracking: 0.03, valign: 'middle', maxWidth: pw - 4, order: 3, shadow: 0 })) : null;
+    photoCard = { frame, bar, pic, capTxt };
+  }
   const foot = sov.add(ctx.text(WORDS.footer, { x: X, y: 1080 - PIC.y - 46, size: 22, weight: 400, font: 'sans', color: SUB, tracking: 0.10, valign: 'middle', order: 2, shadow: 0 }));
   // reference row: the label is part of the slide; the icon chips are real links laid over the slide once it fills the frame
   const RY = 846, touch = matchMedia('(pointer:coarse)').matches, CH = touch ? 100 : 64, CG = touch ? 24 : 18;
@@ -117,6 +130,13 @@ export function phoneLayer(ctx, S, { index = 1, total = 11 } = {}) {
       kick.show(K(0.2, 0.9, E.lin), { style: 'fade', by: 'line', stagger: 0 });
       title.show(K(tIn, tIn + 0.8, E.lin), { style: 'rise', by: 'line', stagger: 0 });
       rule.alpha(K(tIn + 0.3, tIn + 0.9, E.lin));
+      if (photoCard) {
+        const kp = K(tIn + 0.4, tIn + 1.1, E.out2);
+        photoCard.frame.alpha(kp);
+        photoCard.bar.alpha(kp);
+        photoCard.pic.alpha(kp);
+        if (photoCard.capTxt) photoCard.capTxt.show(K(tIn + 0.7, tIn + 1.3, E.lin), { style: 'fade', by: 'line', stagger: 0 });
+      }
       pts.forEach((q, i) => { const a = tIn + 0.8 + i * 1.0; q.t.show(K(a, a + 0.6, E.lin), { style: 'rise', by: 'line', stagger: 0 }); q.dot.alpha(K(a, a + 0.3, E.lin)); });
       big.show(K(1.6, 2.6, E.lin), { style: 'fade', by: 'line', stagger: 0 });
       foot.show(1, { style: 'fade', by: 'line', stagger: 0 }); page.show(1, { style: 'fade', by: 'line', stagger: 0 });
