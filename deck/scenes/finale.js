@@ -28,7 +28,7 @@ export const finale = {
 
     const ov = st.ov, T = (str, o) => ov.add(ctx.text(str, { shadow: 0, valign: 'middle', order: 5, ...o }));
     const X = 150;
-    const kick = T('終章　·　期末企畫十大要件一張地圖', { x: X + 86, y: 245, size: 20, weight: 300, color: GOLD, tracking: 0.45 });
+    const kick = T('終章　·　期末企畫十一要件一張地圖', { x: X + 86, y: 245, size: 20, weight: 300, color: GOLD, tracking: 0.45 });
     const kickRule = ov.add(new ctx.Panel({ x: X, y: 245, w: 64, h: 1, color: GOLD, order: 5 }));
     const title = T('凌晨兩點的崁仔頂', { x: X - 6, y: 350, size: 96, weight: 900, font: 'serif', color: PAPERC, tracking: 0.05 });
     const sub = T('基隆百年街屋魚市「糶手」的眼力與手藝去留', { x: X, y: 446, size: 26, weight: 500, font: 'serif', color: AMBER, tracking: 0.06 });

@@ -1,4 +1,4 @@
-// 07 interviews — 沿一比一清晨孝一路騎樓橫移跟拍四類受訪者（義隆魚行老糶手／分級理貨學徒／街角日料吧台主廚／食魚走讀團隊）
+// 07 interviews — 沿一比一清晨孝一路騎樓橫移跟拍三面向立體受訪視角（義隆魚行老糶手／親近家人與競爭同行／學徒／街角日料主廚／食魚走讀團隊）
 import * as THREE from 'three';
 import { stage, E, clamp } from '@engine/scene.js';
 import { byId } from '../script.js';

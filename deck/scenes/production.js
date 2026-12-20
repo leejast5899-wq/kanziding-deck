@@ -1,4 +1,4 @@
-// 08 production — 清晨收工一比一孝一路街口器材工作桌：自有 ZV-E1+24-70mm F2.8 與 T7 SSD × 動態立體預算柱 × 桌面雙軌場記板
+// 08 production — 清晨收工一比一孝一路街口器材工作桌：自有 ZV-E1+FE 20-70mm F4 G 與 T7 SSD × 動態立體預算柱 × 桌面雙軌場記板
 import * as THREE from 'three';
 import { stage, E, clamp } from '@engine/scene.js';
 import { byId } from '../script.js';
@@ -162,7 +162,7 @@ export const production = {
       leg.position.set(lx, 0.43, 0.22 + lz); leg.castShadow = true; scene.add(leg);
     }
 
-    // Hero Left: Sony ZV-E1 + 24-70mm F2.8 + Shotgun Mic + Monopod + T7 SSD
+    // Hero Left: Sony ZV-E1 + FE 20-70mm F4 G + Shotgun Mic + Monopod + T7 SSD
     const camRigGLB = loadGLB('hero_zv_e1_rig', { h: 1.08, x: -1.78, y: 0.94, z: 0.42, ry: 0.42, envMapIntensity: 1.2 });
     const camSpot = makeSoftSpot(W, { color: '#38BDF8', opacity: 0.070, r: 1.10, h: 2.4, pos: [-1.78, 2.05, 0.42] });
     scene.add(camRigGLB.group, camSpot.mesh);
@@ -175,7 +175,7 @@ export const production = {
       { title: '交通', amt: '$2,000', h: 0.66, color: '#FF9233' },
       { title: '禮品', amt: '$1,500', h: 0.50, color: '#F7F3E8' },
       { title: '防潮', amt: '$800', h: 0.36, color: '#38BDF8' },
-      { title: '雜支', amt: '$700', h: 0.28, color: '#7AA7D8' },
+      { title: '授權', amt: '$700', h: 0.28, color: '#7AA7D8' },
     ];
     const bars = budgetData.map((b, i) => {
       const bx = 0.30 + i * 0.52;
