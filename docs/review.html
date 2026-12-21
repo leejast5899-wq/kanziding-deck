@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>T14《凌晨兩點的崁仔頂》互動背誦與上台複習手冊</title>
+<style>
+  :root {
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --surface-soft: #F3F2EE;
+    --border: #E2E0D8;
+    --border-strong: #CBD5E1;
+    --text: #1E2430;
+    --text-muted: #5A6270;
+    --primary: #312E81;
+    --primary-mid: #4338CA;
+    --primary-light: #EEF2FF;
+    --lav-bg: #EDE9FE;
+    --lav-text: #4C1D95;
+    --lav-border: #DDD6FE;
+    --mint-bg: #ECFDF5;
+    --mint-border: #A7F3D0;
+    --mint-text: #065F46;
+    --amber-bg: #FFF7ED;
+    --amber-border: #FED7AA;
+    --amber-text: #9A3412;
+    --anno-color: #7C3AED;
+    --anno-bg: rgba(124, 58, 237, 0.12);
+    --danger: #B91C1C;
+    --shadow-sm: 0 1px 3px rgba(30, 36, 48, 0.06);
+    --shadow-md: 0 8px 24px rgba(30, 36, 48, 0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --topbar-h: 58px;
+    --bottombar-h: 64px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .serif-en {
+    font-family: Georgia, "Times New Roman", "Noto Serif", serif;
+  }
+
+  /* ── Top Bar ── */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--topbar-h);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 90;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 14.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-badge {
+    background: var(--primary);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .icon-btn:hover { background: var(--primary-light); border-color: var(--primary-mid); color: var(--primary); }
+  .icon-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .icon-btn.primary:hover { background: var(--primary-mid); }
+  .icon-btn.active { background: var(--lav-bg); border-color: var(--anno-color); color: var(--lav-text); }
+  .count-pill {
+    background: var(--anno-color);
+    color: #fff;
+    font-size: 11px;
+    padding: 0 6px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+
+  /* ── Storage Warning Banner ── */
+  #storageWarning {
+    display: none;
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    color: var(--amber-text);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  /* ── Main Reading Stage ── */
+  .stage {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: calc(var(--topbar-h) + 20px) 18px calc(var(--bottombar-h) + 28px);
+    min-height: 100vh;
+  }
+
+  .page-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ── Hero Banner (Home) ── */
+  .hero {
+    background: linear-gradient(135deg, #312E81 0%, #4338CA 65%, #4F46E5 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 22px;
+  }
+  .hero-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #C7D2FE;
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    line-height: 1.25;
+  }
+  .hero-sub {
+    margin: 0 0 14px;
+    color: #E0E7FF;
+    font-size: 15px;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .hero-chip {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 99px;
+    color: #fff;
+  }
+  .hero-chip.warn {
+    background: rgba(251, 146, 60, 0.28);
+    border-color: rgba(253, 186, 116, 0.65);
+    color: #FFEDD5;
+    font-weight: 600;
+  }
+
+  /* ── Home Search & Quick Grid ── */
+  .search-bar-wrap {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .search-input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary-mid); background: #fff; }
+  .search-results {
+    display: none;
+    position: absolute;
+    top: 48px; left: 0; right: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    max-height: 360px;
+    overflow-y: auto;
+    z-index: 40;
+    padding: 6px;
+  }
+  .search-item {
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--surface-soft);
+  }
+  .search-item:last-child { border-bottom: none; }
+  .search-item:hover { background: var(--primary-light); }
+  .search-item .st { font-size: 13px; font-weight: 700; color: var(--primary); }
+  .search-item .ss { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--primary); margin-top: 2px; }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 14px 0 22px;
+  }
+  .toc-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+  }
+  .toc-card:hover {
+    border-color: var(--primary-mid);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .toc-card.done { border-left: 4px solid #10B981; }
+  .toc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .toc-num { font-size: 11.5px; font-weight: 800; color: var(--primary-mid); background: var(--primary-light); padding: 2px 7px; border-radius: 6px; }
+  .toc-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .toc-meta { font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 8px; }
+  .prio-3 { color: #B45309; background: #FEF3C7; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+  .prio-2 { color: #3730A3; background: #E0E7FF; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+  .prio-1 { color: #475569; background: #F1F5F9; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+  .done-badge { color: #065F46; background: #D1FAE5; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 99px; }
+
+  .module-jumps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .module-btn {
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .module-btn:hover { border-color: var(--primary-mid); background: var(--primary-light); }
+  .module-btn strong { display: block; font-size: 15px; color: var(--primary); margin-bottom: 3px; }
+  .module-btn span { font-size: 12.5px; color: var(--text-muted); }
+
+  .info-box {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--amber-text);
+    margin: 14px 0;
+  }
+  .info-box.mint {
+    background: var(--mint-bg);
+    border-color: var(--mint-border);
+    color: var(--mint-text);
+  }
+  .info-box.indigo {
+    background: var(--primary-light);
+    border-color: #C7D2FE;
+    color: var(--primary);
+  }
+
+  /* ── Chapter Header & Sections ── */
+  .ch-header {
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+  .ch-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: var(--primary-mid);
+    font-weight: 700;
+  }
+  .ch-title { margin: 0; font-size: 24px; color: var(--primary); line-height: 1.3; }
+  .ch-en { margin: 4px 0 10px; font-size: 14.5px; color: var(--text-muted); font-style: italic; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    font-size: 12.5px;
+    background: var(--bg);
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .meta-grid span strong { color: var(--primary); }
+
+  .ch-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+
+  .kw-box {
+    background: var(--lav-bg);
+    border: 1px solid var(--lav-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .kw-box h3 { margin: 0 0 10px; font-size: 13.5px; color: var(--lav-text); letter-spacing: 0.03em; }
+  .kw-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .kw-pill {
+    background: #fff;
+    border: 1px solid #C4B5FD;
+    color: var(--lav-text);
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .kw-pill em { font-style: normal; font-weight: 500; color: #6D28D9; font-size: 11.5px; margin-left: 5px; }
+  .thesis-zh { font-size: 14.5px; font-weight: 700; color: #1E1B4B; margin: 0 0 6px; }
+  .thesis-en {
+    font-size: 13.5px;
+    color: var(--mint-text);
+    background: var(--mint-bg);
+    border: 1px solid var(--mint-border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 0;
+  }
+
+  .logic-chain-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary-mid);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+  }
+  .logic-chain-card h3 { margin: 0 0 8px; font-size: 13.5px; color: var(--primary); }
+  .chain-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .chain-node {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid #C7D2FE;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .chain-arrow { color: var(--primary-mid); font-weight: 800; font-size: 13px; }
+  .one-line-mem { font-size: 13px; color: var(--amber-text); background: var(--amber-bg); padding: 7px 11px; border-radius: 8px; border: 1px solid var(--amber-border); margin: 0; }
+
+  .sec-block { margin-bottom: 20px; }
+  .sec-heading {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 18px 0 10px;
+    padding-left: 10px;
+    border-left: 3.5px solid var(--primary-mid);
+  }
+  .sec-list { margin: 0; padding-left: 20px; }
+  .sec-list li { margin-bottom: 7px; font-size: 14.5px; }
+
+  .data-table-wrap { overflow-x: auto; margin: 10px 0 14px; border-radius: 10px; border: 1px solid var(--border); }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+  table.data-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 11px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  table.data-table td {
+    padding: 9px 11px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.data-table tr:nth-child(even) td { background: #FAF9F6; }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .focus-panel {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .focus-panel.supp {
+    background: var(--primary-light);
+    border-color: #C7D2FE;
+  }
+  .focus-panel h4 { margin: 0 0 8px; font-size: 14px; color: var(--amber-text); }
+  .focus-panel.supp h4 { color: var(--primary); }
+  .focus-panel ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+  .focus-panel li { margin-bottom: 6px; }
+
+  .deep-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+  }
+  .deep-q { font-weight: 700; color: var(--primary); margin: 0 0 6px; font-size: 14.5px; }
+  .deep-row { font-size: 13.5px; margin: 3px 0; }
+  .deep-tag { display: inline-block; min-width: 44px; font-weight: 700; color: var(--primary-mid); }
+
+  .bilingual-card {
+    border: 1px solid var(--mint-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .bi-head {
+    background: #D1FAE5;
+    color: var(--mint-text);
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bi-zh { padding: 11px 14px; font-size: 14px; background: #fff; border-bottom: 1px solid var(--mint-border); }
+  .bi-en { padding: 10px 14px; font-size: 13.5px; background: var(--mint-bg); color: var(--mint-text); }
+
+  /* ── Collapsible Q&A Cards ── */
+  .qa-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px 0 12px;
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--border-strong);
+  }
+  .qa-section-head h3 { margin: 0; font-size: 17px; color: var(--primary); }
+
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .qa-card.open { border-color: var(--primary-mid); }
+  .qa-q {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: none;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .qa-q:hover { background: var(--surface-soft); }
+  .qa-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--lav-bg);
+    color: var(--lav-text);
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .qa-chevron { flex-shrink: 0; color: var(--primary-mid); font-weight: 800; transition: transform 0.15s; }
+  .qa-card.open .qa-chevron { transform: rotate(180deg); }
+  .qa-body {
+    display: none;
+    padding: 12px 15px 14px;
+    border-top: 1px solid var(--border);
+    background: #FCFCFA;
+    font-size: 13.5px;
+  }
+  .qa-card.open .qa-body { display: block; }
+  .ans-en {
+    background: var(--mint-bg);
+    border: 1px solid var(--mint-border);
+    color: var(--mint-text);
+    padding: 8px 11px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .ans-zh { margin-bottom: 8px; color: var(--text); }
+  .ans-kw { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+  .ans-kw span { background: var(--lav-bg); color: var(--lav-text); font-size: 11.5px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+  .ans-tip { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber-text); padding: 6px 10px; border-radius: 7px; font-size: 12.5px; }
+
+  /* ── Mock Test Controls ── */
+  .mt-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  .mt-filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mt-progress-wrap { font-size: 13px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+  .mini-bar { width: 120px; height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+  .mini-bar-fill { height: 100%; background: #10B981; transition: width 0.2s; }
+  .mt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed var(--border);
+  }
+  .mt-mark-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mt-mark-btn.mastered.on { background: #D1FAE5; border-color: #10B981; color: #065F46; }
+  .mt-mark-btn.unmastered.on { background: #FEE2E2; border-color: #EF4444; color: #991B1B; }
+  .jump-link {
+    font-size: 12px;
+    color: var(--primary-mid);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .jump-link:hover { text-decoration: underline; }
+
+  /* ── Cheat Sheet Cards ── */
+  .num-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 10px 0 18px;
+  }
+  .num-card {
+    background: var(--primary-light);
+    border: 1px solid #C7D2FE;
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .num-card .nv { font-size: 15px; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
+  .num-card .nd { font-size: 12.5px; color: var(--text); }
+
+  /* ── Annotation Highlight & Popovers ── */
+  mark.user-anno {
+    background: var(--anno-bg);
+    color: inherit;
+    border-bottom: 2.5px solid var(--anno-color);
+    border-radius: 2px;
+    padding: 0 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  mark.user-anno:hover { background: rgba(124, 58, 237, 0.24); }
+  mark.user-anno.pulse {
+    background: rgba(124, 58, 237, 0.36);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3);
+  }
+
+  #annoFloatBtn {
+    display: none;
+    position: fixed;
+    z-index: 200;
+    background: var(--primary);
+    color: #fff;
+    border: 1px solid #4F46E5;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+  }
+  #annoFloatBtn:hover { background: var(--anno-color); }
+
+  #annoTooltip {
+    display: none;
+    position: fixed;
+    z-index: 210;
+    max-width: 300px;
+    background: #1E1B4B;
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+    white-space: pre-wrap;
+  }
+
+  #contextMenu {
+    display: none;
+    position: fixed;
+    z-index: 220;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    padding: 5px;
+    min-width: 150px;
+  }
+  #contextMenu button {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+  }
+  #contextMenu button:hover { background: var(--primary-light); color: var(--primary); }
+  #contextMenu button.danger:hover { background: #FEE2E2; color: var(--danger); }
+
+  /* ── Modals & Drawer ── */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 250;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 480px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-md);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 17px; color: var(--primary); }
+  .modal-quote {
+    background: var(--lav-bg);
+    border-left: 3.5px solid var(--anno-color);
+    padding: 8px 11px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    color: var(--lav-text);
+    max-height: 90px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+  }
+  .modal textarea {
+    width: 100%;
+    min-height: 110px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+    outline: none;
+  }
+  .modal textarea:focus { border-color: var(--anno-color); }
+  .modal-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 230;
+    justify-content: flex-end;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    width: 100%;
+    max-width: 380px;
+    background: #fff;
+    height: 100%;
+    padding: 18px;
+    box-shadow: -6px 0 24px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+  }
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .drawer-head h3 { margin: 0; color: var(--primary); font-size: 17px; }
+  .anno-list-item {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--anno-color);
+    border-radius: 9px;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: var(--bg);
+  }
+  .anno-list-item:hover { background: var(--lav-bg); }
+  .anno-list-meta { font-size: 11px; font-weight: 700; color: var(--anno-color); margin-bottom: 4px; }
+  .anno-list-quote { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .anno-list-note { font-size: 13px; color: var(--text); font-weight: 600; white-space: pre-wrap; }
+
+  /* ── Fixed Bottom Flip Bar ── */
+  .bottombar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: var(--bottombar-h);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 90;
+    gap: 12px;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--primary);
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-btn:hover:not(:disabled) { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .prog-center { flex: 1; min-width: 0; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .prog-text { font-size: 12px; font-weight: 700; color: var(--text-muted); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prog-track { width: 100%; height: 6px; background: #E2E8F0; border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--anno-color)); transition: width 0.25s ease; }
+
+  /* ── Toast ── */
+  #toast {
+    display: none;
+    position: fixed;
+    bottom: calc(var(--bottombar-h) + 14px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1E1B4B;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 260;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ── Responsive Mobile ── */
+  @media (max-width: 820px) {
+    .page-shell { padding: 18px 15px; border-radius: 12px; }
+    .hero { padding: 20px 18px; }
+    .hero h1 { font-size: 22px; }
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .toc-grid, .two-col, .module-jumps, .num-grid, .meta-grid { grid-template-columns: 1fr; }
+    .hide-sm { display: none; }
+    .brand { font-size: 12.5px; }
+    .brand span:last-child { display: none; }
+    .topbar { padding: 0 10px; }
+    .bottombar { padding: 0 10px; }
+    .nav-btn { padding: 7px 11px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" id="brandHome" title="回到首頁與目錄">
+    <span class="brand-badge">T14</span>
+    <span>《凌晨兩點的崁仔頂》背誦與上台複習手冊</span>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnToc" title="目錄">☰ <span class="hide-sm">目錄</span></button>
+    <button class="icon-btn" id="btnMock" title="綜合閉卷自測">📝 <span class="hide-sm">自測</span></button>
+    <button class="icon-btn" id="btnCheat" title="考前最後一分鐘">⚡ <span class="hide-sm">速記</span></button>
+    <button class="icon-btn" id="btnAnnoDrawer" title="我的批註">💬 <span class="hide-sm">批註</span> <span class="count-pill" id="annoCount">0</span></button>
+    <button class="icon-btn primary" id="btnExport" title="匯出含全部個人批註的獨立 HTML">⬇ <span class="hide-sm">匯出批註HTML</span></button>
+  </div>
+</header>
+
+<main class="stage">
+  <div id="storageWarning">⚠️ 目前瀏覽器不支援或已停用 localStorage，批註與進度無法跨重整自動保留，請隨時點擊右上角「匯出批註HTML」保存備份！</div>
+  <article class="page-shell" id="pageContent"></article>
+</main>
+
+<footer class="bottombar">
+  <button class="nav-btn" id="btnPrev">← 上一頁</button>
+  <div class="prog-center">
+    <div class="prog-text" id="progText">第 1 / 15 頁</div>
+    <div class="prog-track"><div class="prog-fill" id="progFill" style="width:6.6%"></div></div>
+  </div>
+  <button class="nav-btn" id="btnNext">下一頁 →</button>
+</footer>
+
+<button id="annoFloatBtn" type="button">✏️ 寫批註</button>
+<div id="annoTooltip"></div>
+<div id="contextMenu"></div>
+
+<!-- Annotation Modal -->
+<div class="modal-backdrop" id="annoModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="annoModalTitle">
+    <h3 id="annoModalTitle">新增文字批註</h3>
+    <div class="modal-quote" id="annoModalQuote"></div>
+    <textarea id="annoTextarea" placeholder="輸入你的中文或英文背誦筆記、口說提醒、老師可能追問重點..."></textarea>
+    <div class="modal-actions">
+      <button class="icon-btn" id="btnAnnoDelete" style="color:var(--danger);border-color:#FECACA;display:none;">🗑️ 刪除批註</button>
+      <div style="display:flex;gap:8px;margin-left:auto;">
+        <button class="icon-btn" id="btnAnnoCancel">取消</button>
+        <button class="icon-btn primary" id="btnAnnoSave">💾 儲存批註</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Annotations Management Drawer -->
+<div class="drawer-backdrop" id="annoDrawer">
+  <div class="drawer">
+    <div class="drawer-head">
+      <h3>我的批註（<span id="drawerAnnoTotal">0</span>）</h3>
+      <button class="icon-btn" id="btnCloseDrawer">✕ 關閉</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--text-muted);margin:0;">選取任意文字後點「寫批註」或按右鍵新增；點下方項目可直接跳回對應頁面並高亮定位。</p>
+    <div id="annoListContainer" style="display:flex;flex-direction:column;gap:8px;"></div>
+    <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:8px;">
+      <button class="icon-btn primary" id="btnDrawerExport" style="flex:1;justify-content:center;">⬇ 匯出含批註 HTML</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script id="review-data" type="application/json">{"chapters": [{"id": "ch01", "num": "01", "title": "前言與選題母題：凌晨兩點醒來的百年騎樓魚市", "enTitle": "Prologue & Core Premise: The 2 AM Century-Old Arcade Fish Market", "meta": {"section": "企畫書第一章〈一、前言〉｜簡報 Slide 2", "speaker": "李丞凱（00:00–01:00）", "category": "紀實專題破題／選題動機與執行基礎", "docPage": "企畫書第 3 頁", "priority": "★★★ 核心重點", "priorityLevel": 3, "studyMin": 10}, "keywords": [{"zh": "崁仔頂漁市", "en": "Kanziding Fish Market"}, {"zh": "糶手（ㄊㄧㄠˋ ㄕㄡˇ）", "en": "Thio-tshiu / Fish Auctioneer"}, {"zh": "毛巾蓋手", "en": "Under-Towel Hand-Code Bidding"}, {"zh": "24 小時作息對照", "en": "24-Hour Day-Night Contrast"}, {"zh": "《黑手》跟拍默契", "en": "Prior Night-Shoot Experience"}], "thesisZh": "在電腦拍賣與冷凍定價普及的時代，基隆孝一路為何仍在午夜十二點切換成全台最大的市街批發魚市，並由糶手靠三秒眼力與口頭信用撐起百年技藝？", "thesisEn": "Even as computerized auctions dominate urban wholesale markets, Keelung's Kanziding Fish Market transforms at midnight into northern Taiwan's largest fresh-fish street auction, sustained by veteran auctioneers' split-second judgment and word-of-mouth trust.", "logicChain": ["白天安靜老街（孝一路拉鐵門）", "午夜 12:00 切換（冷藏車＋碎冰機＋百盞鹵素燈）", "核心人物出場（糶手看魚鰓、壓魚腹、毛巾蓋手）", "團隊優勢（基隆地緣＋《黑手》深夜實拍默契）", "雙版本成片規劃（15 分鐘主片＋10 分鐘新聞專題版）"], "oneLineMemory": "白日鐵門靜 → 午夜燈海亮 → 糶手三秒眼力毛巾成交 → 在地地緣＋《黑手》經驗 → 跟拍 24 小時追問技藝去留。", "coreSections": [{"heading": "一、場域晝夜反差與核心角色定位", "items": ["**地點座標**：基隆市仁愛區**孝一路**（忠二路至忠三路段為主戰場）。白天鐵門拉下、路面乾爽安靜，與一般老街無異。", "**午夜變身**：一過**午夜 12:00**，冷藏貨車倒車停靠、碎冰機運轉、上百盞鹵素燈亮起，**半小時內**切換成北台灣最大的生鮮漁貨批發場「崁仔頂漁市」。", "**糶手（ㄊㄧㄠˋ ㄕㄡˇ）定義**：站在每家魚行魚籃中央主持喊價與估價的拍賣員。他們在**幾秒內**看魚鰓、壓魚腹、捕捉買家眼神，或在「**毛巾蓋手**」下摸指節完成交易。"]}, {"heading": "二、組員背景與為什麼是我們來拍（老師最愛問的執行可行性）", "items": ["**在地地緣優勢**：組員**李丞凱**（大傳 3B・B3233362・編號 40）平時住在基隆，對孝一路深夜街區與周邊動線極為熟悉，降低半夜反覆場勘與建立信任的門檻。", "**前期合作實績**：李丞凱與**孔祥暐**（大傳 3B・B3232056・編號 39）先前已合作完成大貨車修車廠紀錄片**《黑手》**，累積了「兩人一機一收音」的深夜高噪現場跟拍默契。"]}, {"heading": "三、下學期成片與雙版本規格（切忌講錯時間）", "items": ["**主片片長**：規劃為 **10 至 20 分鐘**（暫定約 **15 分鐘**）深度紀錄短片，完整呈現資深糶手 24 小時作息與三面向訪談。", "**精簡版片長**：同步剪輯 **10 分鐘內（9–10 分鐘）**新聞專題版，專門對標《PeoPo 公民新聞獎》上限 10 分鐘之競賽規範。", "**本場發表規格**：12/22（二）**第 6 組壓軸**，上台報告時間 **12 分鐘**（全班僅 T1 與 T14 完整呈現企畫書十一要件）。"]}], "textbookFocus": ["企畫書第 3 頁〈一、前言〉強調「不重複觀光奇觀」，開篇直接建立**白天靜謐 vs 深夜沸騰**的視覺與聽覺對比。", "上台開場前 60 秒（00:00–01:00）由李丞凱主講：務必清楚唸出**「糶（ㄊㄧㄠˋ）手」**正確讀音，點出《黑手》合作經驗與 15 分鐘主片／10 分鐘專題版雙軌規劃。", "講者交棒句：「為何台灣多數大魚市都改電腦按鍵了，唯獨基隆還留在私營騎樓？接下來交給孔祥暐說明我們的全台三層比較。」"], "fullSupplement": ["【3D 簡報搭配要點】現場若使用《T14 最終版企畫書_3D簡報.html》，開場 00:00 先從封面切入 Scene 01 孝一路深夜鹵素燈畫面，營造「聲音先行」的沉浸感。", "【12/22 現場紅線】全組須著**正式服裝**，並於**上課打鐘前**攜帶 USB 將簡報拷貝至講桌電腦；攜帶企畫書與簡報紙本各 1 份（左上角訂書針）。"], "deepAnalysis": [{"q": "為什麼開場不直接從歷史年表講起，而要用「白天 vs 午夜孝一路」切入？", "point": "用空間感官反差建立紀錄片「現場感」，立刻區隔學術論文與影音專題。", "evidence": "企畫書〈一、前言〉第一段以鐵門、乾爽路面切到冷藏貨車、碎冰機與上百盞鹵素燈；〈四（二）〉更將此概念延伸為序幕 00:00–01:15 的「黑畫面聲音先行」。", "theme": "呼應本片核心美學：用真實環境原音（Diegetic Sound）與晝夜切分，帶出糶手背後被隱沒的生活代價。"}, {"q": "提及過去作品《黑手》在企畫審查上有什麼說服力？", "point": "證明「兩人小團隊」具備深夜高噪、油污／潮濕勞動場域的實戰能力，而非紙上談兵。", "evidence": "大貨車修車廠與魚市同樣具備低光、重機械噪音、受訪者惜字如金且高度重視安全動線的特徵。", "theme": "回應指導老師對學生組「半夜拍魚市太危險、兩個人拍得來嗎」的首要質疑。"}], "bilingualAnswers": [{"label": "30 秒破題口說定位（上台必背）", "zh": "白天拉下鐵門的基隆孝一路，一過午夜十二點就會在半小時內切換成北台灣最大的生鮮魚貨批發場。我們兩人有在地基隆地緣與先前合作紀錄片《黑手》的深夜實拍經驗，下學期將用 15 分鐘紀錄短片跟拍一位資深糶手的 24 小時作息，追問這門靠三秒眼力與口頭信用的台語拍賣技藝面臨何種斷層，又如何以新形式留存。", "en": "By day, Xiao 1st Road in Keelung is a quiet old street; past midnight, it transforms within thirty minutes into northern Taiwan's largest wholesale fish market. Drawing on our local familiarity and prior night-shoot experience on our mechanic documentary, this 15-minute documentary follows a veteran auctioneer's 24-hour cycle to examine how this oral, eye-driven craft faces generational decline and possible transformation."}, {"label": "雙版本片長與製作目標說明", "zh": "主片規劃為 10 至 20 分鐘（暫定 15 分鐘），確保足夠篇幅容納 24 小時作息與三面向交叉訪談；同時將精剪 10 分鐘以內的新聞專題版，以符合 PeoPo 公民新聞獎的片長門檻，達成一作多投。", "en": "Our main documentary runs around 15 minutes (within a 10–20 minute window) to capture both the 24-hour routine and multi-perspective interviews, while a concise under-10-minute feature cut will be produced for the PeoPo Citizen Journalism Award."}], "quiz": [{"id": "ch01-q1", "tag": "讀音與定義", "q": "「糶手」的正確注音讀法與字義來源為何？在崁仔頂主要負責什麼工作？", "enAns": "Pronounced 'tiào-shǒu' (Taiwanese: thio-tshiu), the character '糶' originally meant selling grain; in Taiwan's fish markets it refers to the auctioneer who grades fresh catches and leads rapid bidding.", "zhAns": "讀音為「ㄊㄧㄠˋ ㄕㄡˇ」（台語 thio-tshiu）。「糶」原指出售穀物，在台灣農漁批發市場專指站在魚籃中央、在幾秒內看魚鰓壓魚腹估價並主持喊價的拍賣員。", "keywords": ["ㄊㄧㄠˋ ㄕㄡˇ", "出售穀物", "魚籃中央主持喊價與估價"], "tip": "口頭發表切忌誤唸成「耀（ㄧㄠˋ）手」或「跳（ㄊㄧㄠˋ）手」寫錯字；記法：「出＋米＋翟」＝賣出穀物。"}, {"id": "ch01-q2", "tag": "場域時間", "q": "基隆孝一路何時開始切換成批發漁市？多快完成切換？有哪些代表性視覺與聲音標誌？", "enAns": "Right after midnight (12:00 AM), the street transforms within 30 minutes as refrigerated trucks back in, ice crushers roar, and hundreds of halogen lamps light up.", "zhAns": "一過午夜 12:00，在「半小時內」切換完成。標誌包括：冷藏貨車倒車停靠、碎冰機運轉、上百盞鹵素燈同時亮起。", "keywords": ["午夜 12:00", "半小時內", "冷藏貨車", "碎冰機", "上百盞鹵素燈"], "tip": "注意區分「午夜 12:00 切換」與主角「00:45 起床」、交易尖峰「01:30–05:30」、序幕字卡「02:15 AM」。"}, {"id": "ch01-q3", "tag": "核心動作", "q": "糶手在幾秒內完成估價與成交，哪四個具體現場動作是企畫書前言點出的？", "enAns": "Within seconds, the auctioneer inspects fish gills, presses fish bellies for firmness, reads buyers' eyes, or seals deals by touching fingers beneath a towel.", "zhAns": "① 看魚鰓、② 壓魚腹（辨別彈性與鮮度）、③ 捕捉買家眼神、④ 在「毛巾蓋手」下摸指節暗號成交。", "keywords": ["看魚鰓", "壓魚腹", "捕捉買家眼神", "毛巾蓋手摸指節"], "tip": "這四個動作同時也是第四章分鏡表裡最關鍵的手部特寫（CU）鏡頭清單。"}, {"id": "ch01-q4", "tag": "團隊執行力", "q": "如果老師問：「你們只有兩個人，半夜去基隆拍魚市撐得起來嗎？」請給出企畫書中的兩大證據。", "enAns": "Team member Li Cheng-Kai lives in Keelung and knows the night district well; both members previously co-produced the night-shift truck-mechanic documentary 'Black Hand' with a two-person camera-and-sound setup.", "zhAns": "① 地緣優勢：李丞凱平時住基隆，熟悉孝一路街區與交通；② 實拍實績：兩人先前合作完成大貨車修車廠紀錄片《黑手》，已具備「兩人一機一收音」在深夜高噪勞動現場跟拍的默契。", "keywords": ["李丞凱住基隆", "紀錄片《黑手》", "兩人一機一收音", "深夜跟拍默契"], "tip": "切記不要說「我們會再找人幫忙」，企畫書從頭到尾都是精實雙人編制（A 機掌鏡＋B 機兼安全看顧）。"}, {"id": "ch01-q5", "tag": "片長規劃", "q": "本專題下學期預計產出哪兩個版本？各自片長是多少？", "enAns": "A main documentary of 10–20 minutes (targeting ~15 minutes) plus a concise news feature version under 10 minutes (9–10 minutes) for PeoPo.", "zhAns": "① 主片紀錄短片：規劃 10 至 20 分鐘（暫定約 15 分鐘）；② 新聞專題精簡版：10 分鐘以內（9–10 分鐘），對標 PeoPo 公民新聞獎。", "keywords": ["10 至 20 分鐘（暫定 15 分鐘）", "10 分鐘內新聞專題版", "一作多投"], "tip": "易錯點：不要把「上台報告 12 分鐘」跟「成片 15 分鐘」搞混！12 分鐘是 12/22 課堂發表時間，15 分鐘是下學期紀錄片片長。"}, {"id": "ch01-q6", "tag": "選題立場", "q": "本片對「糶手技藝去留」的提問立場是什麼？是不是要呼籲年輕人回來接班？", "enAns": "Rather than forcing an idealistic 'youth return' narrative, the project asks what structural barriers cause generational decline and how veteran expertise can be preserved in new forms.", "zhAns": "不是！本片不硬湊「青年必定回流接班」的大團圓敘事，而是直面斷層現實，追問①為何技術難替代卻難交棒，以及②老職人經驗如何以紀錄檔案、食魚教育與文化走讀等新形式留存。", "keywords": ["不強求青年接班", "面臨何種斷層", "新形式留存"], "tip": "這點是王老師在課堂討論時特別肯定的務實視角，回答 Q&A 時拿出來非常加分。"}, {"id": "ch01-q7", "tag": "上台流程", "q": "12/22（二）T14 的上台順序、配速分工與必要攜帶物為何？", "enAns": "T14 presents 6th (finale) on Dec 22 for 12 minutes, split between Li Cheng-Kai and Kong Xiang-Wei; formal attire, USB pre-copied before the bell, and two top-left stapled handouts are required.", "zhAns": "第 6 組壓軸、全長 12 分鐘（李丞凱負責 Ch1、Ch4、Ch5、Ch8 器材預算甘特；孔祥暐負責 Ch2、Ch3、Ch6、Ch7；雙人結語）。必備：全組正式服裝、打鐘前帶 USB 拷貝簡報至講桌、企畫書與簡報紙本（左上角訂書針）。", "keywords": ["第 6 組壓軸", "12 分鐘", "正式服裝", "打鐘前 USB", "左上角訂書針"], "tip": "公告明言遲到可能喪失上台機會，務必提早進教室測試檔案與 3D 簡報。"}]}, {"id": "ch02", "num": "02", "title": "百年歷史與全台人工糶手三層比較", "enTitle": "Historical Roots & Nationwide 3-Tier Auction System Comparison", "meta": {"section": "企畫書第二章〈二（一）〉｜簡報 Slide 3", "speaker": "孔祥暐（01:00–02:30）", "category": "地方史脈絡／全台漁產制度比較／田野查核", "docPage": "企畫書第 3 頁", "priority": "★★★ 核心重點", "priorityLevel": 3, "studyMin": 12}, "keywords": [{"zh": "旭川河「崁仔」石階", "en": "Xuchuan River Stone Steps"}, {"zh": "1970 年代河道加蓋", "en": "1970s River Capping"}, {"zh": "義隆魚行・彭瑞祺", "en": "Yilong Fish Co. / Peng Rui-Qi"}, {"zh": "電腦拍賣鐘「麻鼠」", "en": "Wireless Bidding Clicker"}, {"zh": "市中心私營街屋", "en": "Private Urban Arcade Shophouses"}], "thesisZh": "對比台北／台中全面電子化、產地漁港屬漁會公營拍賣館，唯有基隆崁仔頂仍由二、三十家私營魚行在市中心街屋騎樓各自聘請糶手開盤，具有全台獨一無二的場域代表性。", "thesisEn": "Unlike fully computerized urban markets in Taipei and Taichung or association-run harbor halls elsewhere, Keelung's Kanziding uniquely preserves 20–30 private shophouse fish dealers hiring auctioneers directly along downtown arcades.", "logicChain": ["清治／日治旭川河卸貨登「崁仔」石階得名", "1970s 後期河道加蓋 → 義隆魚行彭瑞祺帶頭轉作生鮮「現流仔」", "比對全台第一層：台北／台中 1990s 末改電子鐘＋「麻鼠」", "比對全台第二層：新港／南方澳／東港／將軍蚵寮屬漁會公營館", "鎖定第三層獨特性：基隆市區私營街屋騎樓 ＋ 排定三通漁會查核電話"], "oneLineMemory": "旭川石階叫崁仔 → 70 年代加蓋改現流 → 都會用麻鼠、漁港歸公營 → 唯獨基隆私營騎樓二十餘家 → 排定三通電話核人數。", "coreSections": [{"heading": "一、百年歷史演變時間軸（切勿張冠李戴年份）", "items": ["**清治與日治時期**：漁船直接駛入**旭川河**河道卸貨，挑夫抬魚登上河岸石階（台語稱「**崁仔**」）交易，因此得名「崁仔頂」；急促台語唱價與「毛巾蓋手」暗號沿用逾百年（江懿倫等，2023；雨都漫步，2016年6月16日）。", "**1970 年代後期轉折**：旭川河加蓋改建為道路與樓房後，魚市並未解散，反而在**義隆魚行第三代負責人彭瑞祺**等業者帶頭轉型下，從**鹹魚乾貨**全面改作生鮮「**現流仔**」批發（鄧慧純，2022年9月）。", "**現今規模**：孝一路沿街仍有**二十餘家（二、三十家）私營魚行**，供應基隆、雙北至桃竹苗的餐廳與傳統市場。"]}, {"heading": "二、全台漁產拍賣制度「三層比較表」（上台必考對比）", "table": {"headers": ["層級分類", "代表市場／漁港", "拍賣方式與管理主體", "與基隆崁仔頂的關鍵差異"], "rows": [["第一層：都會消費地批發市場", "台北魚市、台中魚市場", "1990 年代末全面改用電腦電子拍賣鐘，承銷商按「麻鼠」無線競價器決標", "已全面自動化，無傳統人工唱價糶手"], ["第二層：產地漁港拍賣場", "台東新港（旗魚／鬼頭刀）、宜蘭南方澳第三魚市場、屏東東港、台南將軍與蚵寮", "保有人工喊價糶手，但多隸屬各地區漁會公營拍賣館", "在港區專用大廳內公辦集中作業"], ["第三層：基隆孝一路崁仔頂 ★", "基隆市仁愛區孝一路（20–30 家魚行）", "無漁會公營拍賣館，由私營魚行各自聘請糶手在商業街屋騎樓開盤", "全台少數設於市中心商業街屋的私營夜間人工拍賣魚市"]]}}, {"heading": "三、前期田野查核清單（回應王老師「不可瞎猜全台人數」要求）", "items": ["**查核原則**：企畫書誠實標註尚未取得官方最新普查統計，絕不杜撰數字，而是排定前期田野直接致電三大關鍵機構核實現役專職人工糶手人數與制度細節：", "① **基隆區漁會**：`(02) 2469-5516`（核實基隆漁市與崁仔頂私營魚行分界）", "② **臺北漁產運銷公司**：`(02) 2303-3117`（核實台北魚市 1990 年代末電子拍賣鐘與麻鼠轉換史）", "③ **臺東新港區漁會**：`(089) 851-152` 或 `(089) 851-008`（對照產地公營館人工糶手現況）"]}], "textbookFocus": ["這是回應王毓莉老師在 V2／V3 審閱時最重視的提問：「**全台灣現在只剩基隆有糶手嗎？別的縣市沒有嗎？**」", "切記回答口徑：**絕不能說「全台只剩基隆有糶手」**！正確說法是「產地漁港如台東新港、南方澳、東港、將軍蚵寮仍有公營漁會糶手，但**市中心私營街屋騎樓開盤**的消費地批發漁市，基隆崁仔頂最具獨特性」。"], "fullSupplement": ["【「麻鼠」小知識】台北魚市承銷商手持的無線電子競價按鈕，因外型與接線像滑鼠／老鼠，行內俗稱「麻鼠」，用來對接電子拍賣鐘降價喊標。", "【查核進度定位】三通漁會查核電話安排在甘特圖第 1–2 期（2026 年 12 月下旬至 2027 年 1 月上旬），屬於下學期開拍前的第一項里程碑。"], "deepAnalysis": [{"q": "為什麼「私營魚行各自開盤」與「漁會公營拍賣館」的差別，會直接影響紀錄片的戲劇張力？", "point": "所有權與場地不同，決定了「信用風險誰扛」與「空間緊張度」。", "evidence": "漁會公營拍賣館有制度化大廳與公營結算；崁仔頂每家私營魚行在僅 2.5–3 公尺寬的自家騎樓競爭搶客、各自聘糶手並自負盈虧。", "theme": "正因是私營街屋各自開盤，才衍生出「鄰攤同行競爭視角」與「看走眼當場自賠」的高壓職人文化。"}], "bilingualAnswers": [{"label": "全台三層制度差異（Q&A 必考標準答辯）", "zh": "我們並沒有宣稱全台只剩基隆有糶手。經過制度比對，台北與台中等都會批發市場自 1990 年代末已全面改用電子拍賣鐘與「麻鼠」競價器；台東新港、宜蘭南方澳、屏東東港與台南將軍蚵寮雖保留人工糶手，但屬於港區漁會公營拍賣館。唯有基隆崁仔頂是設在市中心商業街屋、由二三十家私營魚行在騎樓各自開盤的市街漁市，這正是它不可取代的地方。", "en": "We do not claim Keelung is the sole market with auctioneers. While Taipei and Taichung adopted computerized clocks in the late 1990s and harbors like Xingang, Nanfang'ao, and Donggang run public association auction halls, Kanziding is unique as a downtown private shophouse street market where 20–30 independent dealers run arcade auctions."}], "quiz": [{"id": "ch02-q1", "tag": "地名由來", "q": "「崁仔頂」這個地名源自哪一條河與什麼地貌？", "enAns": "It originated from the Xuchuan River, where fishing boats unloaded directly and porters carried catches up riverbank stone steps called 'khàm-á' (崁仔).", "zhAns": "源自清治與日治時期的「旭川河」水運：漁船直接駛入河道卸貨，挑夫抬魚登上河岸石階（台語稱「崁仔」）交易，因此得名「崁仔頂」。", "keywords": ["旭川河", "河岸石階", "崁仔"], "tip": "文獻來源對應：江懿倫等（2023）、雨都漫步（2016年6月16日）。"}, {"id": "ch02-q2", "tag": "轉型關鍵", "q": "1970 年代後期旭川河加蓋後，崁仔頂發生了什麼關鍵轉型？企畫書點名哪位關鍵人物？", "enAns": "After the Xuchuan River was capped in the late 1970s, Peng Rui-Qi (3rd-generation owner of Yilong Fish Co.) and peers led the shift from dried salted fish to fresh 'xian-liu' wholesale.", "zhAns": "河道加蓋改建為道路與樓房後，在義隆魚行第三代負責人「彭瑞祺」等業者帶頭下，從原本的「鹹魚乾貨」全面轉型為生鮮「現流仔」批發（引自鄧慧純，2022年9月）。", "keywords": ["1970 年代後期", "旭川河加蓋", "義隆魚行彭瑞祺", "鹹魚乾貨 → 現流仔"], "tip": "彭瑞祺同時也是第五章表 5 的第一順位預計邀訪主糶手！兩處記憶直接串聯。"}, {"id": "ch02-q3", "tag": "易混概念", "q": "台北魚市與台中魚市場何時改用電子拍賣鐘？承銷商手上的無線競價器俗稱什麼？", "enAns": "Since the late 1990s; buyers bid using wireless clickers nicknamed 'môa-chhí / má-shǔ' (麻鼠).", "zhAns": "自 1990 年代末期起全面採用電腦電子拍賣鐘，承銷商按俗稱「麻鼠」的無線競價器決標。", "keywords": ["1990 年代末期", "電子拍賣鐘", "麻鼠"], "tip": "提問若問到台北魚市為何不用糶手，立刻答「1990 年代末改電子鐘＋麻鼠」。"}, {"id": "ch02-q4", "tag": "全台盤點", "q": "除了基隆崁仔頂，企畫書列舉了台灣哪四處產地漁港仍保有人工喊價糶手？", "enAns": "Taitung Xingang (Chenggong) Harbor, Yilan Nanfang'ao 3rd Fish Market, Pingtung Donggang Fish Market, and Tainan Jiangjun / Keliao.", "zhAns": "① 台東新港（成功）漁港（旗魚與鬼頭刀）、② 宜蘭南方澳第三魚市場、③ 屏東東港魚市場、④ 台南將軍與蚵寮。", "keywords": ["台東新港", "宜蘭南方澳第三魚市場", "屏東東港", "台南將軍／蚵寮"], "tip": "地理繞島口訣：「東（台東新港）→ 宜（南方澳）→ 屏（東港）→ 南（將軍蚵寮）」。"}, {"id": "ch02-q5", "tag": "核心差異", "q": "上述四處產地漁港都有人工糶手，那基隆崁仔頂到底「特別」在哪裡？", "enAns": "Harbor auctioneers work inside public fishermen's association halls, whereas Kanziding has no public hall—20 to 30 private shophouse dealers hire their own auctioneers along downtown commercial arcades.", "zhAns": "產地漁港糶手隸屬各地區漁會「公營拍賣館」在港區專用大廳作業；基隆崁仔頂無公營拍賣館，是全台少數設於市中心商業街屋、由二、三十家「私營魚行」各自聘請糶手在騎樓開盤喊價的市街漁市。", "keywords": ["無漁會公營拍賣館", "市中心商業街屋", "二三十家私營魚行", "騎樓開盤"], "tip": "「公營港區大廳 vs 私營市區騎樓」這八個字是孔祥暐在 Slide 3 最有力的金句。"}, {"id": "ch02-q6", "tag": "查核誠信", "q": "如果老師現場追問：「那全台現役專職人工糶手到底還有幾個人？」該怎麼回答？", "enAns": "We avoid fabricating an unverified nationwide headcount; Phase 1 of our Gantt chart schedules phone verification with Keelung Fishermen's Association, Taipei Fishery Marketing Corp., and Taitung Xingang Fishermen's Association.", "zhAns": "誠實說明目前公開文獻缺乏統一精確統計，我們不自行編造數字；已於甘特圖第 1–2 期（12 月下旬至 1 月上旬）排定致電「基隆區漁會、台北漁產運銷公司、台東新港區漁會」取得一手查證數據。", "keywords": ["不編造數字", "基隆區漁會", "台北漁產運銷公司", "台東新港區漁會"], "tip": "在王老師課上，「承認目前查無官方統計並提出具體電話查核排程」遠比隨口猜一個數字得分高得多！"}, {"id": "ch02-q7", "tag": "供應範圍", "q": "目前孝一路沿街約有多少家魚行？主要供應台灣哪些地區？", "enAns": "Around 20 to 30 private fish dealers supplying restaurants and traditional markets across Keelung, Greater Taipei, Taoyuan, Hsinchu, and Miaoli.", "zhAns": "沿街仍有二十餘家（二、三十家）魚行，供應「基隆、雙北至桃竹苗」的餐廳與傳統市場。", "keywords": ["二十餘家魚行", "基隆、雙北、桃竹苗", "餐廳與傳統市場"], "tip": "對應前言「北台灣最大的生鮮漁貨批發場」。"}, {"id": "ch02-q8", "tag": "細節核實", "q": "台東新港（成功）漁港的人工糶手，企畫書特別提到哪兩種代表性魚種？", "enAns": "Marlin (旗魚) and mahi-mahi / dolphinfish (鬼頭刀).", "zhAns": "旗魚與鬼頭刀拍賣。", "keywords": ["台東新港", "旗魚", "鬼頭刀"], "tip": "細微細節題，記住「新港＝旗魚＋鬼頭刀」能展現團隊真的讀懂產地漁港差異。"}]}, {"id": "ch03", "num": "03", "title": "七類媒體缺口盤點 × 六部職人紀錄片範本借鏡", "enTitle": "Audit of 7 Existing Media Genres & 6 Craft-Documentary Models", "meta": {"section": "企畫書第二章〈二（二、三）〉｜簡報 Slide 4", "speaker": "孔祥暐（02:30–03:45）", "category": "文獻盤點（表 1）／影像方法論借鏡（表 2）", "docPage": "企畫書第 3–5 頁", "priority": "★★ 重要內容", "priorityLevel": 2, "studyMin": 10}, "keywords": [{"zh": "七類既有作品（表 1）", "en": "7 Existing Media Categories"}, {"zh": "三大敘事缺口", "en": "3 Narrative Gaps"}, {"zh": "六部職人範本（表 2）", "en": "6 Documentary Benchmarks"}, {"zh": "零全知旁白", "en": "Zero Omniscient Voiceover"}, {"zh": "細微非語言觀察", "en": "Non-Verbal Micro-Reactions"}], "thesisZh": "既有七類崁仔頂報導多停留在「深夜奇觀」或「靜態歷史」，缺乏對單一糶手 24 小時作息與賠付壓力的深挖；本片因此研讀六部台灣職人紀錄片與記者微反應筆記，轉化為六大實拍規則。", "thesisEn": "Existing coverage across seven media genres oscillates between midnight spectacle and static history; synthesizing six Taiwanese craft documentaries and journalistic micro-observation, our film converts those lessons into six concrete shooting rules.", "logicChain": ["盤點 7 類作品（公視／八大／光華鏡週刊／中央社／MV影劇／雨都漫步／海大專刊）", "歸納既有盲區：深夜奇觀 vs 靜態追憶兩端", "鎖定本片 3 大切入缺口（現流把關、賠付門檻、24 小時作息與非觀光紀錄）", "研讀 6 部職人紀錄片 ＋ 張念慈微反應筆記", "落地為本片 6 項實拍準則（人物、結構、影像、訪談、社會意義、微反應）"], "oneLineMemory": "七類作品兩極化（夜色奇觀／靜態歷史）→ 切進三大缺口 → 六部職人片＋張念慈崔始源筆記 → 變成零旁白、看手不看臉、抓微反應的六大拍法。", "coreSections": [{"heading": "一、表 1 濃縮：七類既有作品與「為何我們不重複拍」", "table": {"headers": ["作品類別", "代表作品", "既有角度", "未觸及缺口"], "rows": [["1. 電視市場紀實", "公視（2021）《我又在市場待了一整天》", "主持人體驗深夜批發 vs 仁愛早市、收音細膩", "缺單一糶手白天作息、養成門檻與賠錢壓力"], ["2. 外景行腳綜藝", "八大（2024）《台灣第一等》", "深夜無名餐車、散客搶尾市、平價生魚片", "觀光美食導向，未談魚行結構與職人生涯"], ["3. 雜誌深度圖文", "鄧慧純（2022）光華；徐婉卿（2016）、陳卓邦（2022）鏡週刊", "旭川河歷史、義隆轉型、雨夜紀實攝影", "偏老老闆口述與旁觀，缺常客買家對專業評價"], ["4. 即時新聞報導", "王朝鈺（2021）中央社（疫情業績剩 2–3 成）", "記錄三級警戒餐飲停業之即時衝擊", "單一事件報導，未追蹤疫後線上叫貨長期影響"], ["5. 影視與 MV", "《浪流連》MV、電影《春行》、韓劇《我們的藍調時光》", "借深夜燈火叫賣烘托草根與戲劇氛圍", "魚市僅為背景，未拆解定價邏輯與職業去留"], ["6. 地方文史走讀", "雨都漫步（2016）；江懿倫等（2023）專書", "科普台語喊價與毛巾蓋手、帶民眾走讀", "導覽者視角為主，少反映魚行對窄巷人流看法"], ["7. 大學食魚專刊", "海大海洋教育中心與將風水產（2023）", "魚種圖鑑、產銷鏈與職業分工工具書", "靜態平面書，難傳達幾秒定價臨場感與轉化"]]}}, {"heading": "二、表 2 濃縮：六項職人紀錄片範本借鏡與本片實拍規則", "table": {"headers": ["面向", "研讀範本", "本片具體轉化拍法"], "rows": [["1. 人物選擇", "馮復華（2020）《與匠同行》", "鎖定執業 20 年以上資深主糶手＋家人／同行／學徒／買家交叉印證"], ["2. 故事結構", "蕭菊貞（2023）《南方，寂寞鐵道》、曲全立（2015）《即將消失的百工》", "捨棄編年史，改從 00:45 家中鬧鐘切入，串起喊價→洗地→白日補眠"], ["3. 影像語言", "《與匠同行》、公視（2021）", "序幕黑畫面聲音先行；正片以翻魚鰓、壓魚腹、毛巾蓋手、濕紙箱記帳特寫優先"], ["4. 訪談技巧", "廣電基金（1986–1991）《百工圖》", "全片零說教旁白；深訪避開凌晨兩點尖峰，改約清晨洗地喝熱湯問「賠最慘一次」"], ["5. 社會意義", "《百工圖》、蕭菊貞（2022）《稻浪上的夢想家》", "不硬湊青年返鄉接班大團圓，直面退場現實並談經驗留存與食魚教育"], ["6. 細微非語言觀察", "失敗要趁早 - 張念慈（2026）崔始源遞麥微反應筆記", "捕捉魚貨破損、新人喊價卡關、推車擦身時，不急躁靠眼神與玩笑圓場的瞬間"]]}}], "textbookFocus": ["表 1 結束後企畫書特別新增一段「**綜觀上述七類作品的小結**」（老師 V3 要求不要只貼表格不收斂！），點出本片切入的**三個缺口**：①野生現流為何仍須人工把關、②失誤即賠錢的師徒門檻、③24 小時作息與非觀光干擾紀錄。", "表 2 第 6 項「細微非語言觀察」源自王老師 12/11 在 LINE 群組特別 @T14 推薦的張念慈 Facebook 貼文，上台提及這點會讓老師立刻感受到團隊有認真消化她的建議！"], "fullSupplement": ["【易混導演配對】《與匠同行》＝馮復華（2020，CNEX／台南文資處）；《南方，寂寞鐵道》（2023）與《稻浪上的夢想家》（2022）皆為蕭菊貞；《即將消失的百工》（2015）＝曲全立；《百工圖》（1986–1991）＝廣電基金（TIDF 數位修復）。", "【口頭呈現技巧】Slide 4 只有 75 秒（02:30–03:45），孔祥暐切忌逐條唸完表 1 七列！直接講「七類作品分落奇觀與靜態兩端 → 我們抓三個缺口 → 表 2 挑最亮眼的『零旁白』與『張念慈微反應』點題」。"], "deepAnalysis": [{"q": "為什麼張念慈寫的「崔始源記者會麥克風出包」這篇演藝圈貼文，會被放進魚市職人紀錄片企畫？", "point": "它揭示了人物描寫的黃金法則：真正的性格不在受訪者「嘴巴說出口的漂亮話」，而在「突發狀況下的無台詞微反應」。", "evidence": "貼文觀察到麥克風突發失靈時主動遞麥、照顧旁側鏡頭的細節；本片將其轉譯為魚市突發狀況（魚貨破損、新人卡關、推車擦身）時糶手如何用眼神與玩笑圓場。", "theme": "避免紀錄片落入「職人自誇很敬業」的樣板訪談，以觀察式鏡頭證明「擔當與氣度」。"}], "bilingualAnswers": [{"label": "文獻盤點小結與差異化定位", "zh": "我們盤點了七類既有崁仔頂作品，發現旅遊與影視作品只拍深夜奇觀、專刊與報導偏重靜態歷史或疫情單一事件，缺少對單一糶手白天作息、賠錢門檻與買家互證的長期觀察。因此我們借鏡《百工圖》零旁白、《與匠同行》手部特寫及張念慈的非語言微反應觀察，聚焦在未排練的現場細節。", "en": "Auditing seven existing media genres shows they focus either on midnight spectacle or static history while omitting daytime routines, financial liability, and buyer validation. Adapting methods from 'The Craftspeople' (no voiceover), 'Masters' (hand close-ups), and micro-reaction journalism, our film captures unscripted field moments."}], "quiz": [{"id": "ch03-q1", "tag": "盤點結構", "q": "表 1 盤點了哪七大類既有作品？企畫書用哪兩個極端來概括它們的共同盲區？", "enAns": "Seven genres: TV market documentary, travel variety, magazine features, breaking news, film/MV, local walking tours, and university seafood guides—polarized between 'midnight spectacle' and 'static nostalgia'.", "zhAns": "七類：電視市場紀實、外景行腳綜藝、雜誌深度圖文、即時新聞報導、影視與 MV、地方文史走讀、大學食魚專刊。共同盲區是停在「深夜奇觀」與「靜態歷史追憶」兩端。", "keywords": ["七類作品", "深夜奇觀", "靜態歷史追憶"], "tip": "記憶口訣：「電、行、雜、新、影、走、專」。"}, {"id": "ch03-q2", "tag": "三大缺口", "q": "盤點表 1 後，本專題明確切入哪三個尚未被既有作品觸及的缺口？", "enAns": "(1) Why wild fresh fish still require human judgment; (2) how pay-for-mistakes apprenticeship barriers deter youth; (3) 24-hour routines and non-intrusive cultural documentation.", "zhAns": "① 野生現流為何仍須人工把關；② 失誤即賠錢的師徒門檻如何讓人卻步；③ 老職人 24 小時作息與非觀光干擾的文化紀錄。", "keywords": ["野生現流把關", "失誤即賠錢門檻", "24 小時作息與非觀光紀錄"], "tip": "這三個缺口正好無縫接到第三章的三個子節（三之一、三之二、三之三）！"}, {"id": "ch03-q3", "tag": "導演作品對應", "q": "企畫書引用了蕭菊貞導演的哪兩部紀錄片？各自帶給本片什麼啟發？", "enAns": "'Southern, Lonely Railway' (2023) for linking daily work to era shifts in concise length, and 'The Dreamer in the Rice Waves' (2022) for confronting generational decline realistically.", "zhAns": "① 《南方，寂寞鐵道》（2023）：以精煉篇幅把個人日常扣合時代變遷；② 《稻浪上的夢想家》（2022）：呈現百工退場背後的家庭代價與轉型可能，不強求大團圓接班。", "keywords": ["蕭菊貞", "南方，寂寞鐵道（2023）", "稻浪上的夢想家（2022）"], "tip": "兩部都是蕭菊貞：鐵道（2023）看結構、稻浪（2022）看社會意義。"}, {"id": "ch03-q4", "tag": "訪談原則", "q": "本片從廣電基金（1986–1991）《百工圖》借鏡了哪兩項關鍵做法？", "enAns": "Zero omniscient narration (letting subjects speak for themselves) and conducting candid interviews right after work in natural settings.", "zhAns": "① 全片零說教／全知旁白，不替受訪者代言；② 在剛收工的真實狀態下（清晨洗地後喝熱湯或白天住處）進行深度訪談，追問賠最慘一次的具體故事。", "keywords": ["百工圖", "零說教旁白", "清晨收工喝熱湯訪談"], "tip": "記住年份是跨年區間 1986–1991，為台灣國際紀錄片影展 TIDF 數位修復精選。"}, {"id": "ch03-q5", "tag": "微反應借鏡", "q": "王老師推薦的張念慈（2026年12月10日）文章，在本片轉化為哪三種具體的現場捕捉畫面？", "enAns": "Capturing calm, unscripted non-verbal reactions when fish crates break, apprentices stumble on bids, or pushcarts brush past.", "zhAns": "捕捉糶手遇到①漁獲臨時破損、②新人喊價卡關、③推車擦身而過時，如何不急躁地靠眼神與玩笑化解僵局的無台詞微反應。", "keywords": ["張念慈", "非語言微反應", "漁獲破損／新人卡關／推車擦身"], "tip": "這是老師親自丟給 T14 的彩蛋，口頭發表點出來必加分！"}, {"id": "ch03-q6", "tag": "影視作品細節", "q": "表 1 舉出的「影視與 MV」類別包含哪三部作品？它們的限制是什麼？", "enAns": "EggPlantEgg's 'Waves Wandering' MV, the film 'A Journey in Spring', and K-drama 'Our Blues'; fish markets only serve as atmospheric backdrops without unpacking pricing logic.", "zhAns": "《浪流連》MV、電影《春行》（孝一路實景）以及韓劇《我們的藍調時光》魚市橋段。限制：魚市僅作為烘托草根氛圍的空間背景，未拆解真實喊價邏輯與職業去留。", "keywords": ["浪流連", "春行", "我們的藍調時光", "僅為空間背景"], "tip": "這三部屬表 1 文化參照，未列入文末 19 筆引用參考書目，切記不要混淆。"}, {"id": "ch03-q7", "tag": "即時新聞數據", "q": "中央社記者王朝鈺（2021年7月7日）報導記錄了崁仔頂在疫情三級警戒時業績掉到剩幾成？", "enAns": "Revenue plunged to just 20–30% of normal levels during Taiwan's Level 3 COVID-19 alert.", "zhAns": "業績慘跌剩 2 到 3 成；但該文屬單一事件報導，未追蹤疫後線上叫貨與冷鏈普及對人工拍賣生態的長期改變。", "keywords": ["王朝鈺（2021）", "中央社", "業績剩 2 到 3 成", "疫後線上叫貨"], "tip": "這筆資料在第三章〈三（二）〉討論冷鏈與通訊下單衝擊時也會再次引用。"}, {"id": "ch03-q8", "tag": "作品作者配對", "q": "《與匠同行》（2020）與《即將消失的百工》（2015）分別由誰執導？", "enAns": "'Masters' (2020) was directed by Feng Fu-Hua; 'Vanishing Crafts' (2015) was directed by Chu Chuan-Li.", "zhAns": "《與匠同行》（2020）＝馮復華導演；《即將消失的百工》（2015）＝曲全立導演。", "keywords": ["馮復華（2020）與匠同行", "曲全立（2015）即將消失的百工"], "tip": "記憶法：「馮（縫）匠」→ 馮復華《與匠同行》；「曲（全）百工」→ 曲全立《即將消失的百工》。"}]}, {"id": "ch04", "num": "04", "title": "核心新聞切入點：冷鏈反轉 × 無紙信用 × 文化轉型", "enTitle": "Core Journalistic Angle: Cold-Chain Paradox, Unwritten Credit & Cultural Shift", "meta": {"section": "企畫書第三章〈三、提出問題點和新聞切入點〉｜簡報 Slide 5", "speaker": "李丞凱（03:45–05:45・全場最重要深度展開段）", "category": "新聞價值／核心論點／職人精神定位", "docPage": "企畫書第 5–6 頁", "priority": "★★★ 核心重點", "priorityLevel": 3, "studyMin": 15}, "keywords": [{"zh": "野生「現流仔」非標品", "en": "Non-Standardized Wild Catch"}, {"zh": "即時風險承擔制", "en": "Immediate Financial Liability"}, {"zh": "冷鏈分流反轉", "en": "Cold-Chain Polarization"}, {"zh": "無紙契約信用與擔當", "en": "Paperless Credit & Accountability"}, {"zh": "食魚教育引路人", "en": "Seafood Education Guide"}], "thesisZh": "野生現流魚因非標準化難以全面電腦化，但「喊錯當場自賠」的高門檻阻斷傳承；冷鏈雖縮減總體人力，卻反讓頂尖主廚更依賴糶手眼光，並開啟老職人轉任食魚文化引路人的新解方。", "thesisEn": "Wild fresh fish resist full automation due to biological variability, yet instant personal liability for mispricing blocks apprenticeship; while cold-chain logistics shrink total headcount, they sharpen chefs' reliance on veteran eyes and create new roles in seafood literacy.", "logicChain": ["標準品（養殖／冷凍箱魚）適合電子鐘 vs 野生「現流仔」尾尾不同", "糶手幾秒綜合「光澤＋指壓彈性＋海象＋來貨總量」定中準價", "結構困局：旁聽 3 年以上＋喊錯當場自賠 → 技術難替代卻無人敢接棒", "冷鏈反轉：凍貨轉線上、總人數縮減，但頂級日料主廚更靠熟識糶手把關", "雙層解方：源頭分級讓新人練小宗熟客籃 ＋ 劃定動線讓老職人轉任食魚走讀引路人"], "oneLineMemory": "野生現流非標品 → 電腦估不準、喊錯要自賠 → 冷鏈洗掉凍貨反顯眼力貴 → 新人練小籃、老手轉走讀 → 核心精神叫「無紙契約下的信用與擔當」。", "coreSections": [{"heading": "一、切入點 ①：電子拍賣普及下，現流魚為何仍需糶手？", "items": ["**標品 vs 非標品**：規格整齊的**養殖魚**或**遠洋冷凍箱魚**適合過磅與電腦競價；但崁仔頂主力是近海漁船當天捕撈的野生「**現流仔**」，同一籃裡大小、肥瘦、魚腹完整度尾尾不同。", "**四維瞬間定價**：糶手必須在幾秒內綜合①**魚身光澤**、②**指壓彈性**、③**當日海象**、④**來貨總量**，報出船家願交貨、買家願出手的「中準價」。", "**傳承斷層真相（即時風險承擔制）**：學徒過去須旁聽 **3 年以上**、承受晝夜顛倒與潮濕；最致命的是**一旦看走眼或誤聽手勢喊錯價，價差由糶手與魚行當場吸收**。高額容錯成本讓老闆不敢放手、新人不敢扛，形成「**技術難以替代，卻愈來愈難找到接班人**」的結構困局。"]}, {"heading": "二、切入點 ②：冷鏈、食魚教材與夜間走讀的真實影響（建設性新聞）", "items": ["**冷鏈與通訊下單的雙面效應**：LINE 下單與冷鏈宅配普及後（王朝鈺，2021年7月7日），標準化冷凍漁獲轉為線上直訂，純人力糶手總需求人數確實較 **30 年前**縮減；但重視鮮度的餐廳主廚仍半夜親赴騎樓，買的是熟識糶手把關的眼光。", "**降低試錯門檻的現場演進**：部分魚行透過**源頭保鮮分級**降低折損風險，讓中青世代先從**熟客小宗魚籃**練習喊價，減輕賠付壓力。", "**夜間走讀的摩擦與轉化**：海大專刊與雨都漫步深夜走讀雖曾面臨觀光人潮擠占窄巷動線的摩擦（江懿倫等，2023；海大海洋教育中心與將風水產，2023），但只要劃定「**不干擾卸貨與拍賣的騎樓旁觀規範**」，退居二線的老糶手就能轉任食魚教育與文化走讀引路人。"]}, {"heading": "三、切入點 ③：職人精神與參賽規格定位", "items": ["**核心職人精神（必背金句）**：深夜騎樓內「**無紙契約下的信用與擔當**」——沒有書面合約與電子簽章，全憑毛巾下碰觸指節與口頭一聲定音；判斷失準就自扛信譽代價。", "**表現手法**：不靠受訪者自述敬業，而是用非語言微反應（臨時調度、照顧推車通行、圓場）自然流露。", "**競賽雙規格**：15 分鐘主片報社會光明面、神腦、全球華文永續長版；10 分鐘內精簡版報 PeoPo 公民新聞獎，皆為學生組首度參賽，符合一作多投規範。"]}], "textbookFocus": ["王老師公告特別交代：「**記得把核心新聞專題內容新聞點部分加強細節**」！所以 Slide 5 配了整整 **2 分鐘（03:45–05:45）**，是全場最長、最關鍵的論述段，李丞凱必須講得條理分明、不趕火車。", "這章同時呼應「全球華文永續報導獎」最重視的**建設性新聞（Constructive Journalism）**框架：不只哀嘆傳統消失，還提出「源頭分級降門檻」＋「動線規範轉食魚教育」兩條具體出路。"], "fullSupplement": ["【答辯防禦點】若老師問：「既然冷鏈這麼方便，十年後糶手會不會全部消失？」回答關鍵是「**兩極分流**」：標準凍貨會繼續流向線上冷鏈，但高單價野生現流魚與餐飲頂級鮮度需求仍需人工把關；規模會縮小但專業含金量更高，同時退場職人的知識可透過影像與食魚教材轉化留存。"], "deepAnalysis": [{"q": "為什麼「即時風險承擔制」比「半夜上班很累」更能解釋糶手斷層？", "point": "熬夜只是身體門檻，喊錯價當場自賠才是阻斷「實戰練兵」的制度門檻。", "evidence": "企畫書〈三（一）〉指出過去學徒需旁聽三年以上，且一旦看走眼或誤聽手勢，價差由糶手與魚行當場吸收，導致老闆不敢放手讓新人上場練喊。", "theme": "把社會現象從淺層的「年輕人吃不了苦」，提升到深層的「產業容錯成本與信用制度」新聞分析。"}], "bilingualAnswers": [{"label": "核心新聞點總結（老師問「新聞點在哪」直接背這段）", "zh": "我們的新聞切入點有三層：第一，拆解野生現流魚因非標準化難以全面電子拍賣，而「喊錯價當場自賠」的風險承擔制才是師徒斷層的真正卡關點；第二，冷鏈與線上叫貨雖然縮減整體人力，卻反讓高端餐飲主廚更仰賴糶手眼光，部分魚行也改用源頭分級讓新人從熟客小籃練手；第三，我們聚焦在「無紙契約下的信用與擔當」，並探討劃定走讀動線後老職人轉型食魚教育的可能。", "en": "Our journalistic angle has three layers: first, wild fresh catches resist automation while immediate financial liability for mispricing blocks apprenticeship; second, cold-chain ordering shrinks total headcount yet heightens top chefs' reliance on veteran eyes, prompting graded small-lot training; third, we highlight 'paperless credit and accountability' and pathways for retired auctioneers to guide seafood education."}], "quiz": [{"id": "ch04-q1", "tag": "核心對比", "q": "哪兩類漁貨適合電腦電子拍賣？為什麼崁仔頂主力魚貨不行？", "enAns": "Uniform farmed fish and frozen pelagic boxed fish fit computerized auctions, whereas Kanziding's wild coastal 'xian-liu' catches vary in size, fatness, and belly integrity within the same basket.", "zhAns": "規格整齊的「養殖魚」與「遠洋冷凍箱魚」適合過磅與電腦競價；崁仔頂主力是近海漁船當天捕撈的野生「現流仔」，同一籃每尾大小、肥瘦與魚腹完整度都不同，必須靠人眼與觸覺即時判斷。", "keywords": ["養殖魚／遠洋冷凍箱魚", "近海野生現流仔", "大小肥瘦魚腹皆異"], "tip": "口訣：「養殖凍箱走電腦，近海現流靠糶手」。"}, {"id": "ch04-q2", "tag": "專業門檻", "q": "糶手在幾秒內報出「中準價」，必須同時綜合哪四個判斷條件？", "enAns": "Body sheen, finger-press firmness, that day's sea conditions, and total incoming supply volume.", "zhAns": "① 魚身光澤、② 指壓彈性、③ 當日海象、④ 來貨總量，藉此報出船家願意交貨、買家願意出手的中準價。", "keywords": ["魚身光澤", "指壓彈性", "當日海象", "來貨總量", "中準價"], "tip": "記法：「兩看手觸（光澤、彈性）＋ 兩看大局（海象、總量）」。"}, {"id": "ch04-q3", "tag": "結構困局", "q": "過去學徒需旁聽幾年？什麼是「即時風險承擔制」？它造成哪種結構困局？", "enAns": "Apprentices listened for 3+ years; under immediate liability, auctioneers/dealers absorb losses from misgrading or misheard signals on the spot, creating a paradox: irreplaceable skill yet few successors.", "zhAns": "過去須旁聽「3 年以上」。即時風險承擔制指一旦看走眼或誤聽買家手勢喊錯價，價差由糶手與魚行當場自行吸收。結果老闆不敢交棒、年輕人不敢扛，形成「技術難以替代，卻愈來愈難找到接班人」的結構困局。", "keywords": ["旁聽 3 年以上", "即時風險承擔制", "價差當場吸收", "技術難替代卻難接班"], "tip": "這是全企畫書最有深度的新聞分析詞彙，上台務必放慢語速強調！"}, {"id": "ch04-q4", "tag": "冷鏈影響", "q": "冷鏈與通訊軟體下單普及後，對糶手總人數（與幾年前比）與魚行培訓模式造成什麼具體變化？", "enAns": "Total auctioneer demand shrank compared to 30 years ago as frozen staples moved online, yet top chefs still come for wild freshness; some dealers now use source grading so younger staff practice on small regular-client baskets.", "zhAns": "純人力糶手總需求人數較「30 年前」縮減，但頂級餐飲主廚仍親赴騎樓靠熟識糶手把關現流鮮度；部分魚行藉由「源頭保鮮分級」降低折損，讓中青世代先從「熟客小宗魚籃」練習喊價。", "keywords": ["較 30 年前縮減", "源頭保鮮分級", "熟客小宗魚籃練喊"], "tip": "切記不要講成「冷鏈讓糶手變多了」或「冷鏈讓糶手完全沒用」，正確答案是「量縮質精＋小籃練兵」。"}, {"id": "ch04-q5", "tag": "走讀摩擦", "q": "海大專刊與雨都漫步的夜間走讀曾遭遇什麼實務摩擦？企畫書提出什麼共處條件？", "enAns": "Tourist crowds congested narrow wholesale lanes; setting non-intrusive arcade viewing rules lets retired auctioneers serve as seafood education and walking-tour guides.", "zhAns": "曾面臨觀光人潮擠占窄巷動線的摩擦。共處條件：劃定「不干擾卸貨與拍賣的騎樓旁觀規範」，讓退居二線的老糶手有機會擔任食魚教育與文化走讀引路人。", "keywords": ["擠占窄巷動線", "不干擾卸貨與拍賣規範", "食魚教育引路人"], "tip": "這點同時銜接第五章訪談對象第 5 類（海大／將風／雨都漫步）的核心題綱！"}, {"id": "ch04-q6", "tag": "職人精神", "q": "本片用哪九個字精準定義崁仔頂糶手的核心職人精神？", "enAns": "'Credit and accountability under an unwritten/paperless contract' (無紙契約下的信用與擔當).", "zhAns": "「無紙契約下的信用與擔當」——沒有書面合約與電子簽章，全憑毛巾下碰觸指節與口頭一聲定音，判斷失準便自扛信譽代價。", "keywords": ["無紙契約下的信用與擔當", "無書面合約與電子簽章", "口頭一聲定音"], "tip": "如果老師只給你 10 秒總結整部片的精神，直接唸這九個字！"}, {"id": "ch04-q7", "tag": "建設性新聞", "q": "為什麼說本企畫符合《全球華文永續報導獎》重視的「建設性新聞」架構？", "enAns": "Beyond documenting decline, it examines workable solutions: source grading for lower-risk training, non-intrusive tour guidelines, and transitioning veteran knowledge into seafood education.", "zhAns": "不只停留在「傳統消逝好可惜」的悲情敘事，而是提出具體可行的產業與文化轉化路徑（冷鏈分級降試錯成本、走讀動線規範、老職人轉食魚教育）。", "keywords": ["建設性新聞", "不只悲情敘事", "具體可行解方"], "tip": "對接第六章表 6 全球華文永續報導獎（學生組影片類長版 6–60 分鐘）。"}, {"id": "ch04-q8", "tag": "一作多投", "q": "主片 15 分鐘同時投件多項全國競賽，加上 10 分鐘內版本報 PeoPo，會違反競賽規定嗎？", "enAns": "No; all entries are first-time student submissions conforming to multi-submission rules (provided the work has not previously won another award).", "zhAns": "不會。企畫書明確核對過四大獎項簡章，兩版本皆為學生組首度參賽之原創作品（非已得獎重複投件），符合一作多投之競賽規範。", "keywords": ["學生組首度參賽", "一作多投規範", "非已得獎作品"], "tip": "注意 PeoPo 上限 10 分鐘，所以必須另外剪出 9–10 分鐘精簡專題版。"}, {"id": "ch04-q9", "tag": "敘事紀律", "q": "如何避免把「無紙契約下的信用與擔當」拍成空洞的口號？", "enAns": "Show rather than tell: avoid asking subjects to praise their own dedication, and instead capture unscripted non-verbal reactions during breakdowns, cart traffic, and rookie errors.", "zhAns": "不靠受訪者對鏡頭自述「我們很敬業」，而是借鏡張念慈的非語言微反應觀察，拍攝臨時調度、照顧推車通行、新人卡關時不露聲色圓場的真實行為，並加上買家與同行的交叉印證。", "keywords": ["不自述敬業", "非語言微反應", "買家與同行交叉印證"], "tip": "紀錄片最高原則：Show, don't tell（用畫面與他人評價證明，不靠主角自誇）。"}]}, {"id": "ch05", "num": "05", "title": "24 小時日夜作息 × 15 分鐘五段式分鏡與聲音設計", "enTitle": "24-Hour Day-Night Routine & 5-Act Storyboard with Diegetic Sound", "meta": {"section": "企畫書第四章〈四（一、二）〉｜簡報 Slide 6", "speaker": "李丞凱（05:45–07:15）", "category": "敘事結構（表 3）／分鏡腳本與聲音美學（表 4）", "docPage": "企畫書第 6–8 頁", "priority": "★★★ 核心重點", "priorityLevel": 3, "studyMin": 10}, "keywords": [{"zh": "四時段 24 小時對照", "en": "4-Slot 24-Hour Timeline"}, {"zh": "02:15 AM 聲音先行", "en": "02:15 AM Sound-First Opening"}, {"zh": "五段式 15 分鐘結構", "en": "5-Act 15-Minute Arc"}, {"zh": "環境原音（Diegetic Sound）", "en": "Diegetic Sound Lead"}, {"zh": "清晨洗地後深訪", "en": "Post-Washdown Deep Interview"}], "thesisZh": "以「00:45 出門 → 01:30 尖峰喊價 → 05:30 洗地喝熱湯 → 13:00 白日空巷護嗓」的四時段晝夜結構，撐起 15 分鐘五段式分鏡，並讓現場真實原音成為絕對主角。", "thesisEn": "Structured around four contrasting day-night time slots from 00:45 to 17:00, the 15-minute five-act storyboard opens with a black-screen sound hook at 02:15 AM and relies primarily on authentic diegetic sound.", "logicChain": ["序幕 00:00–01:15：黑畫面「02:15 AM」喊價碎冰聲 → 倒敘 01:00 家中鬧鐘", "第一段 01:15–04:15：高處俯拍孝一路燈火 → 翻魚鰓壓魚腹＋推車鐵輪聲", "第二段 04:15–08:30：過肩拍手勢記帳 → 白天日料廚房互證＋圓場微反應", "第三段 08:30–12:00：05:30 高壓水柱洗地疊化正午空巷 → 午後護嗓泡茶與家庭錯開", "第四段 12:00–15:00：冷鏈分級帶新人＋走讀退騎樓外圍 → 破曉騎車離場海風收尾"], "oneLineMemory": "黑幕聽喊價倒回 1 點鬧鐘（1:15）→ 街屋看眼力（4:15）→ 信用與廚房互證（8:30）→ 洗地變空巷談代價（12:00）→ 分級走讀破曉收尾（15:00）。", "coreSections": [{"heading": "一、表 3：糶手 24 小時日夜作息四時段", "table": {"headers": ["時段", "地點與作息狀態", "預計捕捉的情境重點與戲劇反差"], "rows": [["00:45 – 01:30", "主角住家 → 深夜基隆街頭", "手機鬧鐘響起、放輕動作著裝穿長筒雨鞋出門，騎經無人街道往孝一路"], ["01:30 – 05:30", "孝一路魚行騎樓（交易尖峰）", "拉開鐵門、鹵素燈亮、碎冰卸貨、檢視魚貨、台語急促唱價、毛巾蓋手成交與過磅記帳"], ["05:30 – 07:30", "清晨收攤洗地 → 市場旁早點攤", "上班族與學生通勤時，高壓水柱沖洗騎樓；主角脫手套喝熱湯當「晚餐」，放鬆狀態簡短深訪"], ["13:00 – 17:00", "白天孝一路空巷＆主角午後日常", "鐵門緊閉安靜街道，對比主角午後起床泡茶護嗓、看海象訊息與傍晚再次補眠的作息代價"]]}}, {"heading": "二、表 4：15 分鐘五段式分鏡與聲音設計精準時間軸", "table": {"headers": ["段落與精確時間", "主要景別", "關鍵畫面與敘事功能", "現場原音與聲音設計"], "rows": [["序幕：聲音懸疑\n00:00–01:15（1分15秒）", "黑畫面 → CU → MS", "黑畫面白色時間字卡「02:15 AM」→ 鹵素燈、碎冰、毛巾蓋手特寫 → 倒敘 01:00 家中起床", "【聲音先行】密集台語唱價＋碎冰撞擊聲 → 瞬間抽離噪音剩鬧鐘震動與門鎖輕響（無配樂）"], ["第一段：街屋拍賣與眼力\n01:15–04:15（3分鐘）", "ELS / MS / CU", "高處俯拍孝一路燈火與冷藏車陣；貼近翻魚鰓、壓魚腹、買家圍觀眼神交鋒", "推車鐵輪壓過濕地聲、保麗龍箱摩擦聲，穿插主角自述為何野生現流無法單靠按鍵估價"], ["第二段：信用重量與互證\n04:15–08:30（4分15秒）", "MCU / OTS / MS", "過肩拍熟客點頭手寫記帳；白天轉往餐廳廚房與魚攤跟拍買家；穿插新人卡關老手圓場微反應", "夜間雙軌清晰口白報數；日間切廚房切魚開火環境音，帶入同行與買家一手評價"], ["第三段：深夜之後的白日代價\n08:30–12:00（3分30秒）", "MLS / CU / MS", "高壓水柱洗地與通勤人潮並置 → 疊化正午空巷；午後護嗓泡茶、看船訊、與家人作息錯開", "水柱聲淡入風扇與遠處車流；談熬夜傷膝蓋、聲帶與家庭相處，淡入極簡低音吉他"], ["第四段：技藝去向與留存\n12:00–15:00（3分鐘）", "MS / CU / LS", "魚行分級冷藏＋老手帶新人；走讀團隊退至騎樓外圍對照圖鑑；破曉主角騎車離場", "海大／走讀人員談動線規範＋主角談被記錄想法；收於清晨港口海風與洗淨巷道"]]}}], "textbookFocus": ["留意**敘事順序 vs 實際時間順序的刻意錯位**：序幕先跳到 **02:15 AM** 用聲音抓眼球，再倒敘回 **01:00** 主角家中靜悄悄起床，隨後順時走完一整輪 24 小時（收於破曉離場）。", "注意「早餐變晚餐」的強烈對比：清晨 **05:30–07:30** 別人趕上班上課時，主角剛收工脫手套吃熱湯當晚餐——這是最具人文感染力的畫面轉折點。"], "fullSupplement": ["【第二段為何最長（4 分 15 秒）？】因為第二段承載了本片最核心的「無紙信用＋買家廚房互證＋非語言圓場微反應」，是整支影片的戲劇中段高潮（Midpoint）。", "【極簡配樂落點】僅在第三段談身體家庭代價（極簡低音吉他）及序幕進場、片尾留白三處點綴；序幕鬧鐘切回完全無配樂，用「極噪 → 極靜」拉大聽覺張力。"], "deepAnalysis": [{"q": "為什麼深度訪談一律避開凌晨兩點，而選在 05:30 洗地後喝熱湯或白天住處？", "point": "兼顧「場域倫理不擋財路」與「音質＋心理防線」三大實務考量。", "evidence": "凌晨 01:30–05:30 是交易高峰且碎冰機噪音極強，糶手幾秒就要報價根本無暇深談；清晨 05:30 收工脫手套喝熱湯時防備心最低，噪音也驟降。", "theme": "直接呼應《百工圖》的訪談心法，在真實卸下緊繃的時刻才問得出「看走眼賠最慘」的內心話。"}], "bilingualAnswers": [{"label": "分鏡結構與聲音設計核心說明", "zh": "15 分鐘主片採五段式結構並以 24 小時作息為骨幹：序幕用黑畫面「02:15 AM」的台語喊價與碎冰聲開場，隨即抽離噪音倒敘至凌晨一點主角家中鬧鐘；中段交叉剪輯深夜騎樓喊價與白天日料廚房買家視角；後段從清晨五點半高壓水柱洗地與上班人潮對照切入白日護嗓與家庭代價，最後落回冷鏈分級與走讀秩序。全片逾 85% 以現場環境原音推進。", "en": "The 15-minute five-act documentary follows a 24-hour arc: it opens on a black screen stamped '02:15 AM' with intense bidding and ice-crusher audio before cutting to silent 1:00 AM home routines. The middle cross-cuts midnight bidding with daytime chef interviews; the third act contrasts 5:30 AM washdowns against morning commuters; and the finale explores graded training and non-intrusive tours, driven over 85% by diegetic sound."}], "quiz": [{"id": "ch05-q1", "tag": "時間軸順序", "q": "表 3 將糶手 24 小時作息分為哪四個具體時段？", "enAns": "00:45–01:30 (home to street), 01:30–05:30 (peak auction), 05:30–07:30 (washdown & hot-soup meal), and 13:00–17:00 (empty daytime street & afternoon recovery).", "zhAns": "① 00:45–01:30（住家→暗夜街頭）、② 01:30–05:30（孝一路騎樓交易尖峰）、③ 05:30–07:30（清晨收攤洗地→早點攤熱湯晚餐）、④ 13:00–17:00（白天孝一路空巷＆午後泡茶護嗓補眠）。", "keywords": ["00:45–01:30", "01:30–05:30", "05:30–07:30", "13:00–17:00"], "tip": "記憶法：「不到一點出門 → 一點半喊到五點半 → 五點半洗地吃熱湯 → 下午一點看空巷護嗓」。"}, {"id": "ch05-q2", "tag": "敘事手法", "q": "序幕（00:00–01:15）的敘事順序與實際時間順序有什麼設計巧思？畫面打上什麼時間字卡？", "enAns": "It uses an in-medias-res sound-first opening on a black screen showing '02:15 AM', then flashes back to 01:00 AM at home where noise cuts abruptly to an alarm vibration.", "zhAns": "採「聲音先行＋倒敘」：先用全黑畫面打白色時間字卡「02:15 AM」搭配密集台語唱價與碎冰聲，接鹵素燈、碎冰、毛巾蓋手特寫，隨即抽離噪音倒敘回 01:00 主角家中靜悄悄起床（僅留鬧鐘震動與門鎖聲，無配樂）。", "keywords": ["02:15 AM 字卡", "聲音先行", "倒敘 01:00", "無配樂極靜反差"], "tip": "切忌說序幕有配背景音樂——企畫書明確寫序幕切回家中時「無配樂」！"}, {"id": "ch05-q3", "tag": "五段時間配比", "q": "五段式分鏡中哪一段篇幅最長？時間點是幾分幾秒到幾分幾秒？核心內容是什麼？", "enAns": "Act 2 ('Weight of Credit & Cross-Validation', 04:15–08:30, 4m15s) is the longest, featuring OTS bidding, daytime restaurant kitchens, and non-verbal micro-reactions.", "zhAns": "「第二段：信用重量與互證」最長（04:15–08:30，共 4 分 15 秒），包含過肩鏡熟客手寫記帳、白天轉往日料廚房與魚攤跟拍買家，以及新手卡關與老糶手圓場的微反應。", "keywords": ["第二段最長", "04:15–08:30（4 分 15 秒）", "買家廚房互證", "圓場微反應"], "tip": "五段結束時間速記：01:15 → 04:15 → 08:30 → 12:00 → 15:00。"}, {"id": "ch05-q4", "tag": "聲音美學", "q": "什麼是企畫書第四章強調的 Diegetic Sound？在第三段（08:30–12:00）才淡入什麼樂器？", "enAns": "Diegetic sound refers to real on-location environmental audio (bidding, ice, carts, water jets); only in Act 3 does minimal bass guitar fade in gently.", "zhAns": "Diegetic Sound 即「現場環境原音」（台語唱價、碎冰撞擊、鐵輪壓濕地、高壓水柱、廚房切魚聲等）。直到第三段受訪者談熬夜對膝蓋、聲帶與家庭的影響時，才淡入「極簡低音吉他」。", "keywords": ["Diegetic Sound", "現場環境原音", "第三段極簡低音吉他"], "tip": "同時記住三個熬夜健康與生活代價：膝蓋、聲帶、家庭相處錯開。"}, {"id": "ch05-q5", "tag": "轉場意象", "q": "第三段（08:30–12:00）用哪個視覺與聲音轉場來呈現「深夜之後的白日代價」？", "enAns": "High-pressure water washdowns juxtaposed with morning commuters dissolve into a silent noon street, while water-jet sound fades into fan hum and distant traffic.", "zhAns": "畫面以清晨高壓水柱洗地與上班通勤人潮並置，再疊化為正午安靜街道；聲音則讓水柱聲逐步淡入電風扇與巷弄遠處車流。", "keywords": ["高壓水柱洗地", "通勤人潮並置", "疊化正午空巷", "水柱淡入風扇車流"], "tip": "畫面對比「我們剛起床上班 vs 他們剛下班洗地」最具電影感。"}, {"id": "ch05-q6", "tag": "結尾畫面", "q": "第四段（12:00–15:00）的最後一個收尾意象與收尾聲音是什麼？", "enAns": "At dawn the protagonist rides away on his scooter, ending on morning harbor wind and the washed-clean alley.", "zhAns": "畫面記錄魚行分級冷藏、走讀退至騎樓外圍後，以「破曉主角騎車離場」收尾；聲音收於「清晨港口海風與洗淨巷道」。", "keywords": ["破曉騎車離場", "清晨港口海風", "洗淨巷道"], "tip": "呼應序幕 01:00 騎車出門進場，形成首尾呼應的圓形 24 小時結構。"}, {"id": "ch05-q7", "tag": "景別術語", "q": "表 4 中出現的縮寫 ELS、MLS、MS、MCU、CU、OTS、LS 各代表什麼景別？", "enAns": "ELS Extreme Long Shot, MLS Medium Long Shot, MS Medium Shot, MCU Medium Close-Up, CU Close-Up, OTS Over-the-Shoulder, LS Long Shot.", "zhAns": "ELS 大遠景（俯拍孝一路燈火）、MLS 中遠景（洗地與人潮）、MS 中景、MCU 近景、CU 特寫（翻魚鰓／毛巾蓋手）、OTS 過肩鏡（糶手與熟客手勢點頭）、LS 遠景（破曉離場）。", "keywords": ["ELS 大遠景", "OTS 過肩鏡", "CU 特寫", "MLS 中遠景"], "tip": "大傳系專業基本功，口頭講到 OTS（過肩鏡）帶出糶手與買家眼神很有影視專業感。"}, {"id": "ch05-q8", "tag": "午後細節", "q": "主角白天（13:00–17:00）起床後，企畫書規劃拍哪三件具體生活細節？", "enAns": "Brewing tea to soothe his throat, checking sea/fishing forecasts, and preparing for an early-evening nap before the next midnight shift.", "zhAns": "① 泡茶護嗓、② 查看海象訊息（確認當晚漁船進貨狀況）、③ 準備傍晚再次補眠（分段式睡眠代價）。", "keywords": ["泡茶護嗓", "查看海象訊息", "傍晚再次補眠"], "tip": "「看海象訊息」證明糶手的專業不只在凌晨兩點，白天就已經在預判晚上的貨量與價位！"}]}, {"id": "ch06", "num": "06", "title": "騎樓雙機站位、雙軌抗噪收音與音樂版權合規", "enTitle": "Arcade Dual-Cam Blocking, Dual-Track Anti-Noise Audio & Music Rights", "meta": {"section": "企畫書第四章〈四（三、四）〉｜簡報 Slide 7", "speaker": "孔祥暐（07:15–08:30）", "category": "現場安全與技術執行（圖 1）／著作權合規", "docPage": "企畫書第 8–9 頁", "priority": "★★★ 核心重點", "priorityLevel": 3, "studyMin": 8}, "keywords": [{"zh": "騎樓寬 2.5–3 公尺", "en": "2.5–3m Narrow Arcade"}, {"zh": "站位三原則（禁大腳架）", "en": "3-Rule Blocking (No Tripod)"}, {"zh": "Sony ZV-E1 ＋ 20-70mm", "en": "Full-Frame Low-Light Rig"}, {"zh": "-6dB 安全音軌＋槍麥", "en": "-6dB Safety Track + Shotgun"}, {"zh": "85% 原音＋授權憑證 PDF", "en": "85%+ Diegetic & Rights PDF"}], "thesisZh": "在僅 2.5 至 3 公尺寬、推車穿梭且碎冰噪音轟鳴的騎樓中，團隊以「貼柱禁腳架＋雙人安全退守」搭配「領夾 -6dB 防爆音＋槍麥雙軌分離」，並確保逾 85% 原音與 100% 合法授權配樂。", "thesisEn": "Inside 2.5–3m arcades crowded with carts and ice-crusher noise, the two-person crew enforces strict pillar-hugging no-tripod blocking, records separated -6dB safety lavalier and shotgun tracks, and guarantees zero copyright risk with 85%+ diegetic audio and licensed music PDFs.", "logicChain": ["環境限制：騎樓僅 2.5–3m 寬、地板濕滑、搬運推車頻繁、碎冰機低頻轟鳴", "站位三原則：不進買家圍觀圓心｜貼靠騎樓柱邊｜絕不架設大三腳架", "雙機分工：A 機李丞凱（ZV-E1 貼柱 45° 純吃鹵素燈）＋ B 機孔祥暐（退守南側柱線兼推車警戒）", "雙軌收音：TX1 領夾圍裙內側開 -6dB 防爆音 ＋ 機頂超指向性槍麥收環境音", "版權防線：>85% 現場原音｜僅 3 處留白用 Artlist / YT Audio / CC BY 4.0｜留存憑證 PDF"], "oneLineMemory": "騎樓兩米半禁腳架 → A 機 45° 純吃鹵素燈、B 機南側盯推車 → 領夾開 -6dB 配槍麥雙軌分離 → 85% 原音三處合法配樂留 PDF。", "coreSections": [{"heading": "一、孝一路騎樓實拍站位「三原則」與雙機分工（對照圖 1）", "items": ["**場域限制**：孝一路（忠二路至忠三路段）騎樓寬度僅約 **2.5 至 3 公尺**，半夜板車推車往返密集、地面碎冰積水濕滑、碎冰機低頻噪音強。", "**三原則紅線**：① **不進買家圍觀圓心**、② **貼靠騎樓柱邊**、③ **絕不架設大型三腳架阻礙板車動線**（改用可一秒收攏的輕量單腳架或手持穩定器）。", "**A 機（李丞凱掌鏡）**：**Sony ZV-E1 ＋ FE 20-70mm F4 G** 站於騎樓柱內側 **45 度角**，憑全片幅雙原生高感光能力**純靠現場鹵素燈拍攝**，絕不額外架燈打擾買賣（20mm 廣角應對窄巷、70mm 遠端不打擾取特寫）。", "**B 機兼安全看顧（孔祥暐負責）**：組員自備副機或高畫質手機，守住**南側騎樓退守線**機動廣角補位，並隨時緊盯後方推車動向預警。"]}, {"heading": "二、雙軌獨立抗噪收音設計", "items": ["**第一軌（TX1 人物清晰口白）**：開拍前徵得主糶手同意，於圍裙領口內側夾設具**防風毛套與防潮保護**的無線領夾麥克風，並開啟 **-6dB 安全音軌**防止糶手突然高分貝喊價爆音。", "**第二軌（機頂立體環境音）**：使用**機頂超指向性槍型麥克風**收錄碎冰撞擊、推車鐵輪與群眾應答音場，現場全程戴監聽耳機監看電平。"]}, {"heading": "三、配樂規劃與音樂著作權處理（防競賽失格必考題）", "items": ["**原音占比**：全片逾 **85%** 篇幅採現場收錄真實聲音推進節奏，**絕不購買或拼接商業流行歌與來源不明音檔**。", "**三處留白點綴**：僅在①序幕進場、②晝夜時間跳接、③片尾名單約三處留白，使用極簡環境吉他或低頻弦樂。", "**合法授權與舉證**：全數採正版免版稅商庫（**Artlist** 單片授權或 **YouTube Audio Library**）或 **Creative Commons BY 4.0（創用 CC）** 獨立器樂；於預算表編列授權費、片尾完整標註創作者與授權編號，並保留**授權憑證 PDF** 備查參賽審查。"]}], "textbookFocus": ["「音樂版權」是王老師在課堂錄音中**特別點名要求補齊**的要件！很多學生組會隨便抓網路音樂導致 YouTube 版權警告或競賽撤銷資格，本組特別單列〈四（四）〉並連同預算表與甘特圖第 11 期「音樂授權歸檔」三處串聯閉環。", "圖 1 是團隊自製的孝一路（忠二路至忠三路）平面站位圖，上台講 Slide 7 時孔祥暐要手指圖上的騎樓柱、45° A 機位與南側安全退守線，展示實戰規劃力。"], "fullSupplement": ["【為何強調純吃現場鹵素燈、不補燈？】崁仔頂魚行靠上百盞高亮度暖黃鹵素燈照亮魚身光澤，外架 LED 補光燈不僅會影響糶手與買家判斷魚眼、魚鰓真實色澤，還極易絆倒搬貨人員；ZV-E1 全片幅雙原生 ISO 優勢剛好完美解決低光問題。"], "deepAnalysis": [{"q": "為什麼無線領夾麥一定要開「-6dB 安全音軌」且放在圍裙領口內側？", "point": "魚市喊價動態範圍極大（低語議價瞬間拉高飆價），且環境充斥冰水與魚血噴濺。", "evidence": "一般單軌錄音在糶手突然飆高音喊價時會直接削波失真（Clipping）無法後製救回；-6dB 安全軌保留 6 分貝餘裕，加上防風毛套與圍裙內側保護可兼顧防風與防潮。", "theme": "用專業收音工程細節證明本組不是「拿相機隨便錄錄」，而是真正預想過魚市極端聲學條件。"}], "bilingualAnswers": [{"label": "窄巷安全與抗噪收音答辯", "zh": "孝一路騎樓只有 2.5 到 3 公尺寬，我們訂出「不進買家圓心、貼靠騎樓柱邊、絕不架大三腳架」三原則，由 A 機用全片幅 ZV-E1 在柱邊 45 度純吃現場鹵素燈拍攝，B 機守南側退守線兼顧推車預警；收音則把開了 -6dB 安全軌的防潮無線領夾與機頂槍麥分離錄製，既不擋路也不爆音。", "en": "Because the arcade is only 2.5–3 meters wide, we follow three rules: stay outside the buyer circle, hug the pillars, and ban large tripods. Camera A (Sony ZV-E1) shoots at 45 degrees using ambient halogen light, while Camera B guards the south retreat line against carts. Audio separates a -6dB safety-track lavalier from an on-camera shotgun mic."}], "quiz": [{"id": "ch06-q1", "tag": "空間數據", "q": "孝一路騎樓寬度大約幾公尺？企畫書訂出哪「站位三原則」？", "enAns": "2.5 to 3 meters wide. Three rules: never step into the buyer circle, stay flush against arcade pillars, and never set up large tripods blocking cart traffic.", "zhAns": "寬度僅約 2.5 至 3 公尺。三原則：① 不進買家圍觀圓心、② 貼靠騎樓柱邊、③ 絕不架設大型三腳架阻礙板車動線。", "keywords": ["2.5–3 公尺", "不進圓心", "貼靠柱邊", "絕不架大三腳架"], "tip": "圖 1 標示的具體路段為「孝一路（忠二路至忠三路段）」。"}, {"id": "ch06-q2", "tag": "雙機分工", "q": "A 機與 B 機分別由誰負責？各自站位、角度與功能為何？", "enAns": "Cam A (Li Cheng-Kai) uses Sony ZV-E1 + FE 20-70mm F4 G at 45° inside a pillar under ambient halogen light; Cam B (Kong Xiang-Wei) covers the south retreat line for wide cutaways and cart-safety lookout.", "zhAns": "A 機（李丞凱）：Sony ZV-E1 ＋ FE 20-70mm F4 G，站騎樓柱內側 45 度角，純靠現場鹵素燈拍攝；B 機（孔祥暐）：副機／高畫質手機，守南側騎樓退守線機動廣角補位，並隨時警示後方推車動向。", "keywords": ["李丞凱 A 機 45°", "純吃鹵素燈", "孔祥暐 B 機南側退守線", "推車安全預警"], "tip": "注意千萬不要說「我們會帶大燈去打光」，魚市補燈是大忌（會影響看魚鮮度色澤）。"}, {"id": "ch06-q3", "tag": "抗噪收音", "q": "雙軌獨立分離收音的兩條音軌各自負責什麼？領夾麥有哪三項保護／防爆音設計？", "enAns": "Track 1 captures clean speech via a lavalier mic with windscreen, moisture protection, and -6dB safety track inside the apron collar; Track 2 uses an on-camera super-cardioid shotgun mic for ambient sound.", "zhAns": "第一軌（無線領夾麥）收主糶手清晰口白；第二軌（機頂超指向性槍麥）收碎冰、推車與群眾立體音場。領夾三設計：① 防風毛套、② 圍裙領口內側防潮保護、③ 開啟 -6dB 安全音軌防喊價爆音。", "keywords": ["雙軌分離", "-6dB 安全音軌", "防風毛套＋防潮", "超指向性槍麥"], "tip": "關鍵數字記死：-6dB 安全音軌。"}, {"id": "ch06-q4", "tag": "配樂占比", "q": "全片現場真實原音占比至少多少？配樂僅用在哪些段落？", "enAns": "Over 85% authentic location sound; minimal ambient guitar or low strings appear in only ~3 breathing spaces: prologue entry, day-night transition, and end credits.", "zhAns": "逾 85% 為現場真實原音；僅在①序幕進場、②晝夜時間跳接、③片尾名單約三處留白點綴極簡環境吉他或低頻弦樂。", "keywords": ["逾 85% 現場原音", "三處留白", "環境吉他／低頻弦樂"], "tip": "與〈四（二）〉一致：不靠煽情音樂催淚，把舞台留給現場聲景。"}, {"id": "ch06-q5", "tag": "版權合規", "q": "配樂預計從哪三個合法管道取得？成片與參賽前須完成哪兩道合規動作？", "enAns": "Sources: Artlist (single license), YouTube Audio Library, or CC BY 4.0 independent instrumentals; credit creators/license IDs in end titles and archive license PDFs for competition verification.", "zhAns": "管道：① Artlist 單片授權、② YouTube Audio Library 無版權曲目、③ Creative Commons BY 4.0（創用 CC）獨立器樂。兩道合規：① 片尾完整標註創作者與授權編號、② 保留「授權憑證 PDF」備查參賽審查。", "keywords": ["Artlist", "YouTube Audio Library", "CC BY 4.0", "授權憑證 PDF"], "tip": "這題如果被問到版權，講出「留存授權憑證 PDF 備查＋甘特圖第 11 期專列歸檔」會超級專業！"}, {"id": "ch06-q6", "tag": "鏡頭選擇", "q": "為什麼選擇 FE 20-70mm F4 G 這顆變焦鏡，而不是只帶單一標準定焦鏡？", "enAns": "Its 20mm ultra-wide end handles cramped 2.5m arcades, while 70mm reaches tight hand/fish close-ups without intruding into buyers' space.", "zhAns": "20mm 超廣角端能在 2.5–3 公尺窄騎樓內收進完整空間感，70mm 中望遠端則可在貼柱不干擾交易的距離下捕捉翻魚鰓、壓魚腹與毛巾蓋手特寫。", "keywords": ["20mm 應對窄巷", "70mm 不打擾取特寫", "FE 20-70mm F4 G"], "tip": "若寒假實測夜景後需補特定大光圈定焦鏡，第八章註明「優先利用文化大學大傳系免費借用器材支應」。"}, {"id": "ch06-q7", "tag": "訪談時機", "q": "為什麼企畫書規定深度訪談不可在凌晨 2:00 交易尖峰現場錄製？", "enAns": "Peak 2 AM auctions have deafening ice-crusher noise and rapid bidding that leave no room for deep reflection; moving interviews to post-5:30 AM washdown or daytime interiors ensures clean audio and emotional openness.", "zhAns": "凌晨兩點是交易最高峰且碎冰機低頻噪音最強，硬抓主角受訪既打斷生意又會讓背景噪音毀掉情感訪談；改到清晨洗地後或白天室內才能收得乾淨且聊得深入。", "keywords": ["避開凌晨兩點尖峰", "碎冰機低頻噪音", "清晨洗地後或白天室內"], "tip": "呼應「不干擾交易」倫理＋音質工程雙重考量。"}]}, {"id": "ch07", "num": "07", "title": "三面向立體訪談、五大受訪角色與 25 題備用題庫", "enTitle": "3-Perspective Character Interviews, 5 Subject Groups & 25 Backup Questions", "meta": {"section": "企畫書第五章〈五、預計採訪對象和訪談題綱〉｜簡報 Slide 8", "speaker": "孔祥暐（08:30–10:00）", "category": "人物採訪設計（表 5）／防句點策略", "docPage": "企畫書第 9–10 頁", "priority": "★★ 重要內容", "priorityLevel": 2, "studyMin": 8}, "keywords": [{"zh": "三面向立體刻畫", "en": "3-Perspective Triangulation"}, {"zh": "最親近／同行／最怕他", "en": "Family / Rival / Apprentice"}, {"zh": "義隆魚行＋3 家備選", "en": "Primary + 3 Backup Dealers"}, {"zh": "分開個別受訪", "en": "Separate Confidential Interviews"}, {"zh": "25 題情境備用題庫", "en": "25 Situational Backup Qs"}], "thesisZh": "為避免紀錄片淪為單向歌功頌德，本片採「最親近的人、競爭同行、最怕他的學徒」三面向交叉刻畫主角，搭配長期買家與走讀團隊共五大受訪群，並各自預備 25 題具體情境題防止受訪者句點。", "thesisEn": "To avoid flat hagiography, the documentary triangulates the veteran auctioneer through three lenses—family, competing peers, and intimidated apprentices—plus chefs and tour organizers across five groups, backed by 25 situational follow-up questions to overcome terse answers.", "logicChain": ["痛點：單拍主角容易流於樣板頌揚，且基層職人常答「差不多、沒什麼特別」", "解法 ① 三面向交叉：最親近（家人）× 競爭對手（鄰攤同行）× 最怕他的人（學徒助手）", "解法 ② 外部互證：長期日料主廚／魚販 ＋ 海大／將風／雨都漫步團隊", "解法 ③ 安全備案：首洽義隆魚行彭瑞祺，另備 3 家 20 年以上老魚行；同行與學徒分開受訪", "解法 ④ 防句點：事前研讀魚行背景，各備妥 25 題具體年份／賠錢金額／天氣情境追問"], "oneLineMemory": "怕拍扁平＋怕受訪者講「差不多」→ 三面鏡子（家人、對手、學徒分開訪）＋ 買家走讀互證 ＋ 首洽彭瑞祺三家備案 ＋ 25 題具體情境防句點。", "coreSections": [{"heading": "一、三面向立體人物刻畫（王老師課堂傳授的人物專訪黃金三角）", "items": ["**面向 ① 最親近的人看他（配偶／同住家人）**：直面長期半夜上班、無法同桌吃晚餐帶來的無奈、心疼與默契支持，以及卸下魚行高壓後的居家反差。", "**面向 ② 競爭對手與同行看他（鄰攤魚行糶手）**：同一條街搶貨搶客的張力中，同業最服氣也最忌憚他哪一項看魚本事或固執規矩？", "**面向 ③ 最怕他的人看他（學徒／新手助手）**：曾因報錯價或動作慢遭嚴厲糾正的敬畏心理，呈現嚴師背後護短與教規矩的反差（**務必與同行／師父分開個別受訪**，確保直言）。"]}, {"heading": "二、表 5：五大受訪對象、接觸方式與核心提問", "table": {"headers": ["受訪角色與視角", "預計邀訪與接觸備案", "必背核心訪談焦點"], "rows": [["1. 資深主糶手（核心主角）", "首洽義隆魚行第三代彭瑞祺；另備妥孝一路三家執業 20 年以上老魚行（清晨收攤後持學生證拜訪）", "24 小時作息切割｜前三秒看哪裡＆最慘賠錢經驗｜毛巾蓋手信用底線｜無接班人最想留什麼"], ["2. 主角家人（最親近）", "配偶或同住家人（徵得主角與家人雙重同意，白天住處輕鬆訪）", "無法同桌吃飯的磨合遺憾｜半夜出門最擔心哪件事｜市場高壓 vs 在家反差"], ["3. 同行與學徒（對手／最怕）", "鄰近同業魚行 1 位 ＋ 同魚行年輕助手／學徒 1 位（分開個別受訪）", "同行最服氣與忌憚的本事｜學徒剛進場被罵最兇的經驗｜冷鏈時代試喊最難跨的門檻"], ["4. 長期批貨買家（專業互證）", "每週固定親赴現場搶標的日料主廚或資深魚販 1–2 位（白天店內受訪）", "為何不用手機叫冷凍宅配？｜厲害糶手 vs 一般魚販差別｜全改電腦拍賣對現流的影響"], ["5. 食魚與走讀團隊（外部轉化）", "海大海洋教育中心／將風水產或「雨都漫步」策劃人員 1 位", "深夜走讀動線衝突與不干擾規則｜退居二線老糶手在食魚教育與導覽的新角色"]]}}, {"heading": "三、防句點設計：25 題情境備用題庫", "items": ["**真實田野風險**：第一線勞動者面對鏡頭常回答「差不多」、「沒什麼特別」、「做久就會了」。", "**破冰機制**：在核心題綱之外，事前先讀透受訪魚行背景，各自預備 **25 題延伸備用題**（鎖定具體年份、某次看走眼賠掉的魚種與金額、颱風寒流天氣變化等生活細節），讓對話自然打開。"]}], "textbookFocus": ["「三面向（最親近／競爭對手／最怕他的人）」＋「各備 25 題防句點題庫」都是王毓莉老師在課堂錄音裡親授的人物採訪高階心法，孔祥暐在 Slide 8 講這段時要清楚點出這三個名詞！", "老師極有可能現場考問：「**如果義隆魚行彭瑞祺先生太忙婉拒你們，整部片就開天窗嗎？**」直接亮出備案：「我們已備妥孝一路另外三家執業 20 年以上的老魚行，於清晨收攤後持學生證拜訪，並具備基隆在地關係引介。」"], "fullSupplement": ["【倫理細節】採訪家人須「徵得主角與家人雙重同意」且安排在白天住處；採訪買家選在「白天餐廳或攤位內」而非凌晨交易現場，處處體現不干擾營運的採訪倫理。"], "deepAnalysis": [{"q": "為什麼堅持把「鄰攤同行」與「魚行內學徒」分開個別受訪？", "point": "權力關係與面子顧忌會直接扭曲受訪內容。", "evidence": "學徒若在師父或同業面前受訪，絕對不敢說出「剛來時很怕他、曾被當眾唸到想放棄」的真實心境；同行若同場也不便直言彼此搶客角力。", "theme": "唯有獨立安心的受訪空間，才能問出讓主角形象立體、有血有肉的真實評價。"}], "bilingualAnswers": [{"label": "三面向訪談與防句點設計答辯", "zh": "為了避免把主角拍成扁平的聖人，我們設計「最親近的家人、競爭的鄰攤同行、最怕他的學徒」三個視角交叉刻畫，且同行與學徒分開受訪以確保直言，再搭配日料主廚與走讀團隊互證。考量勞動者面對鏡頭容易答「差不多」，我們也事前研究各魚行背景，各備妥 25 題具體年份、賠錢金額與天氣情境的備用追問。", "en": "To avoid a one-dimensional tribute, we triangulate the lead auctioneer through three lenses—family, competing peers, and apprentices (interviewed separately for candor)—alongside regular chefs and tour organizers. Because hands-on workers often give brief answers on camera, we also prepare 25 concrete situational backup questions covering specific years, financial losses, and weather events."}], "quiz": [{"id": "ch07-q1", "tag": "訪談框架", "q": "為了避免職人紀錄片淪為扁平頌揚，企畫書採用哪「三面向」交叉刻畫主糶手？", "enAns": "(1) Closest family members, (2) competing peers/rivals on the same street, and (3) those who fear him most (apprentices/new assistants).", "zhAns": "① 最親近的人看他（配偶／同住家人）、② 競爭對手與同行看他（鄰攤魚行人員）、③ 最怕他的人看他（學徒／助手／新進盤商）。", "keywords": ["最親近的人", "競爭對手與同行", "最怕他的人"], "tip": "口訣：「愛他（家人）、拼他（同行）、怕他（學徒）」。"}, {"id": "ch07-q2", "tag": "主角備案", "q": "主糶手第一順位預計洽詢誰？若對方婉拒有什麼備案與拜訪時機？", "enAns": "Primary target: Peng Rui-Qi (3rd-generation owner of Yilong Fish Co.); backup: three other 20+-year veteran fish dealers on Xiao 1st Road, approached after morning washdown with student IDs.", "zhAns": "首洽義隆魚行第三代「彭瑞祺」先生；另備妥孝一路「三家執業 20 年以上老魚行」，皆於清晨收攤後持學生證前往拜訪。", "keywords": ["義隆魚行彭瑞祺", "三家 20 年以上老魚行", "清晨收攤後持學生證"], "tip": "絕不半夜兩點跑去遞名片打擾做生意，一定要講出「清晨收攤後持學生證拜訪」。"}, {"id": "ch07-q3", "tag": "防句點策略", "q": "面對第一線勞動者可能只回「差不多、沒什麼特別」，團隊準備了什麼反制策略？", "enAns": "Researching each dealer's background beforehand and preparing 25 situational backup questions anchored in concrete years, specific fish losses, and weather shifts.", "zhAns": "事前讀透各魚行背景，各備妥「25 題延伸備用題」，鎖定具體年份、某次看走眼賠錢的魚種與金額、天氣海象變化等情境追問。", "keywords": ["25 題備用題庫", "具體年份／損失金額／天氣變化", "防句點"], "tip": "具體事件比抽象大問題（「你覺得這行辛苦嗎？」）容易打開話匣子十倍！"}, {"id": "ch07-q4", "tag": "五大受訪群", "q": "表 5 完整列出哪五大類受訪對象？其中買家與家人分別安排在何時何地受訪？", "enAns": "Five groups: lead auctioneer, family (daytime at home with dual consent), peers & apprentices (separately), regular chefs/fishmongers (daytime at their shops), and NTOU/Jiangfeng/Keelung For A Walk.", "zhAns": "五大類：① 資深主糶手、② 主角家人（雙重同意後於白天住處訪）、③ 同行與學徒（各 1 位分開訪）、④ 長期日料主廚或資深魚販（1–2 位，白天店內訪）、⑤ 海大／將風水產或雨都漫步團隊（1 位）。", "keywords": ["五大受訪群", "家人白天住處雙重同意", "買家白天店內", "同行學徒分開訪"], "tip": "記住每個對象的受訪時間與場地，回答採訪倫理問題滴水不漏。"}, {"id": "ch07-q5", "tag": "買家核心問題", "q": "訪談長期日料主廚與資深魚販時，最能驗證本片核心論點的關鍵提問是什麼？", "enAns": "Why come in person at 2 AM when frozen delivery is one click away, what separates a top auctioneer from an ordinary salesperson, and how full computerization would affect wild fish sourcing.", "zhAns": "① 手機叫冷凍宅配這麼快，為什麼還要半夜兩點親來孝一路搶貨？② 厲害糶手跟一般賣魚業務差在哪？③ 改成全電腦按鍵對挑野生現流有何影響？", "keywords": ["為何不叫冷凍宅配", "厲害糶手 vs 一般業務", "全電腦對現流影響"], "tip": "這三題就是用外部買家之口，直接印證第三章〈三（一、二）〉的核心論點！"}, {"id": "ch07-q6", "tag": "學徒視角反差", "q": "採訪「最怕他的人（學徒／助手）」想呈現什麼心理層次？", "enAns": "Capturing the awe and stress of being scolded for mispricing or slow speed, while revealing the protective mentorship and respect for trade rules behind the strictness.", "zhAns": "記錄新人因報錯價或動作慢遭嚴厲糾正的敬畏心理，呈現「嚴師背後護短與教規矩」的立體反差，並追問在冷鏈與 LINE 叫貨時代，年輕一輩試喊最難跨過的門檻。", "keywords": ["報錯價／動作慢被唸", "嚴師背後護短與教規矩", "試喊門檻"], "tip": "有衝突、有敬畏、有保護，角色才會立體真實。"}, {"id": "ch07-q7", "tag": "採訪倫理", "q": "為什麼採訪主角家人特別強調「雙重同意」？", "enAns": "Because filming inside a private home touches family privacy and candid feelings about nocturnal work strain, requiring informed consent from both the auctioneer and the family member.", "zhAns": "進入私人住處並觸及對深夜作息的遺憾與心疼，涉及家庭隱私，因此必須同時徵得主角本人與受訪家人的雙重同意才進行。", "keywords": ["雙重同意", "白天住處", "家庭隱私倫理"], "tip": "細節展現新聞採訪專業度。"}]}, {"id": "ch08", "num": "08", "title": "投件管道、自備器材、NT$5,000 預算、12 期甘特與 19 筆 APA", "enTitle": "Distribution, Owned Gear, NT$5,000 Budget, 12-Period Gantt & 19 APA Refs", "meta": {"section": "企畫書第六至十一章｜簡報 Slides 9–12", "speaker": "李丞凱（10:00–11:25）＋ 雙人結語（11:25–12:00）", "category": "競賽投件（表 6）／器材（表 7）／預算（表 8）／甘特（圖 2）／APA 規範", "docPage": "企畫書第 10–15 頁", "priority": "★★ 重要內容", "priorityLevel": 2, "studyMin": 12}, "keywords": [{"zh": "四大全國競賽（表 6）", "en": "4 National Contests"}, {"zh": "器材全自備 0 外租", "en": "Zero-Rental Owned Gear"}, {"zh": "自籌 NT$5,000（表 8）", "en": "NT$5,000 Lean Budget"}, {"zh": "12 期反推甘特（圖 2）", "en": "12-Period Reverse Gantt"}, {"zh": "19 筆 APA 第七版", "en": "19 Verified APA 7th Refs"}], "thesisZh": "後段規劃展現極高執行落地性：主副雙版本對標四大全國競賽，核心器材全自備省下大筆租金、總預算精實控在 NT$5,000，甘特圖由 5 月下旬往前反推 12 期並預留教師初剪與二剪審片期，文末 19 筆 APA 1-to-1 全數對應。", "thesisEn": "Production feasibility is anchored by dual cuts targeting four national contests, zero-rental owned gear, a lean NT$5,000 budget, a 12-period reverse Gantt chart reserving faculty rough-cut and fine-cut reviews, and 19 verified APA 7th references.", "logicChain": ["六、預計刊出：15 分鐘主片報 3 大獎 ＋ 9–10 分鐘版報 PeoPo ＋ 60 秒社群預告", "七、預期效果：保存聲景行為檔案 ＋ 透明化鮮魚代價 ＋ 至少投件 3 項全國賽", "八、器材需求：ZV-E1＋20-70mm＋雙軌收音＋單腳架＋V60×4／FZ-100×3／T7 SSD（全自備）", "九、預算 NT$5,000：交通 2,000（40%）＋禮品 1,500（30%）＋防潮 800（16%）＋授權印製 700（14%）", "十、甘特圖 12 期（12下→05下）：特別預留 04下–05上教師初剪批改、05中–05下授權歸檔與二剪覆核", "十一、資料來源：19 筆 APA 第七版筆畫排序 ＋ 12/30 重傳標楷體 14/12pt 合規檢核"], "oneLineMemory": "雙版投四獎 → 器材全自備零外租 → 預算五千「20/15/8/7」每人兩千五 → 甘特反推 12 期留兩次老師審片 → 19 筆 APA 僅 4 筆留上網日期。", "coreSections": [{"heading": "一、表 6：四大全國競賽與社群刊出對照", "table": {"headers": ["平台／競賽名稱", "本組版本與片長", "簡章上限與定位"], "rows": [["社會光明面新聞報導獎（學生組電視新聞報導類）", "約 15 分鐘完整版", "規範上限 60 分鐘｜聚焦基層職人信用與勞動真實處境"], ["神腦原鄉踏查紀錄片競賽（大專及青年／學生組）", "約 15 分鐘完整版", "規範 5–40 分鐘｜聚焦基隆地方魚市人地連結與技藝保存"], ["全球華文永續報導獎（學生組影片類長版）", "約 15 分鐘完整版", "規範 6–60 分鐘｜建設性新聞：冷鏈分工、走讀秩序與轉化解方"], ["PeoPo 公民新聞平台與獎項（新聞專題學生組）", "9–10 分鐘精簡版", "規範 3–10 分鐘｜另剪精簡專題版上架投件，符合一作多投"], ["校內成發／YouTube／Reels／Threads", "15 分正片＋60 秒預告", "文大大傳系成果發表＋網路公開＋台語喊價聲景直式短片導流"]]}}, {"heading": "二、表 7 器材與表 8 NT$5,000 精實預算（數字必背！）", "table": {"headers": ["預算項目（表 8）", "明細說明", "金額", "占比"], "rows": [["深夜交通往返費", "台北—基隆凌晨場勘與實拍 4–5 趟（油資／停車／共乘）", "NT$ 2,000", "40%"], ["田野拜訪與伴手禮", "清晨熱湯早點訪談＋老糶手與買家感謝禮盒 4–5 份", "NT$ 1,500", "30%"], ["防潮防護與消耗材", "防水機套、止滑雨鞋套、拭鏡紙、防潮乾燥包、無痕膠帶", "NT$ 800", "16%"], ["音樂授權與輸出印製", "正版免版稅環境配樂單曲授權＋企畫書完稿列印裝訂", "NT$ 700", "14%"], ["總計（核心器材租金 0 元）", "兩人平均分攤每人約 NT$ 2,500｜備案：文大系上免費借定焦鏡", "NT$ 5,000", "100%"]]}}, {"heading": "三、圖 2 反推甘特圖（12 個半月：2026/12 下旬 → 2027/05 下旬）", "items": ["**12 下 – 01 上（累計 5% → 12%）**：全台魚市糶手電話查核與 25 題備用題庫定稿。", "**01 上 – 01 下（累計 12% → 20%）**：深夜孝一路場勘、測光與噪音測試。", "**01 下 – 02 上（累計 20% → 30%）**：受訪確認（糶手／親友／同業／買家／團隊）。", "**02 上 – 03 上（累計 30% → 55%）**：凌晨批發與白天日常實拍（2–3 趟），並於 02 下–03 下展開三面向深訪與補拍（至 68%）。", "**03 上 – 04 上（累計 55% → 78%）**：DIT 雙硬碟備份（T7 SSD＋另一備份碟）與訪談逐字稿整理；04 上–04 下結構組裝與初剪完成（88%）。", "**★ 關鍵緩衝 ①（04 下 – 05 上，累計 88% → 94%）**：**教師初剪審片批改與小組修正緩衝期**（圖表橘色高亮列）。", "**05 上 – 05 中（累計 94% → 98%）**：台語校對、上字幕、雙軌混音調色。", "**★ 關鍵緩衝 ②（05 中 – 05 下，累計 98% → 100%）**：**音樂授權歸檔與教師二剪覆核期** ＋ 精簡 10 分鐘版與年度競賽投件。"]}, {"heading": "四、APA 第七版（19 筆）與 12/30 格式修正紅線", "items": ["**APA 1-to-1 稽核通過**：全篇共 **19 筆**文獻依中文筆畫排序、懸掛縮排 2 全形字元、無編號、正文 100% 對應。", "**三大 APA 細節必記**：① 上網日期：2026年12月15日 **僅保留於 4 筆「無日期」競賽網站**（其餘 15 筆有日期文獻皆不寫上網日期）；② 中文兩位作者內引文用「**與**」（如海大與將風水產）；③ Facebook 貼文（張念慈）節錄剛好 **20 字**「記者會上麥克風出包，崔始源反應讓我意外！」。", "**12/30（三）課輔系統重傳規範（已備妥本機檔）**：檔名 T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫；第一層標題 14pt 標楷體、第二層 12pt 標楷體、內文 12pt 新細明體 ＋ 英文 Times New Roman。", "**3D 簡報現場 Q&A 快捷鍵**：按 **T** 或 **☰** 開大綱秒跳任一節；按數字 **1–8** 再按 **S** 直達該章滿版重點投影片回應提問。"]}], "textbookFocus": ["王老師在課堂中特別稱讚過「甘特圖要由交件終點往前反推、一定要把老師審片與修正期畫出來」，講到 Slide 11 時務必指向兩條橘色列（04 下–05 上初剪批改、05 中–05 下二剪覆核）。", "表 7 器材耗材細節（**V60 高速卡 ×4、FZ-100 電池 ×3、T7 外接固態硬碟雙硬碟 DIT**）展現真實拍片工作流，不會被質疑沒考慮低溫耗電或檔案遺失。"], "fullSupplement": ["【七、預期效果三點速背】① 留下北台灣僅存市街人工拍賣魚市的聲景與行為檔案；② 促進受眾理解野生現流背後的專業把關與勞動代價；③ 產出 15 分鐘主片＋10 分鐘專題版各 1 支，完成至少 **3 項**全國競賽投件。"], "deepAnalysis": [{"q": "為什麼總預算只要 NT$5,000？老師若問「會不會編太少、拍不出來？」怎麼回應？", "point": "最大開銷「器材租借費」因兩位組員全數自備而降為 0 元，且四大競賽學生組多免報名費。", "evidence": "ZV-E1、FE 20-70mm F4 G、無線領夾、槍麥、單腳架與 SSD 皆自備；若需特殊大光圈定焦鏡則優先向文化大學大傳系免費借用。因此 5,000 元能 100% 集中在交通（2,000）、田野禮品（1,500）、防潮耗材（800）與配樂印製（700）。", "theme": "證明本專題財務高度可控，每人僅分攤 2,500 元，不會因預算破表而中途夭折。"}], "bilingualAnswers": [{"label": "投件、預算與甘特圖總結（收尾段必背）", "zh": "下學期我們將產出 15 分鐘主片與 10 分鐘精簡版，至少投件社會光明面、神腦原鄉踏查、全球華文永續與 PeoPo 中的三項全國競賽。核心器材全由兩人自備（零租金），總預算控制在 NT$5,000（每人 2,500 元），並由明年 5 月下旬往前反推 12 個半月，特別保留 4 月下旬初剪與 5 月中下旬二剪兩段教師審片修正窗口。", "en": "Next semester we will deliver both a 15-minute main documentary and a 10-minute PeoPo feature, submitting to at least three national student contests. With all core gear self-owned at zero rental cost, our total budget is a lean NT$5,000 (NT$2,500 each), scheduled across a 12-period reverse Gantt chart with dedicated faculty review buffers in late April and May."}], "quiz": [{"id": "ch08-q1", "tag": "競賽片長", "q": "表 6 四大全國學生競賽各自的片長規範上限是多少？哪一個必須交 9–10 分鐘精簡版？", "enAns": "Bright Side of Society (≤60m), Senao (5–40m), Global Chinese Sustainability (6–60m), and PeoPo Citizen Journalism Award (3–10m, requiring the 9–10m concise cut).", "zhAns": "社會光明面（上限 60 分）、神腦原鄉踏查（5–40 分）、全球華文永續長版（6–60 分）皆交約 15 分鐘主片；唯有 PeoPo 公民新聞獎（3–10 分鐘）必須交 9–10 分鐘精簡版。", "keywords": ["社會光明面 ≤60", "神腦 5–40", "全球華文永續 6–60", "PeoPo 3–10"], "tip": "口訣：「光 60、神 40、永 60、PeoPo 10」。"}, {"id": "ch08-q2", "tag": "預算拆解", "q": "表 8 總預算 NT$5,000 是哪四筆金額加總？兩人平均分攤多少？", "enAns": "Transportation NT$2,000 (40%), field gifts NT$1,500 (30%), moisture gear NT$800 (16%), and music licensing/printing NT$700 (14%) = NT$5,000 total (NT$2,500 per member).", "zhAns": "深夜交通 NT$2,000（40%）＋ 田野拜訪與伴手禮 NT$1,500（30%）＋ 防潮防護耗材 NT$800（16%）＋ 音樂授權與輸出印製 NT$700（14%）＝ 總計 NT$5,000（每人 NT$2,500）。", "keywords": ["2,000 / 1,500 / 800 / 700", "總計 NT$5,000", "每人 NT$2,500"], "tip": "數字口訣：「二千車、千五禮、八百防潮、七百音印，共五千」。"}, {"id": "ch08-q3", "tag": "器材與備案", "q": "防潮與備份耗材清單包含哪幾樣具體配備？若需要補大光圈定焦鏡怎麼辦？", "enAns": "Camera rain cover, 4× V60 cards, 3× FZ-100 batteries, and T7 SSD for dual-drive DIT backup; if a fast prime lens is needed after night tests, borrow free from PCCU Mass Comm department.", "zhAns": "相機防水套、V60 高速卡 ×4、FZ-100 電池 ×3、T7 外接固態硬碟（清晨收工立即執行雙硬碟 DIT 備份）。若夜景實測需補大光圈定焦鏡，優先使用文化大學大傳系免費借用器材。", "keywords": ["V60 ×4", "FZ-100 ×3", "T7 SSD 雙硬碟 DIT", "大傳系免費借用"], "tip": "強調收工立刻雙硬碟備份，避免凌晨拍完素材損毀。"}, {"id": "ch08-q4", "tag": "甘特圖設計", "q": "圖 2 甘特圖共有幾個半月期程？起迄時間為何？兩段「教師審片緩衝期」排在什麼時候？", "enAns": "12 half-month periods from late Dec 2026 to late May 2027; faculty rough-cut review is late Apr–early May (88–94%), and license archiving + fine-cut review is mid–late May (98–100%).", "zhAns": "共 12 個半月（2026/12 下旬至 2027/05 下旬）。緩衝 ①：04 下–05 上「教師初剪審片批改與修正緩衝期」（88%→94%）；緩衝 ②：05 中–05 下「音樂授權歸檔與教師二剪覆核期」（98%→100%）。", "keywords": ["12 個半月", "12 下→05 下", "04 下–05 上初剪", "05 中–05 下二剪"], "tip": "如果老師問排程會不會太趕，直接指甘特圖橘色列說明已預留一個月雙重審修期！"}, {"id": "ch08-q5", "tag": "實拍趟次", "q": "甘特圖與預算表中，預計安排幾趟台北—基隆深夜場勘與實拍？", "enAns": "4–5 total late-night trips budgeted (including 1–2 site surveys and 2–3 main dawn/daylight shooting trips).", "zhAns": "預算表編列 4 至 5 趟深夜往返（含 01 上–01 下場勘測光與 02 上–03 上正式凌晨加白天實拍 2–3 趟）。", "keywords": ["總計 4–5 趟", "實拍 2–3 趟", "凌晨無大眾運輸採共乘"], "tip": "數字一致：場勘 1–2 趟＋實拍 2–3 趟＝總計 4–5 趟，完全吻合！"}, {"id": "ch08-q6", "tag": "APA 稽核細節", "q": "本企畫書共收錄幾筆 APA 第七版資料來源？為什麼只有 4 筆寫了「上網日期」？", "enAns": "19 references in total; under strict APA 7th rules, retrieval dates ('上網日期') are kept only on the 4 undated competition webpages whose content may change over time.", "zhAns": "共 19 筆（依筆畫排序、無編號、懸掛縮排 2 字元）。依 APA 第七版規定，有固定出版日期的新聞／影片／專書不加檢索日期，僅 4 筆標註「無日期」且內容會隨年度變動的競賽辦法網頁保留「上網日期：2026年12月15日」。", "keywords": ["19 筆 APA", "僅 4 筆無日期競賽留上網日期", "筆畫排序懸掛縮排"], "tip": "這點是 APA 審查最容易被抓包扣分的地方，我們已經 100% 修正完畢。"}, {"id": "ch08-q7", "tag": "12/30 格式規定", "q": "王老師 12/21 最新公告要求 12/30（三）重傳課輔系統的檔名與字體字級規定為何？", "enAns": "Filename: 'T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫'; H1 14pt DFKai-SB (標楷體), H2+ 12pt DFKai-SB, body 12pt PMingLiU (新細明體) + Times New Roman.", "zhAns": "檔名：T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫。字體：第一層標題 14 級標楷體、第二層後標題 12 級標楷體、內文 12 級新細明體、英文 Times New Roman（本機合規版已備妥，待 12/30 前確認上傳）。", "keywords": ["T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫", "標楷體 14/12pt", "新細明體 12pt"], "tip": "明天 12/22 交的紙本我們就已經先印這份最新合規版（取件碼 Z9JFKBSN37）！"}, {"id": "ch08-q8", "tag": "3D 簡報控場", "q": "明天上台使用《T14 最終版企畫書_3D簡報.html》遇到老師隨機提問，要按哪幾個快捷鍵秒跳頁面？", "enAns": "Press 'T' or click '☰' to open the chapter outline, or press '1'–'8' followed by 'S' to jump straight to that chapter's full-screen summary slide.", "zhAns": "按 T 或點擊 ☰ 開啟章節與投影片大綱秒跳任一節；或直接按數字 1–8 再按 S 直達該章滿版重點投影片回應提問。", "keywords": ["T / ☰ 開大綱", "1–8 再按 S", "秒跳回應提問"], "tip": "上台前拷貝完檔案順手測試一次 T 與 1–8 + S，Q&A 臨場超帥！"}, {"id": "ch08-q9", "tag": "預期效果指標", "q": "第七章預期效果評估提出了哪三個具體成果指標？", "enAns": "(1) Preserving northern Taiwan's last urban manual fish-auction soundscape/gesture archive; (2) educating viewers on wild-fish craftsmanship and labor costs; (3) delivering 15m + 10m cuts and entering at least 3 national contests.", "zhAns": "① 留下北台灣僅存市街人工拍賣魚市的聲景與行為檔案；② 促進受眾理解野生現流背後的專業把關與勞動代價；③ 產出 15 分鐘主片與 10 分鐘專題版各 1 支，完成至少 3 項全國學生競賽投件。", "keywords": ["聲景與行為檔案", "專業把關與勞動代價", "雙版本＋至少 3 項全國賽"], "tip": "收尾結語時唸這三點，氣勢穩重又落地。"}]}], "mockTest": [{"id": "mt-01", "chapterId": "ch04", "chapterLabel": "Ch 04 核心新聞點", "type": "核心論點", "q": "本企畫書用哪九個字精準定義崁仔頂糶手的核心職人精神？", "enAns": "'Credit and accountability under a paperless contract' (無紙契約下的信用與擔當).", "zhAns": "「無紙契約下的信用與擔當」——沒有書面合約與電子簽章，全憑毛巾下碰觸指節與口頭一聲定音，判斷失準則自扛信譽代價。", "keywords": ["無紙契約下的信用與擔當", "毛巾摸指節", "口頭定音"]}, {"id": "mt-02", "chapterId": "ch02", "chapterLabel": "Ch 02 歷史與全台比較", "type": "易混陷阱", "q": "王老師若問：「全台灣現在只剩基隆還有糶手嗎？」最準確的回答是什麼？", "enAns": "No. Harbor markets like Xingang, Nanfang'ao, Donggang, and Jiangjun/Keliao still have auctioneers under public fishermen's associations; Keelung is unique for its 20–30 private downtown arcade dealers.", "zhAns": "不是！台東新港、宜蘭南方澳第三魚市場、屏東東港、台南將軍蚵寮仍保有漁會公營拍賣館的人工糶手；基隆崁仔頂的獨特性在於「無公營館、設在市中心商業街屋、由二三十家私營魚行各自聘糶手在騎樓開盤」。", "keywords": ["四處產地漁港公營館", "基隆市中心私營街屋騎樓"]}, {"id": "mt-03", "chapterId": "ch06", "chapterLabel": "Ch 06 站位收音版權", "type": "技術數字", "q": "無線領夾麥克風在魚市現場必須開啟幾分貝的安全音軌？目的是什麼？", "enAns": "A -6dB safety track to prevent audio clipping when the auctioneer suddenly shouts bids at high volume.", "zhAns": "開啟 -6dB 安全音軌，防止主糶手喊價音量突然飆高時發生爆音削波（Clipping），同時裝設防風毛套並夾於圍裙領口內側防潮。", "keywords": ["-6dB 安全音軌", "防喊價爆音", "防風防潮"]}, {"id": "mt-04", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "預算記憶", "q": "專題總預算 NT$5,000 分別由哪四個項目組成？為什麼沒有器材租金？", "enAns": "Transport NT$2,000 (40%), field gifts NT$1,500 (30%), moisture gear NT$800 (16%), music licensing/printing NT$700 (14%). Core camera/audio gear is 100% self-owned (NT$0 rental).", "zhAns": "深夜交通 2,000（40%）＋ 拜訪伴手禮 1,500（30%）＋ 防潮耗材 800（16%）＋ 音樂授權印製 700（14%）＝ 5,000 元（每人 2,500 元）。核心攝影與收音器材全由兩位組員自備，租金 0 元。", "keywords": ["2000 / 1500 / 800 / 700", "自備 0 元", "每人 2500"]}, {"id": "mt-05", "chapterId": "ch05", "chapterLabel": "Ch 05 24小時與分鏡", "type": "敘事結構", "q": "15 分鐘主片的序幕（00:00–01:15）如何用「時間字卡＋聲音剪接」抓住觀眾？", "enAns": "A black screen stamped '02:15 AM' opens with loud Taiwanese bidding and ice-crusher sounds before abruptly cutting to silence and an alarm vibration at 01:00 AM at home (no BGM).", "zhAns": "全黑畫面打上白色時間字卡「02:15 AM」採聲音先行（密集台語唱價＋碎冰聲），接鹵素燈、碎冰、毛巾蓋手特寫後，瞬間抽離噪音倒敘至 01:00 主角家中起床（僅留鬧鐘震動與門鎖輕響，完全無配樂）。", "keywords": ["02:15 AM 黑畫面", "聲音先行", "倒敘 01:00", "無配樂"]}, {"id": "mt-06", "chapterId": "ch03", "chapterLabel": "Ch 03 盤點與範本", "type": "文獻對應", "q": "王老師 12/11 在 LINE 群組特別 @T14 推薦的 Facebook 貼文作者與核心觀點為何？本片如何運用？", "enAns": "'失敗要趁早 - 張念慈' (Dec 10, 2026) highlighting unscripted micro-reactions during a mic mishap; applied by filming how auctioneers calmly defuse broken fish crates, cart brushes, or rookie stumbles.", "zhAns": "作者為「失敗要趁早 - 張念慈」（2026年12月10日），記錄記者會麥克風出包時崔始源主動遞麥等無台詞微反應；本片轉化為捕捉魚貨破損、新人喊價卡關、推車擦身時，糶手不急躁以眼神與玩笑圓場的瞬間。", "keywords": ["張念慈", "非語言微反應", "魚貨破損／卡關／推車圓場"]}, {"id": "mt-07", "chapterId": "ch07", "chapterLabel": "Ch 07 三面向訪談", "type": "人物採訪", "q": "本片建立主角立體形象的「三面向」是指哪三種人？為什麼不全部找同場一起訪？", "enAns": "Family (closest), neighboring dealers (rivals), and apprentices (those who fear him most); peers and apprentices are interviewed separately so hierarchy doesn't suppress candor.", "zhAns": "① 最親近的人（家人）、② 競爭對手與同行（鄰攤魚行）、③ 最怕他的人（學徒／新手助手）。同行與學徒必須「分開個別受訪」，避免在師父或對手面前因輩分與面子不敢說真話。", "keywords": ["最親近／對手／最怕他", "分開個別受訪"]}, {"id": "mt-08", "chapterId": "ch01", "chapterLabel": "Ch 01 前言與母題", "type": "實務可行性", "q": "兩位組員為何有把握兩人完成基隆深夜魚市實拍？企畫書提出哪兩項背景佐證？", "enAns": "Li Cheng-Kai lives in Keelung and knows the district; both members previously co-made the truck-mechanic documentary 'Black Hand' with a two-person camera-and-sound team.", "zhAns": "① 組員李丞凱平時住在基隆，熟悉深夜街區；② 兩人先前曾合作完成大貨車修車廠紀錄片《黑手》，累積了兩人一機一收音在深夜高噪現場跟拍的默契。", "keywords": ["李丞凱住基隆", "紀錄片《黑手》", "兩人一機一收音"]}, {"id": "mt-09", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "競賽規格", "q": "表 6 四項全國學生競賽中，哪一項的片長上限只有 10 分鐘？團隊如何因應？", "enAns": "PeoPo Citizen Journalism Award (3–10 minutes); the team will edit a dedicated 9–10 minute concise news feature alongside the 15-minute main documentary.", "zhAns": "《PeoPo 公民新聞獎》（新聞專題學生組，規範 3–10 分鐘）。團隊除了 15 分鐘完整主片外，會另剪 9–10 分鐘精簡專題版上架並投件，兼顧四大獎項。", "keywords": ["PeoPo 3–10 分鐘", "9–10 分鐘精簡版"]}, {"id": "mt-10", "chapterId": "ch04", "chapterLabel": "Ch 04 核心新聞點", "type": "專業門檻", "q": "為什麼「喊錯價當場自賠」的即時風險承擔制，會造成糶手世代傳承卡關？", "enAns": "Because errors are absorbed immediately by the auctioneer and dealer, owners hesitate to let rookies practice live, and young workers balk at high financial stress on top of 3+ years of nocturnal apprenticeship.", "zhAns": "學徒本就需旁聽 3 年以上並熬夜忍濕，加上一旦看走眼或誤聽買家手勢喊錯價，價差由糶手與魚行當場吸收；高額容錯成本讓老闆不敢輕易交棒試喊，年輕人也不敢扛下高壓。", "keywords": ["旁聽 3 年以上", "即時風險承擔制", "老闆不敢放手／新人不敢扛"]}, {"id": "mt-11", "chapterId": "ch06", "chapterLabel": "Ch 06 站位收音版權", "type": "現場紅線", "q": "孝一路騎樓僅 2.5–3 公尺寬，企畫書寫死的「站位三原則」是什麼？", "enAns": "Stay outside the buyer circle, hug arcade pillars, and never deploy large tripods that obstruct pushcarts.", "zhAns": "① 不進買家圍觀圓心、② 貼靠騎樓柱邊、③ 絕不架設大型三腳架阻礙板車動線（改用可一秒收攏的輕量單腳架或小型穩定器）。", "keywords": ["2.5–3 公尺", "不進圓心", "貼柱邊", "禁大三腳架"]}, {"id": "mt-12", "chapterId": "ch02", "chapterLabel": "Ch 02 歷史與全台比較", "type": "歷史轉折", "q": "崁仔頂在 1970 年代後期面臨旭川河加蓋時，是怎麼從鹹魚乾貨轉型生存下來的？", "enAns": "Led by dealers such as Peng Rui-Qi (3rd-generation owner of Yilong Fish Co.), the market pivoted from dried salted fish to fresh 'xian-liu' wholesale.", "zhAns": "旭川河加蓋改建為道路與樓房後，魚市並未解散，而在義隆魚行第三代負責人「彭瑞祺」等業者帶頭下，從鹹魚乾貨全面轉型為生鮮「現流仔」批發（鄧慧純，2022年9月）。", "keywords": ["1970 年代後期", "旭川河加蓋", "彭瑞祺", "鹹魚乾貨→現流仔"]}, {"id": "mt-13", "chapterId": "ch05", "chapterLabel": "Ch 05 24小時與分鏡", "type": "時間與倫理", "q": "為什麼深度訪談改約在清晨 05:30–07:30 洗地後喝熱湯，或白天住處進行？", "enAns": "Peak 01:30–05:30 bidding is too loud and fast-paced; after 05:30 washdown over hot soup (their 'dinner') or indoors by day, noise drops and subjects relax into candid stories.", "zhAns": "凌晨 01:30–05:30 是交易最高峰且碎冰機低頻噪音極強，不可干擾做生意；05:30 收工沖洗騎樓後脫手套喝熱湯（主角的晚餐）時環境轉靜、心防卸下，最容易問出真話。", "keywords": ["05:30–07:30", "喝熱湯當晚餐", "避開兩點尖峰噪音"]}, {"id": "mt-14", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "APA 紅線", "q": "本企畫書 19 筆 APA 第七版文獻中，為什麼只有 4 筆標註了「上網日期：2026年12月15日」？", "enAns": "APA 7th only includes retrieval dates for undated, dynamically updated webpages—specifically our 4 undated competition rule pages.", "zhAns": "依 APA 第七版規定，有固定出版日期的報導、影片與書籍不列上網日期；僅 4 筆「無日期」且內容可能隨屆更新的競賽辦法網頁保留上網日期。", "keywords": ["19 筆 APA", "僅 4 筆無日期競賽", "APA 第七版"]}, {"id": "mt-15", "chapterId": "ch03", "chapterLabel": "Ch 03 盤點與範本", "type": "作品配對", "q": "請配對下列四部台灣紀錄片的導演／製作單位：《百工圖》、《與匠同行》、《即將消失的百工》、《南方，寂寞鐵道》。", "enAns": "廣電基金 (1986–1991), 馮復華 (2020), 曲全立 (2015), 蕭菊貞 (2023).", "zhAns": "《百工圖》＝廣電基金（1986–1991）；《與匠同行》＝馮復華（2020）；《即將消失的百工》＝曲全立（2015）；《南方，寂寞鐵道》＝蕭菊貞（2023）。", "keywords": ["廣電基金", "馮復華", "曲全立", "蕭菊貞"]}, {"id": "mt-16", "chapterId": "ch07", "chapterLabel": "Ch 07 三面向訪談", "type": "防開天窗", "q": "若第一順位義隆魚行彭瑞祺無法配合長跟拍，團隊的具體備案與接洽方式為何？", "enAns": "Three backup veteran dealers (20+ years) on Xiao 1st Road, approached respectfully after morning washdown with student IDs.", "zhAns": "另備妥孝一路三家執業 20 年以上老魚行作為備案，於清晨收攤洗地後持學生證誠懇拜訪，絕不在半夜兩點高峰干擾。", "keywords": ["三家 20 年以上老魚行", "清晨收攤後持學生證"]}, {"id": "mt-17", "chapterId": "ch06", "chapterLabel": "Ch 06 站位收音版權", "type": "著作權合規", "q": "如何確保影片上架 YouTube、PeoPo 與投件全國競賽時不會因音樂版權被下架或失格？", "enAns": "Over 85% authentic location sound; only ~3 quiet gaps use legally licensed Artlist, YouTube Audio Library, or CC BY 4.0 instrumentals, credited in titles with PDF license receipts archived.", "zhAns": "① 全片逾 85% 採現場原音、零商業流行歌；② 僅 3 處留白採 Artlist、YouTube Audio Library 或 CC BY 4.0 授權器樂；③ 編列授權預算、片尾標註創作者與授權號、留存授權憑證 PDF 備查。", "keywords": [">85% 原音", "Artlist / YT Audio / CC BY 4.0", "授權憑證 PDF"]}, {"id": "mt-18", "chapterId": "ch02", "chapterLabel": "Ch 02 歷史與全台比較", "type": "行話術語", "q": "台北魚市與台中魚市場自 1990 年代末改用電子拍賣鐘，承銷商手中按的無線競價器俗稱什麼？", "enAns": "Nicknamed '麻鼠' (wireless bidding clicker).", "zhAns": "俗稱「麻鼠」。", "keywords": ["1990 年代末", "電子拍賣鐘", "麻鼠"]}, {"id": "mt-19", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "甘特圖檢查", "q": "甘特圖（12 個半月：12 下→05 下）中哪兩段是特別留給指導老師審片與修正的橘色緩衝期？", "enAns": "Late April to early May (88–94%: faculty rough-cut critique & revision) and mid to late May (98–100%: license archiving & faculty fine-cut final check).", "zhAns": "① 04 下 – 05 上（88%→94%）：教師初剪審片批改與修正緩衝期；② 05 中 – 05 下（98%→100%）：音樂授權歸檔與教師二剪覆核期。", "keywords": ["04 下–05 上初剪審片", "05 中–05 下二剪覆核", "12 個半月反推"]}, {"id": "mt-20", "chapterId": "ch04", "chapterLabel": "Ch 04 核心新聞點", "type": "冷鏈反轉", "q": "冷鏈配送與 LINE 線上叫貨普及後，對糶手生態造成哪兩面影響？部分魚行怎麼幫中青世代降低練手門檻？", "enAns": "Total headcount fell vs 30 years ago as frozen goods moved online, yet top chefs still rely on auctioneers for wild freshness; dealers use source grading so younger staff start on small regular-client baskets.", "zhAns": "標準冷凍魚轉線上直訂，純人力糶手總人數較 30 年前縮減；但頂級日料主廚仍半夜來搶野生現流。部分魚行採「源頭保鮮分級」降折損，讓中青世代先從「熟客小宗魚籃」練喊。", "keywords": ["較 30 年前縮減", "源頭保鮮分級", "熟客小宗魚籃"]}, {"id": "mt-21", "chapterId": "ch05", "chapterLabel": "Ch 05 24小時與分鏡", "type": "分鏡細節", "q": "五段式分鏡的五個結束時間點依序為何？哪一段最長？", "enAns": "01:15, 04:15, 08:30, 12:00, and 15:00; Act 2 (04:15–08:30, 4m15s) is the longest.", "zhAns": "序幕 00:00–01:15 → 第一段 01:15–04:15 → 第二段 04:15–08:30（最長，4 分 15 秒，信用重量與買家互證）→ 第三段 08:30–12:00 → 第四段 12:00–15:00。", "keywords": ["01:15 / 04:15 / 08:30 / 12:00 / 15:00", "第二段最長"]}, {"id": "mt-22", "chapterId": "ch01", "chapterLabel": "Ch 01 前言與母題", "type": "核心動作", "q": "糶手在幾秒內評估一籃野生現流魚的「四維判斷」與「四個現場動作」各是什麼？", "enAns": "4 criteria: body sheen, finger-press firmness, sea conditions, total supply; 4 actions: inspect gills, press bellies, read buyers' eyes, touch fingers under a towel.", "zhAns": "四維判斷：魚身光澤、指壓彈性、當日海象、來貨總量。四個動作：看魚鰓、壓魚腹、捕捉買家眼神、毛巾蓋手摸指節成交。", "keywords": ["光澤／彈性／海象／總量", "看鰓／壓腹／眼神／毛巾摸指節"]}, {"id": "mt-23", "chapterId": "ch03", "chapterLabel": "Ch 03 盤點與範本", "type": "盤點小結", "q": "既有 7 類崁仔頂作品停在哪兩端？本專題因此鎖定哪三個敘事缺口？", "enAns": "Polarized between 'midnight spectacle' and 'static nostalgia'; our 3 gaps are wild-fish human grading, pay-for-mistakes apprenticeship barriers, and 24-hour non-intrusive documentation.", "zhAns": "停在「深夜奇觀」與「靜態歷史追憶」兩端。本片鎖定三缺口：① 野生現流為何仍須人工把關；② 失誤即賠錢的師徒門檻；③ 24 小時作息與非觀光干擾的文化紀錄。", "keywords": ["深夜奇觀 vs 靜態歷史", "三大敘事缺口"]}, {"id": "mt-24", "chapterId": "ch07", "chapterLabel": "Ch 07 三面向訪談", "type": "防句點實務", "q": "為防止第一線受訪者只答「差不多、沒什麼特別」，團隊如何設計備用題庫？題數是多少？", "enAns": "25 situational backup questions prepared per background, probing concrete years, specific misgraded fish losses, and weather shifts.", "zhAns": "事前研讀各魚行背景，各自備妥 25 題延伸備用題，以具體年份、某次賠錢魚種與損失金額、天氣海象變化等情境細節追問破冰。", "keywords": ["25 題備用題庫", "年份／損失金額／天氣變化"]}, {"id": "mt-25", "chapterId": "ch02", "chapterLabel": "Ch 02 歷史與全台比較", "type": "田野查核", "q": "企畫書排定致電哪三個單位查證全台現役人工糶手人數與制度細節？", "enAns": "Keelung Fishermen's Association, Taipei Fishery Marketing Corp., and Taitung Xingang Fishermen's Association.", "zhAns": "① 基隆區漁會 (02) 2469-5516、② 台北漁產運銷公司 (02) 2303-3117、③ 台東新港區漁會 (089) 851-152（或 851-008），排定於甘特圖 12 下–01 上完成。", "keywords": ["基隆區漁會", "台北漁產運銷公司", "台東新港區漁會"]}, {"id": "mt-26", "chapterId": "ch06", "chapterLabel": "Ch 06 站位收音版權", "type": "鏡頭與光線", "q": "為什麼 A 機選擇 Sony ZV-E1 ＋ FE 20-70mm F4 G 且強調「絕不額外架燈」？", "enAns": "ZV-E1's full-frame low-light sensor works cleanly under ambient halogen lamps (avoiding glare that distorts fish-freshness colors); 20mm fits narrow arcades while 70mm shoots unobtrusive close-ups.", "zhAns": "ZV-E1 全片幅雙原生高感光可純吃現場鹵素燈，避免外加燈具干擾買賣與影響看魚色澤；20mm 廣角應付 2.5m 窄巷，70mm 可在柱邊不打擾取特寫。", "keywords": ["Sony ZV-E1", "FE 20-70mm F4 G", "純吃現場鹵素燈"]}, {"id": "mt-27", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "12/30 規範", "q": "王老師 12/21 最新公告的 12/30 重傳檔名與標題／內文字體規定為何？", "enAns": "Filename: 'T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫'; H1 14pt DFKai-SB, H2+ 12pt DFKai-SB, body 12pt PMingLiU + Times New Roman.", "zhAns": "檔名：T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫。第一層標題 14pt 標楷體、第二層後 12pt 標楷體、內文 12pt 新細明體 ＋ 英文 Times New Roman。", "keywords": ["T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫", "標楷體 14/12pt", "新細明體 12pt"]}, {"id": "mt-28", "chapterId": "ch05", "chapterLabel": "Ch 05 24小時與分鏡", "type": "白日代價", "q": "第三段（08:30–12:00）點出長年深夜工作對糶手造成哪三項具體身心與家庭代價？", "enAns": "Knee strain, vocal cord wear, and desynchronized family schedules (missing shared dinners and needing afternoon/early-evening naps).", "zhAns": "① 膝蓋負荷（久站濕地）、② 聲帶磨損（午後須泡茶護嗓）、③ 與家人作息錯開（無法同桌吃晚餐、傍晚須再次補眠）。", "keywords": ["膝蓋", "聲帶護嗓", "家庭作息錯開"]}, {"id": "mt-29", "chapterId": "ch03", "chapterLabel": "Ch 03 盤點與範本", "type": "新聞數據", "q": "中央社王朝鈺（2021年7月7日）報導指出三級警戒時崁仔頂業績掉到剩幾成？該報導有何敘事缺口？", "enAns": "Dropped to 20–30% of normal; as a breaking news piece it did not track long-term post-pandemic shifts toward online ordering.", "zhAns": "業績慘跌剩 2 到 3 成。缺口：屬單一疫情事件報導，未追蹤疫後線上叫貨與冷鏈普及對人工拍賣生態的長期改變。", "keywords": ["王朝鈺（2021）", "業績剩 2 到 3 成", "未追蹤疫後長期改變"]}, {"id": "mt-30", "chapterId": "ch04", "chapterLabel": "Ch 04 核心新聞點", "type": "文化轉化", "q": "面對夜間走讀人潮曾擠占窄巷的摩擦，本片如何看待老糶手退居二線後的社會價值？", "enAns": "By establishing non-intrusive arcade viewing guidelines, retired auctioneers can transition into seafood-literacy and cultural-tour guides, preserving fish-grading wisdom and Taiwanese market lingo.", "zhAns": "只要劃定「不干擾卸貨與拍賣的騎樓旁觀規範」，退居二線的老糶手可轉任食魚教育與文化走讀引路人，讓看魚常識與台語行話在市場變遷下持續被理解。", "keywords": ["騎樓旁觀規範", "食魚教育引路人", "台語行話留存"]}, {"id": "mt-31", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "現場控場", "q": "明天 12/22 現場使用 3D 互動簡報遇到老師隨機針對某章提問，該怎麼用快捷鍵秒跳？", "enAns": "Press 'T' or '☰' for the outline menu, or press '1'–'8' then 'S' to jump straight to that chapter's full-screen summary slide.", "zhAns": "按 T 或 ☰ 開啟大綱目錄秒跳；或按數字鍵 1–8 再按 S 直達該章滿版重點投影片。", "keywords": ["T / ☰", "1–8 再按 S"]}, {"id": "mt-32", "chapterId": "ch07", "chapterLabel": "Ch 07 三面向訪談", "type": "買家互證", "q": "為什麼必須把「長期日料主廚／資深魚販」納入五大受訪對象？安排在哪裡訪談？", "enAns": "Regular chefs/fishmongers provide independent market validation of why human auctioneers outperform online frozen orders for wild fish; interviewed daytime inside their restaurants/stalls.", "zhAns": "透過買家視角獨立驗證「為何手機叫冷凍宅配那麼快，仍要半夜親赴現場靠糶手把關野生現流」，避免淪為魚行單方面自誇；安排於白天店內受訪不干擾凌晨搶貨。", "keywords": ["買家獨立互證", "日料主廚／資深魚販", "白天店內受訪"]}, {"id": "mt-33", "chapterId": "ch01", "chapterLabel": "Ch 01 前言與母題", "type": "上台規則", "q": "明天 12/22（二）T14 的上台順位、時間長度與三項行政硬規定是什麼？", "enAns": "6th (finale), 12 minutes; (1) formal attire for the whole team, (2) copy presentation via USB to lectern desktop before the class bell, (3) submit two top-left stapled paper handouts.", "zhAns": "第 6 組壓軸、12 分鐘。三項硬規定：① 整組穿正式服裝、② 上課打鐘前帶 USB 拷貝簡報至講桌電腦（遲到恐喪失機會）、③ 繳交企畫書與簡報紙本（左上角訂書針）。", "keywords": ["第 6 組壓軸 12 分鐘", "正式服裝", "打鐘前 USB", "左上角訂書針"]}, {"id": "mt-34", "chapterId": "ch06", "chapterLabel": "Ch 06 站位收音版權", "type": "安全分工", "q": "在孝一路窄巷實拍時，孔祥暐（B 機）除了機動補位外，還肩負哪一項最關鍵的現場任務？", "enAns": "Guarding the south arcade retreat line and serving as dedicated safety lookout for approaching pushcarts behind Camera A.", "zhAns": "守住南側騎樓退守線，擔任「安全看顧」，隨時預警後方疾駛而來的搬運板車／推車動向，避免掌鏡的 A 機被撞倒或擋道。", "keywords": ["南側騎樓退守線", "安全看顧", "預警後方推車"]}, {"id": "mt-35", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "DIT 與耗材", "q": "表 7 中列了幾張記憶卡、幾顆電池與什麼備份硬碟？收工後怎麼做資料保護？", "enAns": "4× V60 SD cards, 3× FZ-100 batteries, and a T7 SSD; perform immediate dual-drive DIT backup right after every dawn wrap.", "zhAns": "V60 高速卡 ×4、FZ-100 電池 ×3、T7 外接固態硬碟；每次清晨收工立即執行「雙硬碟異地備份（DIT）」，防止潮濕與硬碟意外損毀素材。", "keywords": ["V60 ×4", "FZ-100 ×3", "T7 SSD", "雙硬碟 DIT"]}, {"id": "mt-36", "chapterId": "ch02", "chapterLabel": "Ch 02 歷史與全台比較", "type": "地名與魚種", "q": "「崁仔頂」的「崁仔」是指什麼？台東新港漁港人工糶手主要拍賣哪兩種魚？", "enAns": "'Khàm-á' refers to the riverbank stone steps of Xuchuan River; Taitung Xingang auctioneers notably auction marlin and mahi-mahi.", "zhAns": "「崁仔」指昔日旭川河岸挑夫卸貨攀登的石階；台東新港（成功）漁港人工糶手主要拍賣旗魚與鬼頭刀。", "keywords": ["旭川河岸石階", "台東新港旗魚與鬼頭刀"]}, {"id": "mt-37", "chapterId": "ch05", "chapterLabel": "Ch 05 24小時與分鏡", "type": "聲音轉場", "q": "全片哪一段才首度出現低音量器樂配樂？是什麼樂器？片尾又以什麼聲音作結？", "enAns": "Minimal bass guitar enters in Act 3 (08:30–12:00) during discussions of physical and family toll; Act 4 closes on dawn harbor wind and the washed-clean alley.", "zhAns": "第三段（08:30–12:00）談長年熬夜對膝蓋、聲帶與家庭相處的影響時，才淡入極簡低音吉他；第四段片尾收於「清晨港口海風與洗淨巷道」。", "keywords": ["第三段極簡低音吉他", "清晨港口海風與洗淨巷道"]}, {"id": "mt-38", "chapterId": "ch03", "chapterLabel": "Ch 03 盤點與範本", "type": "訪談美學", "q": "本片為何堅持「全片零說教／全知旁白」？這項原則是向哪部經典台灣紀錄片系列借鏡？", "enAns": "Inspired by 'The Craftspeople' (百工圖, 1986–1991), avoiding omniscient narration prevents lecturing and lets the auctioneer, family, peers, and buyers carry the story organically.", "zhAns": "借鏡廣電基金（1986–1991）《百工圖》：不用全知旁白替受訪者代言，讓現場環境原音、糶手收工後的真實口白與三面向訪談自然推進敘事。", "keywords": ["廣電基金《百工圖》", "零說教旁白"]}, {"id": "mt-39", "chapterId": "ch08", "chapterLabel": "Ch 08 投件預算甘特", "type": "APA 細節", "q": "本企畫書中 Facebook 貼文標題節錄了幾個字？中文兩位作者在正文括號內引文應用什麼連接詞？", "enAns": "Exact 20-character Facebook excerpt ('記者會上麥克風出包，崔始源反應讓我意外！'); two Chinese authors use '與' in in-text citations (e.g., 公共電視與卓越新聞獎基金會).", "zhAns": "FB 貼文依 APA 第七版規定精準節錄 20 字（記者會上麥克風出包，崔始源反應讓我意外！）；中文兩位作者在正文內引文須用「與」（如：公共電視與卓越新聞獎基金會，無日期；海大海洋教育中心與將風水產有限公司，2023）。", "keywords": ["FB 節錄 20 字", "中文兩作者內引文用「與」"]}, {"id": "mt-40", "chapterId": "ch04", "chapterLabel": "Ch 04 核心新聞點", "type": "壓軸大哉問", "q": "老師若在 Q&A 最後問：「這部片如果沒有拍到年輕人願意回來接班，結尾會不會很消極？」怎麼漂亮回答？", "enAns": "Honest journalism shouldn't fabricate a happy ending. Following 'The Dreamer in the Rice Waves', confronting generational decline candidly allows us to highlight real adaptations—graded small-lot training and retired auctioneers guiding seafood literacy.", "zhAns": "我們刻意不硬湊「青年返鄉接班」的大團圓假象。借鏡蕭菊貞《稻浪上的夢想家》，直面傳統百工退場的現實反而更真誠；同時我們用建設性新聞視角呈現兩條真實出路——部分魚行透過源頭分級讓中青世代從小宗熟客籃練手，以及老糶手在不干擾交易的規範下轉任食魚教育與文化走讀引路人，讓手藝與台語聲景以新形式留存。", "keywords": ["不硬湊青年接班", "建設性新聞兩出路", "源頭分級＋食魚教育"]}], "cheatSheet": {"pacing": [{"time": "00:00–01:00", "speaker": "李丞凱", "slide": "Slide 1–2（前言破題）", "cue": "白日靜 vs 午夜亮 → 唸準「糶（ㄊㄧㄠˋ）手」→ 住基隆＋《黑手》→ 15 分鐘主片＋10 分鐘專題版"}, {"time": "01:00–02:30", "speaker": "孔祥暐", "slide": "Slide 3（歷史與全台比較）", "cue": "旭川河「崁仔」→ 1970s 彭瑞祺轉現流 → 三層比較（麻鼠 vs 公營館 vs 基隆私營騎樓）→ 三通漁會查核"}, {"time": "02:30–03:45", "speaker": "孔祥暐", "slide": "Slide 4（七類缺口×六範本）", "cue": "七類停在奇觀與靜態兩端 → 三大缺口 → 表 2 重點提《百工圖》零旁白＋張念慈微反應"}, {"time": "03:45–05:45", "speaker": "李丞凱", "slide": "Slide 5（核心新聞點★最長）", "cue": "現流非標品四維定價 → 旁聽 3 年＋即時風險承擔制 → 冷鏈量縮質精小籃練兵 → 無紙契約信用＋走讀引路"}, {"time": "05:45–07:15", "speaker": "李丞凱", "slide": "Slide 6（24 小時×五段分鏡）", "cue": "00:45→01:30→05:30 熱湯晚餐→13:00 護嗓｜02:15 AM 黑幕聲音先行 → 01:15 / 04:15 / 08:30 / 12:00 / 15:00"}, {"time": "07:15–08:30", "speaker": "孔祥暐", "slide": "Slide 7（站位×抗噪×版權）", "cue": "騎樓 2.5–3m 禁腳架 → A 機 45° 純吃鹵素燈、B 機南側盯推車 → -6dB 領夾＋槍麥 → 85% 原音＋授權 PDF"}, {"time": "08:30–10:00", "speaker": "孔祥暐", "slide": "Slide 8（三面向訪談）", "cue": "家人（愛）× 同行（拼）× 學徒（怕，分開訪）＋主廚走讀互證 → 首洽彭瑞祺＋3 家備案＋25 題防句點"}, {"time": "10:00–11:25", "speaker": "李丞凱", "slide": "Slide 9–11（投件／預算／甘特）", "cue": "雙版投四獎（至少 3 獎）→ 器材全自備 0 外租 → 預算 5,000（20/15/8/7）→ 甘特 12 期留兩次老師審片"}, {"time": "11:25–12:00", "speaker": "雙人結語", "slide": "Slide 12（終章＋Q&A 亮招）", "cue": "11 要件＋19 筆 APA 1-to-1 全齊 → 歡迎提問（3D 簡報按 T 或 1–8+S 秒跳回應）"}], "goldenNumbers": [{"num": "第 6 組・12 分鐘", "desc": "12/22（二）壓軸發表時長（穿正式服裝、打鐘前 USB 拷貝、兩份紙本左上角訂書針）"}, {"num": "15 分 / 9–10 分", "desc": "主片規劃 10–20 分鐘（暫定 15 分）；PeoPo 精簡版 9–10 分鐘"}, {"num": "20–30 家魚行", "desc": "基隆孝一路私營魚行規模，供應基隆、雙北至桃竹苗"}, {"num": "1970s / 1990s 末", "desc": "1970 年代後期旭川河加蓋轉現流；1990 年代末台北台中全面電子鐘"}, {"num": "3 年以上 / 30 年前", "desc": "過去學徒須旁聽 3 年以上；冷鏈使純人力糶手總需求較 30 年前縮減"}, {"num": "2.5–3 公尺 / 45°", "desc": "孝一路騎樓寬度（禁大腳架）；A 機貼柱內側 45° 純吃鹵素燈"}, {"num": "-6dB / >85% / 3 處", "desc": "領夾安全音軌防爆音；現場原音占比逾 85%；僅 3 處留白用合法配樂"}, {"num": "25 題 / 3 家備案", "desc": "各備妥 25 題情境防句點題庫；義隆魚行外備妥 3 家 20 年以上老魚行"}, {"num": "NT$5,000（20/15/8/7）", "desc": "交通 2,000＋禮品 1,500＋防潮 800＋授權印製 700（器材自備 0 元，每人 2,500）"}, {"num": "12 個半月（12下→05下）", "desc": "反推甘特圖：04下–05上初剪批改（88–94%）、05中–05下二剪覆核（98–100%）"}, {"num": "19 筆 / 4 筆 / 20 字", "desc": "19 筆 APA 第七版、僅 4 筆無日期競賽留上網日期、FB 貼文精準節錄 20 字"}, {"num": "三通查核電話", "desc": "基隆區漁會 (02)2469-5516｜台北漁產 (02)2303-3117｜台東新港 (089)851-152"}], "terms": [{"term": "糶手（ㄊㄧㄠˋ ㄕㄡˇ）", "en": "Thio-tshiu / Fish Auctioneer", "def": "「糶」原指賣穀，魚市專指看魚估價並主持台語急促喊價的拍賣員"}, {"term": "現流仔（ㄒㄧㄢˋ ㄌㄧㄡˊ ㄚˇ）", "en": "Wild Day-Boat Fresh Catch", "def": "近海漁船當天捕撈上岸、未經長期冷凍的野生鮮魚，尾尾大小肥瘦皆異"}, {"term": "麻鼠", "en": "Wireless Bidding Clicker", "def": "台北／台中電子拍賣魚市承銷商按壓競標的無線手控器俗稱"}, {"term": "即時風險承擔制", "en": "Immediate Financial Liability", "def": "糶手看走眼或聽錯手勢喊錯價時，價差由糶手與魚行當場吸收的高壓責任制"}, {"term": "Diegetic Sound", "en": "現場環境原音", "def": "來自畫面世界內部的真實聲音（唱價、碎冰、鐵輪、水柱），占本片逾 85%"}, {"term": "-6dB Safety Track", "en": "-6 分貝安全音軌", "def": "領夾麥同步錄製低 6dB 備份軌，防止糶手突然高音喊價削波失真"}, {"term": "DIT 雙硬碟備份", "en": "Digital Imaging Technician Backup", "def": "清晨收工立即將 V60 記憶卡素材雙份寫入 T7 SSD 與第二顆硬碟防遺失"}, {"term": "CC BY 4.0", "en": "Creative Commons Attribution 4.0", "def": "創用 CC 姓名標示授權，合法用於競賽片留白配樂並於片尾完整標註"}], "confusables": [{"topic": "全台拍賣制度", "left": "產地漁港（新港／南方澳／東港／將軍蚵寮）＝漁會公營拍賣館", "right": "基隆崁仔頂＝市中心 20–30 家私營街屋騎樓各自開盤"}, {"topic": "時間數字勿混", "left": "12/22 上台報告＝12 分鐘｜PeoPo 精簡版＝9–10 分鐘", "right": "下學期紀錄片主片＝10–20 分鐘（暫定 15 分鐘）"}, {"topic": "凌晨關鍵時刻", "left": "午夜 12:00 孝一路開始變身｜00:45 主角起床｜01:30 尖峰開盤", "right": "序幕黑畫面字卡＝02:15 AM｜05:30 洗地吃熱湯｜13:00 白日空巷"}, {"topic": "兩份紙本檔名", "left": "12/20 已上傳課輔＝T14 最終版企畫書.pdf（原檔不動）", "right": "12/30 重傳合規版＝T14 李丞凱等人 凌晨兩點的崁仔頂 專題企畫（標楷體 14/12pt）"}, {"topic": "蕭菊貞兩部片", "left": "《南方，寂寞鐵道》（2023）→ 借鏡結構（日常扣合時代）", "right": "《稻浪上的夢想家》（2022）→ 借鏡社會意義（直面退場不硬湊團圓）"}], "defenseTemplates": [{"scenario": "Q1：全台只剩基隆有糶手嗎？現役有幾人？", "zh": "老師好，我們比對過全台制度：台北台中 1990 年代末已改電子鐘與麻鼠；台東新港、南方澳、東港、將軍蚵寮雖有人工糶手，但屬漁會公營拍賣館。唯有基隆是市中心二三十家私營魚行騎樓開盤。現役精確人數因無官方統一統計我們不編造，已排定甘特圖第 1 期致電基隆、台北、台東新港三個漁會與運銷公司查證。", "en": "We distinguish three tiers: computerized urban halls, public harbor association halls, and Keelung's unique private downtown arcade market. Rather than guessing headcounts, Phase 1 schedules phone checks with three official fishery bodies."}, {"scenario": "Q2：彭瑞祺沒空受訪怎麼辦？受訪者很害羞講兩句就句點怎麼辦？", "zh": "我們已備妥孝一路另外三家執業 20 年以上的老魚行作為備案，統一於清晨收攤後持學生證拜訪。為防句點，事前研究魚行背景各備妥 25 題具體年份、賠錢魚籃與海象情境追問，並透過家人、同行、學徒（分開訪）與日料主廚多視角交叉支撐。", "en": "We prepared three 20+-year backup dealers approached after dawn washdown, 25 concrete situational backup questions, and multi-perspective interviews with family, peers, apprentices, and regular chefs."}, {"scenario": "Q3：騎樓那麼窄又那麼吵，拍片會不會擋路、收音糊掉？", "zh": "我們有《黑手》深夜實拍經驗，訂出「不進買家圓心、貼靠柱邊、絕不架大腳架」三原則：A 機 ZV-E1 貼柱 45 度純吃現場鹵素燈，B 機守南側柱線兼盯推車安全；收音用開了 -6dB 安全軌的防潮無線領夾配機頂槍麥雙軌分離，深訪一律移到清晨五點半洗地後或白天室內。", "en": "Following our no-tripod pillar-hugging blocking, Camera A shoots under ambient halogen light while Camera B guards against carts; audio separates a -6dB safety lavalier from a shotgun mic, with deep interviews moved off-peak."}, {"scenario": "Q4：預算只編 NT$5,000 夠嗎？音樂版權怎麼辦？", "zh": "因為主機 ZV-E1、20-70mm 鏡頭、雙軌收音、單腳架與 T7 SSD 全數自備（租金 0 元），需補定焦鏡也會先用系上免費借用，所以 5,000 元能全部花在深夜共乘交通（2,000）、受訪伴手禮（1,500）、防潮耗材（800）與合法授權印製（700）。音樂部分全片逾 85% 是現場原音，僅三處留白使用 Artlist／YouTube Audio Library／CC BY 4.0 並保留授權憑證 PDF 備查。", "en": "All core gear is self-owned (NT$0 rental), focusing NT$5,000 strictly on transport, gifts, moisture protection, and legal music licensing, backed by 85%+ diegetic sound and archived PDF license certificates."}]}}</script>
+<script id="embedded-user-state" type="application/json">null</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("review-data").textContent);
+  const CHAPTERS = DATA.chapters;
+  const MOCK_TEST = DATA.mockTest;
+  const CHEAT = DATA.cheatSheet;
+  const STORAGE_KEY = "kanziding_review_v1";
+
+  // Page layout: 0=Home, 1..8=Chapters(Ch01..Ch08), 9..13=MockTest(5 pages x 8 Qs), 14=CheatSheet
+  const PAGES = [
+    { id: "home", type: "home", title: "首頁與 2 小時複習目錄" },
+    ...CHAPTERS.map((c) => ({ id: c.id, type: "chapter", chapter: c, title: `Ch ${c.num}｜${c.title}` })),
+    ...[0, 1, 2, 3, 4].map((p) => ({
+      id: `mock-${p + 1}`,
+      type: "mock",
+      mockPage: p,
+      title: `綜合閉卷自測（第 ${p + 1} / 5 頁）`,
+    })),
+    { id: "cheat", type: "cheat", title: "考前最後一分鐘速記" },
+  ];
+  const TOTAL_PAGES = PAGES.length; // 15
+
+  const defaultState = () => ({
+    lastPageIndex: 0,
+    reviewed: {},     // { ch01: true }
+    bookmarks: {},    // { ch01: true }
+    mastery: {},      // { "mt-01": "mastered" | "unmastered" }
+    annotations: [],  // [{ id, pageId, quote, prefix, suffix, note, createdAt, updatedAt }]
+  });
+
+  // Check localStorage availability
+  let storageOk = true;
+  try {
+    const t = "__kz_test__";
+    localStorage.setItem(t, "1");
+    localStorage.removeItem(t);
+  } catch (e) {
+    storageOk = false;
+  }
+  if (!storageOk) {
+    document.getElementById("storageWarning").style.display = "block";
+  }
+
+  function loadEmbeddedState() {
+    try {
+      const el = document.getElementById("embedded-user-state");
+      if (!el) return null;
+      const txt = (el.textContent || "").trim();
+      if (!txt || txt === "null") return null;
+      return JSON.parse(txt);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function loadState() {
+    const base = defaultState();
+    const embedded = loadEmbeddedState();
+    let stored = null;
+    if (storageOk) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) stored = JSON.parse(raw);
+      } catch (_) {}
+    }
+    const src = stored || embedded;
+    if (src && typeof src === "object") {
+      return {
+        ...base,
+        lastPageIndex: Math.min(Math.max(Number(src.lastPageIndex) || 0, 0), TOTAL_PAGES - 1),
+        reviewed: src.reviewed || {},
+        bookmarks: src.bookmarks || {},
+        mastery: src.mastery || {},
+        annotations: Array.isArray(src.annotations) ? src.annotations : [],
+      };
+    }
+    return base;
+  }
+
+  const state = loadState();
+  let currentIndex = state.lastPageIndex || 0;
+  let mockFilter = "all"; // all | unmastered | mastered
+
+  function saveState() {
+    if (!storageOk) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.display = "none"; }, 2200);
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function mdInline(str) {
+    return esc(str).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  }
+
+  // ── Page Renderers ──
+  function renderHome() {
+    const revCount = CHAPTERS.filter((c) => state.reviewed[c.id]).length;
+    const bmCount = CHAPTERS.filter((c) => state.bookmarks[c.id]).length;
+    const mastCount = MOCK_TEST.filter((q) => state.mastery[q.id] === "mastered").length;
+    const unmastCount = MOCK_TEST.filter((q) => state.mastery[q.id] === "unmastered").length;
+    const totalChQ = CHAPTERS.reduce((s, c) => s + c.quiz.length, 0);
+
+    return `
+      <section class="hero">
+        <div class="hero-kicker">115-1 C565 傳播企劃與論文寫作｜第 14 組（T14）｜大傳 3B 李丞凱・孔祥暐</div>
+        <h1>《凌晨兩點的崁仔頂》互動背誦與上台複習手冊</h1>
+        <p class="hero-sub serif-en">Kanziding Fish Market at 2 AM — Interactive Flip-Page Study, Memorization &amp; Q&amp;A Defense Guide</p>
+        <div class="hero-chips">
+          <span class="hero-chip warn">📅 12/22（二）第 6 組壓軸・12 分鐘發表</span>
+          <span class="hero-chip">👔 全組正式服裝</span>
+          <span class="hero-chip">💾 打鐘前 USB 拷貝簡報</span>
+          <span class="hero-chip">📎 企畫書＋簡報左上角訂書針</span>
+          <span class="hero-chip">🖨️ FamiPort：企畫書 Z9JFKBSN37｜簡報 N71ZBIGNXR｜9286 G80B078NRX</span>
+        </div>
+      </section>
+
+      <div class="search-bar-wrap">
+        <input type="text" id="globalSearch" class="search-input" placeholder="🔍 搜尋關鍵字秒跳章節或題目（例：麻鼠、-6dB、彭瑞祺、25 題、NT$5,000、標楷體、張念慈）">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-label">已複習章節</div>
+          <div class="stat-val">${revCount} / 8</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">收藏章節 / 批註</div>
+          <div class="stat-val">${bmCount} / ${state.annotations.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">綜合自測已掌握</div>
+          <div class="stat-val">${mastCount} / 40</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">錯題待加強</div>
+          <div class="stat-val" style="color:${unmastCount ? "#B91C1C" : "#312E81"}">${unmastCount} 題</div>
+        </div>
+      </div>
+
+      <div class="info-box indigo">
+        <strong>⏱ 2 小時集中衝刺配速（120 分鐘一次搞定）：</strong>
+        ① <strong>0–85 分</strong>：快速掃過 8 章（★★★核心 55 分＋★★重要 30 分）並展開各章「可能怎麼考」${totalChQ} 題主動回憶；
+        ② <strong>85–110 分</strong>：進入「綜合閉卷自測」40 題打亂抽測，錯題標記未掌握；
+        ③ <strong>110–120 分</strong>：開啟「考前最後一分鐘速記」對照 12 分鐘講者交棒表口唸一遍！
+      </div>
+
+      <h2 class="sec-heading">02 各章節獨立複習目錄（共 8 章・含 ${totalChQ} 題細節模擬題）</h2>
+      <div class="toc-grid">
+        ${CHAPTERS.map((c, idx) => {
+          const isDone = !!state.reviewed[c.id];
+          const isBm = !!state.bookmarks[c.id];
+          const prioCls = c.meta.priorityLevel === 3 ? "prio-3" : (c.meta.priorityLevel === 2 ? "prio-2" : "prio-1");
+          return `
+            <div class="toc-card ${isDone ? "done" : ""}" data-goto="${idx + 1}">
+              <div class="toc-top">
+                <span class="toc-num">CH ${c.num}</span>
+                <div style="display:flex;gap:5px;align-items:center;">
+                  ${isBm ? '<span style="font-size:13px;" title="已收藏">⭐</span>' : ""}
+                  ${isDone ? '<span class="done-badge">✓ 已複習</span>' : ""}
+                  <span class="${prioCls}">${esc(c.meta.priority)}</span>
+                </div>
+              </div>
+              <div class="toc-title">${esc(c.title)}</div>
+              <div class="toc-meta">
+                <span>🎤 ${esc(c.meta.speaker)}</span>
+                <span>⏱ ${c.meta.studyMin} 分</span>
+                <span>❓ ${c.quiz.length} 題</span>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <h2 class="sec-heading">04 綜合閉卷自測 ＆ 05 考前最後一分鐘</h2>
+      <div class="module-jumps">
+        <button class="module-btn" data-goto="9">
+          <strong>📝 綜合閉卷自測（40 題／分 5 頁）</strong>
+          <span>打亂順序模擬老師隨機抽問｜支援「只看未掌握錯題」與返回對應章節（預測模擬題）</span>
+        </button>
+        <button class="module-btn" data-goto="14">
+          <strong>⚡ 考前最後一分鐘速記</strong>
+          <span>12 分鐘交棒時間表｜12 個黃金數字｜8 個核心術語｜易混對照｜4 套 Q&amp;A 防禦模板</span>
+        </button>
+      </div>
+
+      <div class="info-box" style="margin-top:18px;">
+        <strong>💡 本手冊功能提示：</strong>
+        任意<strong>滑鼠反白選取文字（可跨句跨段）</strong>即可點浮動「✏️ 寫批註」或按<strong>右鍵</strong>記筆記，批註會以紫色底線自動保存在本機瀏覽器。支援 <strong>← / → 鍵盤翻頁</strong>與<strong>手機左右滑動</strong>；點擊右上角「⬇ 匯出批註HTML」可帶著全部個人筆記傳到另一台電腦或手機使用。
+      </div>
+    `;
+  }
+
+  function renderChapter(ch) {
+    const isDone = !!state.reviewed[ch.id];
+    const isBm = !!state.bookmarks[ch.id];
+    const prioCls = ch.meta.priorityLevel === 3 ? "prio-3" : (ch.meta.priorityLevel === 2 ? "prio-2" : "prio-1");
+
+    const sectionsHtml = ch.coreSections.map((sec) => {
+      let inner = "";
+      if (sec.items) {
+        inner += `<ul class="sec-list">${sec.items.map((it) => `<li>${mdInline(it)}</li>`).join("")}</ul>`;
+      }
+      if (sec.table) {
+        inner += `
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead><tr>${sec.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+              <tbody>
+                ${sec.table.rows.map((r) => `<tr>${r.map((cell) => `<td>${mdInline(cell).replace(/\n/g, "<br>")}</td>`).join("")}</tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      return `<div class="sec-block"><h3 class="sec-heading">${esc(sec.heading)}</h3>${inner}</div>`;
+    }).join("");
+
+    const deepHtml = ch.deepAnalysis.map((d) => `
+      <div class="deep-card">
+        <p class="deep-q">Q：${esc(d.q)}</p>
+        <p class="deep-row"><span class="deep-tag">觀點</span>${mdInline(d.point)}</p>
+        <p class="deep-row"><span class="deep-tag">證據</span>${mdInline(d.evidence)}</p>
+        <p class="deep-row"><span class="deep-tag">主題</span>${mdInline(d.theme)}</p>
+      </div>
+    `).join("");
+
+    const biHtml = ch.bilingualAnswers.map((b) => `
+      <div class="bilingual-card">
+        <div class="bi-head">📌 ${esc(b.label)}</div>
+        <div class="bi-zh">${mdInline(b.zh)}</div>
+        <div class="bi-en serif-en"><strong>EN Reference:</strong> ${esc(b.en)}</div>
+      </div>
+    `).join("");
+
+    const qaHtml = ch.quiz.map((item, qi) => `
+      <div class="qa-card" data-qa="${esc(item.id)}">
+        <button class="qa-q" type="button">
+          <span><span class="qa-tag">${esc(item.tag)}</span>${qi + 1}. ${esc(item.q)}</span>
+          <span class="qa-chevron">▾</span>
+        </button>
+        <div class="qa-body">
+          <div class="ans-en serif-en"><strong>① EN 標準參考句：</strong>${esc(item.enAns)}</div>
+          <div class="ans-zh"><strong>② 中文標準解析：</strong>${mdInline(item.zhAns)}</div>
+          <div class="ans-kw">${item.keywords.map((k) => `<span>🎯 ${esc(k)}</span>`).join("")}</div>
+          <div class="ans-tip"><strong>④ 易錯點與記憶技巧：</strong>${esc(item.tip)}</div>
+        </div>
+      </div>
+    `).join("");
+
+    return `
+      <div class="ch-header">
+        <div class="ch-kicker">
+          <span>CHAPTER ${esc(ch.num)}｜${esc(ch.meta.section)}</span>
+          <span class="${prioCls}">${esc(ch.meta.priority)}・建議 ${ch.meta.studyMin} 分</span>
+        </div>
+        <h1 class="ch-title">${esc(ch.title)}</h1>
+        <p class="ch-en serif-en">${esc(ch.enTitle)}</p>
+        <div class="meta-grid">
+          <span><strong>主講／時段：</strong>${esc(ch.meta.speaker)}</span>
+          <span><strong>對應頁碼：</strong>${esc(ch.meta.docPage)}</span>
+          <span><strong>知識類型：</strong>${esc(ch.meta.category)}</span>
+        </div>
+      </div>
+
+      <div class="ch-toolbar">
+        <button class="icon-btn ${isDone ? "active" : ""}" id="btnToggleReviewed">${isDone ? "✅ 已標記複習" : "☐ 標記本章已複習"}</button>
+        <button class="icon-btn ${isBm ? "active" : ""}" id="btnToggleBookmark">${isBm ? "⭐ 已收藏本章" : "☆ 收藏本章"}</button>
+        <button class="icon-btn" id="btnExpandAllCh">展開全部答案</button>
+        <button class="icon-btn" id="btnCollapseAllCh">收起全部答案</button>
+      </div>
+
+      <div class="kw-box">
+        <h3>🔑 主旨關鍵詞 Keywords（中英文對照）</h3>
+        <div class="kw-pills">
+          ${ch.keywords.map((k) => `<span class="kw-pill">${esc(k.zh)}<em class="serif-en">${esc(k.en)}</em></span>`).join("")}
+        </div>
+        <p class="thesis-zh">一句話中文主旨：${esc(ch.thesisZh)}</p>
+        <p class="thesis-en serif-en"><strong>One-Sentence Thesis (EN):</strong> ${esc(ch.thesisEn)}</p>
+      </div>
+
+      <div class="logic-chain-card">
+        <h3>🧠 一句話記憶與邏輯鏈</h3>
+        <div class="chain-steps">
+          ${ch.logicChain.map((st, i) => `<span class="chain-node">${esc(st)}</span>${i < ch.logicChain.length - 1 ? '<span class="chain-arrow">→</span>' : ""}`).join("")}
+        </div>
+        <p class="one-line-mem"><strong>⚡ 速記口訣：</strong>${esc(ch.oneLineMemory)}</p>
+      </div>
+
+      ${sectionsHtml}
+
+      <div class="two-col">
+        <div class="focus-panel">
+          <h4>【企畫與上台重點精讀】</h4>
+          <ul>${ch.textbookFocus.map((x) => `<li>${mdInline(x)}</li>`).join("")}</ul>
+        </div>
+        <div class="focus-panel supp">
+          <h4>【全篇補充與答辯防線】</h4>
+          <ul>${ch.fullSupplement.map((x) => `<li>${mdInline(x)}</li>`).join("")}</ul>
+        </div>
+      </div>
+
+      <h3 class="sec-heading">深度分析（觀點＋證據＋主題）</h3>
+      ${deepHtml}
+
+      <h3 class="sec-heading">雙語考試／口說標準答案</h3>
+      ${biHtml}
+
+      <div class="qa-section-head">
+        <h3>03 可能怎麼考（本章 ${ch.quiz.length} 題細節模擬題・點擊展開）</h3>
+        <span style="font-size:12px;color:var(--text-muted);">【預測練習題｜非真實考題】</span>
+      </div>
+      ${qaHtml}
+    `;
+  }
+
+  function renderMockPage(mockPageIdx) {
+    const start = mockPageIdx * 8;
+    const allMast = MOCK_TEST.filter((q) => state.mastery[q.id] === "mastered").length;
+    const allUnmast = MOCK_TEST.filter((q) => state.mastery[q.id] === "unmastered").length;
+    const pct = Math.round((allMast / MOCK_TEST.length) * 100);
+
+    let list = [];
+    let notice = "";
+    if (mockFilter === "all") {
+      list = MOCK_TEST.slice(start, start + 8);
+    } else if (mockFilter === "unmastered") {
+      list = MOCK_TEST.filter((q) => state.mastery[q.id] === "unmastered");
+      notice = `目前顯示全卷所有「未掌握／錯題」（共 ${list.length} 題）。`;
+    } else {
+      list = MOCK_TEST.filter((q) => state.mastery[q.id] === "mastered");
+      notice = `目前顯示全卷所有「已掌握」（共 ${list.length} 題）。`;
+    }
+
+    const qCards = list.length ? list.map((item) => {
+      const globalNum = MOCK_TEST.findIndex((x) => x.id === item.id) + 1;
+      const st = state.mastery[item.id] || "";
+      const chPageIdx = PAGES.findIndex((p) => p.id === item.chapterId);
+      return `
+        <div class="qa-card" data-qa="${esc(item.id)}">
+          <button class="qa-q" type="button">
+            <span>
+              <span class="qa-tag">Q${globalNum}・${esc(item.type)}</span>
+              <span style="font-size:11.5px;color:var(--text-muted);margin-right:6px;">[${esc(item.chapterLabel)}]</span>
+              ${esc(item.q)}
+            </span>
+            <span class="qa-chevron">▾</span>
+          </button>
+          <div class="qa-body">
+            <div class="ans-en serif-en"><strong>① EN 參考答法：</strong>${esc(item.enAns)}</div>
+            <div class="ans-zh"><strong>② 中文完整解答：</strong>${mdInline(item.zhAns)}</div>
+            <div class="ans-kw">${item.keywords.map((k) => `<span>🎯 ${esc(k)}</span>`).join("")}</div>
+            <div class="mt-actions">
+              <div style="display:flex;gap:6px;">
+                <button class="mt-mark-btn mastered ${st === "mastered" ? "on" : ""}" data-mark="mastered" data-qid="${esc(item.id)}">✓ 已掌握</button>
+                <button class="mt-mark-btn unmastered ${st === "unmastered" ? "on" : ""}" data-mark="unmastered" data-qid="${esc(item.id)}">✗ 未掌握（錯題）</button>
+              </div>
+              <button class="jump-link" data-goto="${chPageIdx}">↩ 返回對應章節複習</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("") : `<div class="info-box mint" style="text-align:center;">目前沒有符合「${mockFilter === "unmastered" ? "未掌握錯題" : "已掌握"}」篩選的題目！</div>`;
+
+    return `
+      <div class="ch-header">
+        <div class="ch-kicker">
+          <span>04 綜合閉卷自測｜第 ${mockPageIdx + 1} / 5 頁（打亂全 8 章順序）</span>
+          <span class="prio-3">【預測模擬練習｜非真實考題】</span>
+        </div>
+        <h1 class="ch-title">綜合閉卷自測（Q${start + 1}–Q${Math.min(start + 8, 40)} / 共 40 題）</h1>
+        <p style="margin:6px 0 0;font-size:13.5px;color:var(--text-muted);">先在心裡回答再點擊展開答案；答不順的題目請標記「✗ 未掌握」，考前直接用篩選鍵重刷錯題。</p>
+      </div>
+
+      <div class="mt-controls">
+        <div class="mt-filter-group">
+          <button class="icon-btn ${mockFilter === "all" ? "active" : ""}" data-filter="all">本頁全部 (8)</button>
+          <button class="icon-btn ${mockFilter === "unmastered" ? "active" : ""}" data-filter="unmastered">只看錯題 (${allUnmast})</button>
+          <button class="icon-btn ${mockFilter === "mastered" ? "active" : ""}" data-filter="mastered">只看已掌握 (${allMast})</button>
+          <button class="icon-btn" id="btnExpandAllMock">展開答案</button>
+          <button class="icon-btn" id="btnCollapseAllMock">收起答案</button>
+        </div>
+        <div class="mt-progress-wrap">
+          <span>已掌握 ${allMast} / 40 (${pct}%)</span>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+        ${[0, 1, 2, 3, 4].map((p) => `<button class="icon-btn ${p === mockPageIdx && mockFilter === "all" ? "primary" : ""}" data-goto="${9 + p}">第 ${p + 1} 頁（Q${p * 8 + 1}–${p * 8 + 8}）</button>`).join("")}
+      </div>
+
+      ${notice ? `<div class="info-box indigo" style="margin-bottom:12px;">${esc(notice)}</div>` : ""}
+      ${qCards}
+    `;
+  }
+
+  function renderCheatSheet() {
+    return `
+      <div class="ch-header">
+        <div class="ch-kicker">
+          <span>05 考前最後一分鐘速記｜12/22（二）上台前 10 分鐘掃讀專用</span>
+          <span class="prio-3">★★★ 濃縮必背</span>
+        </div>
+        <h1 class="ch-title">考前最後一分鐘速記卡（Final Cheat Sheet）</h1>
+        <p style="margin:6px 0 0;font-size:13.5px;color:var(--text-muted);">上台前只需快速掃完這 6 個區塊：12 分鐘交棒時間表 → 黃金數字 → 各章一句話 → 高頻術語 → 易混對比 → Q&amp;A 防禦模板。</p>
+      </div>
+
+      <h3 class="sec-heading">① 12 分鐘雙人發表配速與交棒表</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>時間段</th><th>主講</th><th>投影片</th><th>必講關鍵詞 Cue</th></tr></thead>
+          <tbody>
+            ${CHEAT.pacing.map((r) => `<tr><td><strong>${esc(r.time)}</strong></td><td>${esc(r.speaker)}</td><td>${esc(r.slide)}</td><td>${esc(r.cue)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-heading">② 12 個黃金數字・日期・查核電話</h3>
+      <div class="num-grid">
+        ${CHEAT.goldenNumbers.map((g) => `<div class="num-card"><div class="nv">${esc(g.num)}</div><div class="nd">${esc(g.desc)}</div></div>`).join("")}
+      </div>
+
+      <h3 class="sec-heading">③ 全 8 章一句話記憶總表</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>章節</th><th>一句話概括</th><th>核心關鍵詞</th></tr></thead>
+          <tbody>
+            ${CHAPTERS.map((c, i) => `
+              <tr>
+                <td><button class="jump-link" data-goto="${i + 1}">Ch ${c.num} ${esc(c.title.split("：")[0])}</button></td>
+                <td>${esc(c.oneLineMemory)}</td>
+                <td>${c.keywords.slice(0, 3).map((k) => esc(k.zh)).join("、")}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-heading">④ 高頻專業術語速查表</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>術語</th><th>英文 / 對照</th><th>一句話解釋</th></tr></thead>
+          <tbody>
+            ${CHEAT.terms.map((t) => `<tr><td><strong>${esc(t.term)}</strong></td><td class="serif-en">${esc(t.en)}</td><td>${esc(t.def)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-heading">⑤ 最容易講錯／搞混的 5 組對比</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th>對比項目</th><th>左項（別講反）</th><th>右項（正確定位）</th></tr></thead>
+          <tbody>
+            ${CHEAT.confusables.map((c) => `<tr><td><strong>${esc(c.topic)}</strong></td><td>${esc(c.left)}</td><td>${esc(c.right)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-heading">⑥ 王老師最愛問的 4 套 Q&amp;A 即戰答辯模板</h3>
+      ${CHEAT.defenseTemplates.map((d) => `
+        <div class="bilingual-card">
+          <div class="bi-head">🛡️ ${esc(d.scenario)}</div>
+          <div class="bi-zh">${esc(d.zh)}</div>
+          <div class="bi-en serif-en"><strong>EN Quick Line:</strong> ${esc(d.en)}</div>
+        </div>
+      `).join("")}
+    `;
+  }
+
+  // ── Render Orchestration ──
+  function renderPage(idx, opts = {}) {
+    currentIndex = Math.min(Math.max(idx, 0), TOTAL_PAGES - 1);
+    state.lastPageIndex = currentIndex;
+    saveState();
+
+    const p = PAGES[currentIndex];
+    const container = document.getElementById("pageContent");
+    hideFloatBtn();
+    hideContextMenu();
+    hideTooltip();
+
+    if (p.type === "home") container.innerHTML = renderHome();
+    else if (p.type === "chapter") container.innerHTML = renderChapter(p.chapter);
+    else if (p.type === "mock") container.innerHTML = renderMockPage(p.mockPage);
+    else if (p.type === "cheat") container.innerHTML = renderCheatSheet();
+
+    // Update bottom bar
+    document.getElementById("progText").textContent = `第 ${currentIndex + 1} / ${TOTAL_PAGES} 頁｜${p.title}`;
+    document.getElementById("progFill").style.width = `${((currentIndex + 1) / TOTAL_PAGES) * 100}%`;
+    document.getElementById("btnPrev").disabled = currentIndex === 0;
+    document.getElementById("btnNext").disabled = currentIndex === TOTAL_PAGES - 1;
+    updateAnnoBadge();
+
+    bindPageEvents(p);
+    applyAnnotationsOnCurrentPage();
+
+    if (!opts.preserveScroll) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
+
+  function updateAnnoBadge() {
+    document.getElementById("annoCount").textContent = state.annotations.length;
+    document.getElementById("drawerAnnoTotal").textContent = state.annotations.length;
+  }
+
+  function bindPageEvents(p) {
+    const root = document.getElementById("pageContent");
+
+    // data-goto buttons/cards
+    root.querySelectorAll("[data-goto]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const target = Number(el.getAttribute("data-goto"));
+        if (!Number.isNaN(target)) renderPage(target);
+      });
+    });
+
+    // Q&A accordion
+    root.querySelectorAll(".qa-q").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        if (window.getSelection && String(window.getSelection()).trim().length > 0) return;
+        btn.closest(".qa-card").classList.toggle("open");
+      });
+    });
+
+    // Home global search
+    const searchInput = document.getElementById("globalSearch");
+    const searchResults = document.getElementById("searchResults");
+    if (searchInput && searchResults) {
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchResults.style.display = "none"; return; }
+        const hits = [];
+        CHAPTERS.forEach((c, idx) => {
+          const blob = JSON.stringify(c).toLowerCase();
+          if (blob.includes(q)) {
+            hits.push({ title: `Ch ${c.num}｜${c.title}`, sub: c.oneLineMemory, page: idx + 1 });
+          }
+          c.quiz.forEach((qz) => {
+            if ((qz.q + qz.zhAns + qz.keywords.join(" ")).toLowerCase().includes(q)) {
+              hits.push({ title: `Ch ${c.num} 模擬題：${qz.q}`, sub: qz.zhAns.slice(0, 70) + "...", page: idx + 1 });
+            }
+          });
+        });
+        MOCK_TEST.forEach((m, mi) => {
+          if ((m.q + m.zhAns + m.keywords.join(" ")).toLowerCase().includes(q)) {
+            hits.push({ title: `綜合自測 Q${mi + 1}：${m.q}`, sub: m.zhAns.slice(0, 70) + "...", page: 9 + Math.floor(mi / 8) });
+          }
+        });
+        if (!hits.length) {
+          searchResults.innerHTML = `<div class="search-item"><div class="ss">找不到包含「${esc(q)}」的內容</div></div>`;
+        } else {
+          searchResults.innerHTML = hits.slice(0, 14).map((h) =>
+            `<div class="search-item" data-spage="${h.page}"><div class="st">${esc(h.title)}</div><div class="ss">${esc(h.sub)}</div></div>`
+          ).join("");
+          searchResults.querySelectorAll("[data-spage]").forEach((it) => {
+            it.addEventListener("click", () => {
+              mockFilter = "all";
+              searchResults.style.display = "none";
+              renderPage(Number(it.getAttribute("data-spage")));
+            });
+          });
+        }
+        searchResults.style.display = "block";
+      });
+    }
+
+    // Chapter buttons
+    if (p.type === "chapter") {
+      const chId = p.chapter.id;
+      document.getElementById("btnToggleReviewed")?.addEventListener("click", () => {
+        state.reviewed[chId] = !state.reviewed[chId];
+        saveState();
+        showToast(state.reviewed[chId] ? "已標記本章複習完成 ✅" : "已取消複習標記");
+        renderPage(currentIndex, { preserveScroll: true });
+      });
+      document.getElementById("btnToggleBookmark")?.addEventListener("click", () => {
+        state.bookmarks[chId] = !state.bookmarks[chId];
+        saveState();
+        showToast(state.bookmarks[chId] ? "已收藏本章 ⭐" : "已取消收藏");
+        renderPage(currentIndex, { preserveScroll: true });
+      });
+      document.getElementById("btnExpandAllCh")?.addEventListener("click", () => {
+        root.querySelectorAll(".qa-card").forEach((el) => el.classList.add("open"));
+      });
+      document.getElementById("btnCollapseAllCh")?.addEventListener("click", () => {
+        root.querySelectorAll(".qa-card").forEach((el) => el.classList.remove("open"));
+      });
+    }
+
+    // Mock test buttons
+    if (p.type === "mock") {
+      root.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          mockFilter = btn.getAttribute("data-filter");
+          renderPage(currentIndex, { preserveScroll: true });
+        });
+      });
+      root.querySelectorAll("[data-mark]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const qid = btn.getAttribute("data-qid");
+          const val = btn.getAttribute("data-mark");
+          state.mastery[qid] = state.mastery[qid] === val ? "" : val;
+          if (!state.mastery[qid]) delete state.mastery[qid];
+          saveState();
+          renderPage(currentIndex, { preserveScroll: true });
+        });
+      });
+      document.getElementById("btnExpandAllMock")?.addEventListener("click", () => {
+        root.querySelectorAll(".qa-card").forEach((el) => el.classList.add("open"));
+      });
+      document.getElementById("btnCollapseAllMock")?.addEventListener("click", () => {
+        root.querySelectorAll(".qa-card").forEach((el) => el.classList.remove("open"));
+      });
+    }
+  }
+
+  // ── Non-Destructive Cross-Paragraph Annotation Engine ──
+  function getTextNodeList(root) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || node.nodeValue.length === 0) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        const tag = p.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    const nodes = [];
+    let offset = 0;
+    let n;
+    while ((n = walker.nextNode())) {
+      const len = n.nodeValue.length;
+      nodes.push({ node: n, start: offset, end: offset + len });
+      offset += len;
+    }
+    return { nodes, fullText: nodes.map((x) => x.node.nodeValue).join("") };
+  }
+
+  function unwrapAllAnnotations(root) {
+    root.querySelectorAll("mark.user-anno").forEach((m) => {
+      const parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+      parent.normalize();
+    });
+  }
+
+  function wrapOffsets(root, startOff, endOff, annoId) {
+    if (endOff <= startOff) return;
+    const { nodes } = getTextNodeList(root);
+    const affected = [];
+    for (const item of nodes) {
+      if (item.end <= startOff) continue;
+      if (item.start >= endOff) break;
+      const s = Math.max(0, startOff - item.start);
+      const e = Math.min(item.node.nodeValue.length, endOff - item.start);
+      if (e > s) affected.push({ node: item.node, s, e });
+    }
+    // Wrap from end to start to keep earlier offsets intact
+    for (let i = affected.length - 1; i >= 0; i--) {
+      const { node, s, e } = affected[i];
+      let target = node;
+      if (e < target.nodeValue.length) target.splitText(e);
+      if (s > 0) target = target.splitText(s);
+      if (!target.nodeValue) continue;
+      const mark = document.createElement("mark");
+      mark.className = "user-anno";
+      mark.setAttribute("data-anno-id", annoId);
+      target.parentNode.insertBefore(mark, target);
+      mark.appendChild(target);
+    }
+  }
+
+  function applyAnnotationsOnCurrentPage() {
+    const root = document.getElementById("pageContent");
+    unwrapAllAnnotations(root);
+    const pageId = PAGES[currentIndex].id;
+    const pageAnnos = state.annotations.filter((a) => a.pageId === pageId);
+    for (const anno of pageAnnos) {
+      const { fullText } = getTextNodeList(root);
+      let idx = -1;
+      const anchor = (anno.prefix || "") + anno.quote + (anno.suffix || "");
+      if (anchor && anno.quote) {
+        const aIdx = fullText.indexOf(anchor);
+        if (aIdx !== -1) idx = aIdx + (anno.prefix || "").length;
+      }
+      if (idx === -1 && anno.quote) {
+        idx = fullText.indexOf(anno.quote);
+      }
+      if (idx !== -1) {
+        wrapOffsets(root, idx, idx + anno.quote.length, anno.id);
+      }
+    }
+  }
+
+  function pointToOffset(root, nodes, fullText, container, off) {
+    if (container.nodeType === Node.TEXT_NODE) {
+      const hit = nodes.find((x) => x.node === container);
+      if (hit) return hit.start + Math.min(Math.max(off, 0), container.nodeValue.length);
+    }
+    // ELEMENT_NODE boundary: measure via Range.cloneContents -> text nodes length
+    const r = document.createRange();
+    r.setStart(root, 0);
+    r.setEnd(container, off);
+    const frag = r.cloneContents();
+    const tw = document.createTreeWalker(frag, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.length) return NodeFilter.FILTER_REJECT;
+        const p = node.parentElement;
+        if (p) {
+          const tag = p.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA" || tag === "INPUT") return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    let len = 0;
+    let cur;
+    while ((cur = tw.nextNode())) len += cur.nodeValue.length;
+    return Math.min(len, fullText.length);
+  }
+
+  function captureRangeAnchor(range) {
+    const root = document.getElementById("pageContent");
+    if (!root.contains(range.commonAncestorContainer)) return null;
+    const { nodes, fullText } = getTextNodeList(root);
+    const startOff = pointToOffset(root, nodes, fullText, range.startContainer, range.startOffset);
+    const endOff = pointToOffset(root, nodes, fullText, range.endContainer, range.endOffset);
+    if (endOff <= startOff) return null;
+    const quote = fullText.slice(startOff, endOff);
+    if (!quote.trim()) return null;
+    return {
+      quote,
+      prefix: fullText.slice(Math.max(0, startOff - 24), startOff),
+      suffix: fullText.slice(endOff, Math.min(fullText.length, endOff + 24)),
+    };
+  }
+
+  // ── Annotation UI Controls ──
+  const floatBtn = document.getElementById("annoFloatBtn");
+  const tooltip = document.getElementById("annoTooltip");
+  const ctxMenu = document.getElementById("contextMenu");
+  const annoModal = document.getElementById("annoModal");
+  const annoTextarea = document.getElementById("annoTextarea");
+  let pendingAnchor = null;
+  let editingAnnoId = null;
+
+  function hideFloatBtn() { floatBtn.style.display = "none"; }
+  function hideTooltip() { tooltip.style.display = "none"; }
+  function hideContextMenu() { ctxMenu.style.display = "none"; }
+
+  function openAnnoModal(anchor, existingId = null) {
+    hideFloatBtn();
+    hideContextMenu();
+    hideTooltip();
+    editingAnnoId = existingId;
+    pendingAnchor = anchor;
+    const delBtn = document.getElementById("btnAnnoDelete");
+    if (existingId) {
+      const ex = state.annotations.find((a) => a.id === existingId);
+      if (!ex) return;
+      document.getElementById("annoModalTitle").textContent = "編輯個人批註";
+      document.getElementById("annoModalQuote").textContent = ex.quote;
+      annoTextarea.value = ex.note;
+      delBtn.style.display = "inline-flex";
+    } else {
+      document.getElementById("annoModalTitle").textContent = "新增文字批註";
+      document.getElementById("annoModalQuote").textContent = anchor.quote;
+      annoTextarea.value = "";
+      delBtn.style.display = "none";
+    }
+    annoModal.classList.add("open");
+    setTimeout(() => annoTextarea.focus(), 40);
+  }
+
+  function closeAnnoModal() {
+    annoModal.classList.remove("open");
+    pendingAnchor = null;
+    editingAnnoId = null;
+  }
+
+  document.getElementById("btnAnnoCancel").addEventListener("click", closeAnnoModal);
+  annoModal.addEventListener("click", (e) => { if (e.target === annoModal) closeAnnoModal(); });
+
+  document.getElementById("btnAnnoSave").addEventListener("click", () => {
+    const note = annoTextarea.value.trim();
+    if (!note) { showToast("請先輸入批註內容"); annoTextarea.focus(); return; }
+    const now = new Date().toISOString();
+    if (editingAnnoId) {
+      const idx = state.annotations.findIndex((a) => a.id === editingAnnoId);
+      if (idx !== -1) {
+        state.annotations[idx].note = note;
+        state.annotations[idx].updatedAt = now;
+      }
+      showToast("批註已更新 ✅");
+    } else if (pendingAnchor) {
+      state.annotations.push({
+        id: "an-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        pageId: PAGES[currentIndex].id,
+        quote: pendingAnchor.quote,
+        prefix: pendingAnchor.prefix,
+        suffix: pendingAnchor.suffix,
+        note,
+        createdAt: now,
+        updatedAt: now,
+      });
+      showToast("批註已儲存（紫色底線）✅");
+    }
+    saveState();
+    window.getSelection()?.removeAllRanges();
+    closeAnnoModal();
+    updateAnnoBadge();
+    applyAnnotationsOnCurrentPage();
+  });
+
+  document.getElementById("btnAnnoDelete").addEventListener("click", () => {
+    if (!editingAnnoId) return;
+    state.annotations = state.annotations.filter((a) => a.id !== editingAnnoId);
+    saveState();
+    closeAnnoModal();
+    updateAnnoBadge();
+    applyAnnotationsOnCurrentPage();
+    showToast("已刪除批註");
+  });
+
+  // Floating "寫批註" button on text selection
+  function handleSelectionEnd() {
+    setTimeout(() => {
+      if (annoModal.classList.contains("open")) return;
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) { hideFloatBtn(); return; }
+      const range = sel.getRangeAt(0);
+      const anchor = captureRangeAnchor(range);
+      if (!anchor) { hideFloatBtn(); return; }
+      pendingAnchor = anchor;
+      const rect = range.getBoundingClientRect();
+      floatBtn.style.display = "inline-flex";
+      const top = Math.max(66, rect.top - 40);
+      const left = Math.min(window.innerWidth - 110, Math.max(12, rect.left + rect.width / 2 - 44));
+      floatBtn.style.top = `${top}px`;
+      floatBtn.style.left = `${left}px`;
+    }, 10);
+  }
+  const pageRoot = document.getElementById("pageContent");
+  pageRoot.addEventListener("mouseup", handleSelectionEnd);
+  pageRoot.addEventListener("touchend", handleSelectionEnd);
+
+  floatBtn.addEventListener("mousedown", (e) => e.preventDefault());
+  floatBtn.addEventListener("click", () => {
+    if (pendingAnchor) openAnnoModal(pendingAnchor, null);
+  });
+
+  // Right-click custom context menu
+  pageRoot.addEventListener("contextmenu", (e) => {
+    const mark = e.target.closest("mark.user-anno");
+    const sel = window.getSelection();
+    const hasSel = sel && !sel.isCollapsed && sel.rangeCount > 0;
+    const anchor = hasSel ? captureRangeAnchor(sel.getRangeAt(0)) : null;
+
+    if (!mark && !anchor) { hideContextMenu(); return; }
+    e.preventDefault();
+    let html = "";
+    if (anchor) html += `<button type="button" id="ctxAdd">✏️ 新增批註</button>`;
+    if (mark) {
+      html += `<button type="button" id="ctxEdit">✏️ 編輯此批註</button>`;
+      html += `<button type="button" id="ctxDel" class="danger">🗑️ 刪除此批註</button>`;
+    }
+    ctxMenu.innerHTML = html;
+    ctxMenu.style.display = "block";
+    ctxMenu.style.left = `${Math.min(window.innerWidth - 165, e.clientX)}px`;
+    ctxMenu.style.top = `${Math.min(window.innerHeight - 130, e.clientY)}px`;
+
+    document.getElementById("ctxAdd")?.addEventListener("click", () => openAnnoModal(anchor, null));
+    document.getElementById("ctxEdit")?.addEventListener("click", () => openAnnoModal(null, mark.getAttribute("data-anno-id")));
+    document.getElementById("ctxDel")?.addEventListener("click", () => {
+      const id = mark.getAttribute("data-anno-id");
+      state.annotations = state.annotations.filter((a) => a.id !== id);
+      saveState();
+      hideContextMenu();
+      updateAnnoBadge();
+      applyAnnotationsOnCurrentPage();
+      showToast("已刪除批註");
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#contextMenu")) hideContextMenu();
+    if (!e.target.closest(".search-bar-wrap")) {
+      const sr = document.getElementById("searchResults");
+      if (sr) sr.style.display = "none";
+    }
+  });
+
+  // Hover tooltip & click-to-edit on existing <mark.user-anno>
+  pageRoot.addEventListener("mouseover", (e) => {
+    const mark = e.target.closest("mark.user-anno");
+    if (!mark) { hideTooltip(); return; }
+    const anno = state.annotations.find((a) => a.id === mark.getAttribute("data-anno-id"));
+    if (!anno) return;
+    tooltip.textContent = anno.note;
+    tooltip.style.display = "block";
+    const r = mark.getBoundingClientRect();
+    tooltip.style.left = `${Math.min(window.innerWidth - 316, Math.max(12, r.left))}px`;
+    tooltip.style.top = `${Math.max(66, r.top - tooltip.offsetHeight - 8)}px`;
+  });
+  pageRoot.addEventListener("mouseout", (e) => {
+    if (!e.relatedTarget || !e.relatedTarget.closest?.("mark.user-anno")) hideTooltip();
+  });
+  pageRoot.addEventListener("click", (e) => {
+    const mark = e.target.closest("mark.user-anno");
+    if (!mark) return;
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    e.stopPropagation();
+    openAnnoModal(null, mark.getAttribute("data-anno-id"));
+  });
+
+  // ── Annotations Management Drawer ──
+  const annoDrawer = document.getElementById("annoDrawer");
+  function renderAnnoDrawer() {
+    const box = document.getElementById("annoListContainer");
+    updateAnnoBadge();
+    if (!state.annotations.length) {
+      box.innerHTML = `<div class="info-box indigo" style="margin:0;">目前還沒有任何批註。反白任意文字後點「寫批註」或按右鍵即可新增！</div>`;
+      return;
+    }
+    box.innerHTML = state.annotations.map((a) => {
+      const pIdx = PAGES.findIndex((p) => p.id === a.pageId);
+      const pTitle = pIdx >= 0 ? PAGES[pIdx].title : a.pageId;
+      return `
+        <div class="anno-list-item" data-jump-anno="${esc(a.id)}">
+          <div class="anno-list-meta">第 ${pIdx + 1} 頁｜${esc(pTitle)}</div>
+          <div class="anno-list-quote">「${esc(a.quote.slice(0, 56))}${a.quote.length > 56 ? "..." : ""}」</div>
+          <div class="anno-list-note">${esc(a.note)}</div>
+        </div>
+      `;
+    }).join("");
+    box.querySelectorAll("[data-jump-anno]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const id = el.getAttribute("data-jump-anno");
+        const anno = state.annotations.find((x) => x.id === id);
+        if (!anno) return;
+        const pIdx = PAGES.findIndex((p) => p.id === anno.pageId);
+        if (pIdx < 0) return;
+        annoDrawer.classList.remove("open");
+        renderPage(pIdx);
+        setTimeout(() => {
+          // Open collapsed Q&A card if mark sits inside it
+          const m = document.querySelector(`mark.user-anno[data-anno-id="${id}"]`);
+          if (m) {
+            const qa = m.closest(".qa-card");
+            if (qa) qa.classList.add("open");
+            m.scrollIntoView({ behavior: "smooth", block: "center" });
+            m.classList.add("pulse");
+            setTimeout(() => m.classList.remove("pulse"), 1800);
+          }
+        }, 60);
+      });
+    });
+  }
+
+  document.getElementById("btnAnnoDrawer").addEventListener("click", () => {
+    renderAnnoDrawer();
+    annoDrawer.classList.add("open");
+  });
+  document.getElementById("btnCloseDrawer").addEventListener("click", () => annoDrawer.classList.remove("open"));
+  annoDrawer.addEventListener("click", (e) => { if (e.target === annoDrawer) annoDrawer.classList.remove("open"); });
+
+  // ── Export Standalone HTML With All Annotations Baked In ──
+  function buildExportHtmlString() {
+    const clone = document.documentElement.cloneNode(true);
+    // Clean transient UI states & marks so reopening never double-wraps
+    clone.querySelectorAll("mark.user-anno").forEach((m) => {
+      const parent = m.parentNode;
+      while (m.firstChild) parent.insertBefore(m.firstChild, m);
+      parent.removeChild(m);
+    });
+    const am = clone.querySelector("#annoModal");
+    if (am) am.classList.remove("open");
+    const ad = clone.querySelector("#annoDrawer");
+    if (ad) ad.classList.remove("open");
+    ["#annoFloatBtn", "#annoTooltip", "#contextMenu", "#toast"].forEach((sel) => {
+      const el = clone.querySelector(sel);
+      if (el) el.style.display = "none";
+    });
+    const stateTag = clone.querySelector("#embedded-user-state");
+    if (stateTag) {
+      stateTag.textContent = JSON.stringify(state).replace(/<\//g, "<\\/");
+    }
+    return "<!DOCTYPE html>\n" + clone.outerHTML;
+  }
+
+  function exportAnnotatedHtml() {
+    const html = buildExportHtmlString();
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "T14_凌晨兩點的崁仔頂_含個人批註.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`已匯出獨立 HTML（含 ${state.annotations.length} 則批註）`);
+  }
+  window.__buildExportHtmlString = buildExportHtmlString;
+
+  document.getElementById("btnExport").addEventListener("click", exportAnnotatedHtml);
+  document.getElementById("btnDrawerExport").addEventListener("click", exportAnnotatedHtml);
+
+  // ── Navigation Controls (Buttons, Keyboard, Touch Swipe) ──
+  document.getElementById("brandHome").addEventListener("click", () => renderPage(0));
+  document.getElementById("btnToc").addEventListener("click", () => renderPage(0));
+  document.getElementById("btnMock").addEventListener("click", () => { mockFilter = "all"; renderPage(9); });
+  document.getElementById("btnCheat").addEventListener("click", () => renderPage(14));
+  document.getElementById("btnPrev").addEventListener("click", () => renderPage(currentIndex - 1));
+  document.getElementById("btnNext").addEventListener("click", () => renderPage(currentIndex + 1));
+
+  document.addEventListener("keydown", (e) => {
+    const active = document.activeElement;
+    const isTyping = active && (
+      active.tagName === "INPUT" ||
+      active.tagName === "TEXTAREA" ||
+      active.tagName === "SELECT" ||
+      active.isContentEditable
+    );
+    if (isTyping || annoModal.classList.contains("open") || annoDrawer.classList.contains("open")) return;
+    if (e.key === "ArrowLeft" && currentIndex > 0) renderPage(currentIndex - 1);
+    else if (e.key === "ArrowRight" && currentIndex < TOTAL_PAGES - 1) renderPage(currentIndex + 1);
+  });
+
+  // Mobile horizontal swipe
+  let touchX = 0, touchY = 0;
+  pageRoot.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  pageRoot.addEventListener("touchend", (e) => {
+    if (annoModal.classList.contains("open") || annoDrawer.classList.contains("open")) return;
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed) return;
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0 && currentIndex < TOTAL_PAGES - 1) renderPage(currentIndex + 1);
+      else if (dx > 0 && currentIndex > 0) renderPage(currentIndex - 1);
+    }
+  }, { passive: true });
+
+  // Initial mount
+  renderPage(currentIndex);
+})();
+</script>
+</body>
+</html>
