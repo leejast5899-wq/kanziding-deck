@@ -39,6 +39,7 @@ chars = set(chr(c) for c in range(0x20, 0x7F))
 chars |= set('·×±°%→←↑↓…“”‘’「」『』《》〈〉—–―•∙★☆♥♡✓✔︎①②③④⑤⑥⑦⑧⑨⑩🔊🔇')
 REPO_DECK = ROOT.parent / 'deck'  # dev decks under deck-dev-*/ reuse the real deck's text
 for f in [*(ROOT / 'src').rglob('*.js'), *(f for d in {DECK, REPO_DECK} if d.exists() for f in d.rglob('*.js') if 'build' not in f.parts), *DECK.glob('*.json')]:
+    if f.name.startswith('._'): continue
     chars |= set(f.read_text(encoding='utf-8'))
 extra = ROOT / 'src' / 'charset.extra.txt'
 if extra.exists():
@@ -60,7 +61,7 @@ fonts_js = 'window.__DECK=' + json.dumps(meta, ensure_ascii=False) + ';window.__
 assets = {}
 MIME = {'.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary'}
 ASSET_DIR = DECK / 'assets' if (DECK / 'assets').exists() else REPO_DECK / 'assets'   # dev decks share the film's cast
-all_files = sorted(ASSET_DIR.rglob('*')) if ASSET_DIR.exists() else []
+all_files = sorted(f for f in ASSET_DIR.rglob('*') if not f.name.startswith('._')) if ASSET_DIR.exists() else []
 all_keys = {f.relative_to(ASSET_DIR).as_posix().rsplit('.', 1)[0] for f in all_files if f.suffix.lower() in MIME}
 SKIP_ASSETS = {'pov_phone', 'ground_asphalt_rough'}
 for f in all_files:
@@ -78,10 +79,10 @@ skip = set((meta.get('music') or {}).get('exclude', []))   # e.g. a title-card l
 audio_files = {}
 if AUDIO_DIR.exists():
     for f in sorted(AUDIO_DIR.glob('*.ogg')):
-        if f.stem not in skip:
+        if not f.name.startswith('._') and f.stem not in skip:
             audio_files[f.stem] = f
     for f in sorted(AUDIO_DIR.glob('*.mp3')):
-        if f.stem not in skip:
+        if not f.name.startswith('._') and f.stem not in skip:
             audio_files[f.stem] = f
 audio = {k: base64.b64encode(audio_files[k].read_bytes()).decode() for k in sorted(audio_files)}
 audio_js = 'window.__AUDIO={' + ','.join(f'"{k}":"{v}"' for k, v in audio.items()) + '};' if audio else ''
