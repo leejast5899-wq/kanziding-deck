@@ -23,9 +23,10 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     sfx: (name, o) => { if (!audio.quiet) audio.hit(name, o); }, cache: {}, deck: null,
     tex: (name, o) => assetTexture(name, o), link: (o) => links.link(o),
   };
-  const isMobileDeck = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-  // Post-grade buffers hold already tone-mapped sRGB 0..1 frames: 8-bit RGBA on mobile halves bandwidth & VRAM with zero visual loss!
-  const postType = isMobileDeck ? THREE.UnsignedByteType : THREE.HalfFloatType;
+  const isMobileDeck = gfx.isMobile;
+  const isLowPower = gfx.isLowPower;
+  // Post-grade buffers hold already tone-mapped sRGB 0..1 frames: 8-bit RGBA on mobile/iGPU halves bandwidth & VRAM with zero visual loss!
+  const postType = isLowPower ? THREE.UnsignedByteType : THREE.HalfFloatType;
   const A = gfx.target({ type: postType }), B = gfx.target({ type: postType }), X = gfx.target({ type: postType });
 
   class Runtime {
@@ -132,18 +133,18 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     cur = to; tr = null; trScale(false); sceneT0 = performance.now(); fire('move'); settle(); if (queued) { queued = 0; deck.advance(); }
   }
   function settle() {
-    // far scenes give their buffers back now; on mobile park all non-current scenes to stay well inside iOS Safari VRAM limits
-    const keepDist = isMobileDeck ? 0 : 1;
+    // far scenes give their buffers back now; on mobile/software park all non-current scenes, on iGPU keep ±1 parked cleanly
+    const keepDist = (isMobileDeck || gfx.isSoft) ? 0 : 1;
     R.forEach((r, i) => { if (Math.abs(i - cur) > keepDist) r.park(true); });
-    const here = cur; if (!isMobileDeck) setTimeout(() => { if (tr || cur !== here) return; for (const d of [-1, 1]) { const r = R[cur + d]; if (r) r.park(false); } }, 400);
+    const here = cur; if (!isLowPower) setTimeout(() => { if (tr || cur !== here) return; for (const d of [-1, 1]) { const r = R[cur + d]; if (r) r.park(false); } }, 400);
     for (const k in T) if (k !== 'fade' && T[k].inst && !T[k].parked && k !== (scenes[cur + 1] || {}).enterWith && k !== scenes[cur].enterWith) { gfx.park(T[k], true); T[k].parked = true; }
     if (!headless) {
-      if (isMobileDeck) {
-        // Mobile zero-hitch pre-warm: silently init & precompile ONLY the single next scene (cur + 1) when idle,
+      if (isLowPower) {
+        // Zero-hitch pre-warm on mobile & classroom iGPU: silently init & precompile ONLY the single next scene (cur + 1) when idle,
         // keeping its FBOs parked at 2x2 so VRAM stays flat while eliminating scene-switch GLB/shader freezes!
         const nextR = R[cur + 1];
         if (nextR && !nextR._warm) {
-          setTimeout(() => { if (!tr && cur === here && !nextR._warm) warm(nextR, { bg: 'idle' }); }, 900);
+          setTimeout(() => { if (!tr && cur === here && !nextR._warm) warm(nextR, { bg: 'idle' }); }, isMobileDeck ? 900 : 500);
         }
       } else {
         for (const d of [1, 2]) { const r = R[cur + d]; if (r && !r._warm) setTimeout(() => warm(r, { bg: d === 1 ? true : 'idle' }), 250 * d); }
@@ -194,7 +195,7 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     finally {
       links.muted = false; audio.quiet = q0; warming = false;
       if (aborted) r._warm = false;   // try again later, when it is off screen
-      else { r.reset(0); if (bg && cur >= 0 && (isMobileDeck || Math.abs(r.i - cur) > 1)) r.park(true); }
+      else { r.reset(0); if (bg && cur >= 0 && (isLowPower || Math.abs(r.i - cur) > 1)) r.park(true); }
     }
   }
   const thumbRT = gfx.target({ w: 384, h: 216, type: THREE.UnsignedByteType });
@@ -240,9 +241,11 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
     const coarse = matchMedia('(pointer:coarse)').matches || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
     let dpr = Math.min(devicePixelRatio || 1, 2);
     if (qs.get('px')) dpr = +qs.get('px');
-    // Split-resolution Retina technique (FSR1/CAS): keep 2D UI/text/slides at sharp 2x Retina (up to 1600x900 on phones),
-    // while 3D pass scales cleanly via q3 (0.85 on mobile) and gets zero-cost RCAS sharpening in grade!
-    const maxW = coarse ? 1600 : 2560, maxH = coarse ? 900 : 1440;
+    // Split-resolution HD/Retina technique (FSR1/RCAS):
+    // - Mobile: 1600x900 2D UI + q3 3D + RCAS
+    // - Classroom iGPU / Software PC: Native Full HD 1920x1080 2D UI/text/slides + q3 0.88 3D + RCAS (zero 1440p waste)
+    // - High-end discrete GPU / Apple Silicon: up to 2560x1440
+    const maxW = coarse ? 1600 : (isLowPower ? 1920 : 2560), maxH = coarse ? 900 : (isLowPower ? 1080 : 1440);
     let W = cw * dpr, H = ch * dpr; const k = Math.min(1, Math.sqrt((maxW * maxH) / (W * H))); W = Math.round(W * k); H = Math.round(H * k);
     const key = W + 'x' + H + '@' + Q; if (key === lastSize) return; lastSize = key;   // nothing changed: don't reallocate targets or re-raster text
     view.resize(W, H); gfx.resize(Math.max(2, Math.round(W * Q)), Math.max(2, Math.round(H * Q)), W, H); ppu = view.scale * Q; view.ppu = ppu; gfx.q = Q; type.refresh();
@@ -254,19 +257,19 @@ export async function createDeck({ canvas, scenes, transitions, audio, qs = new 
   // nothing re-rasterised, so changing quality mid-scene can't hitch
   // …except on the very weakest GPUs: the last three levels also lower the overall resolution (one-time re-raster)
   const LEVELS = [[1, 1], [0.88, 1], [0.80, 1], [0.74, 1], [0.68, 1]];
-  let lv = isMobileDeck ? 1 : 0, ema = 16, acc = 0, good = 0; const drops = LEVELS.map(() => 0);
+  let lv = gfx.isSoft ? 2 : (isLowPower ? 1 : 0), ema = 16, acc = 0, good = 0; const drops = LEVELS.map(() => 0);
   if (lv > 0) gfx.q3 = LEVELS[lv][0];
   const px = (i) => (LEVELS[i][0] * LEVELS[i][1]) ** 2;                      // relative pixel cost of a level
   // remember the level this device settled on, so the next visit starts there instead of re-learning from full quality
-  const LVKEY = 'deck.lv7.' + (scenes[0] && scenes[0].id) + '.' + innerWidth + 'x' + innerHeight;
+  const LVKEY = 'deck.lv8.' + gfx.tier + '.' + (scenes[0] && scenes[0].id) + '.' + innerWidth + 'x' + innerHeight;
   const remember = () => { try { localStorage.setItem(LVKEY, String(lv)); } catch { /* private mode */ } };
   if (!qs.get('lv') && !qs.has('fixq') && !headless) { try { const v = +localStorage.getItem(LVKEY); if (v > 0 && v < LEVELS.length) { lv = v; Q = LEVELS[lv][1]; gfx.q3 = LEVELS[lv][0]; } } catch { /* none */ } }
   if (qs.get('lv')) { lv = Math.min(LEVELS.length - 1, +qs.get('lv') || 0); Q = LEVELS[lv][1]; gfx.q3 = LEVELS[lv][0]; }   // ?lv=N: start at a level (tests)
-  // a transition draws two scenes per frame: scale down 3D pass & skip double Bloom on mobile/heavy GPUs so cuts stay silky 60fps
+  // a transition draws two scenes per frame: scale down 3D pass & skip double Bloom on mobile/iGPU so cuts stay silky 60fps
   function trScale(on) {
     if (qs.has('fixq')) return; const base = LEVELS[lv][0];
     ev('trScale', on); if (!on) { gfx.setQ3(base); gfx.lite = false; return; }
-    if (isMobileDeck) { gfx.setQ3(Math.min(base, 0.72)); gfx.lite = true; return; }
+    if (isLowPower) { gfx.setQ3(Math.min(base, isMobileDeck ? 0.72 : 0.76)); gfx.lite = true; return; }
     if (!TQ) return;
     const want = 2 * cEma; if (!(want > 10) || readsWait(cEma, lastPeriod)) return;   // a timer that reads the display wait is not a cost
     gfx.setQ3(Math.max(0.68, +(base * Math.sqrt(10 / want)).toFixed(2)));

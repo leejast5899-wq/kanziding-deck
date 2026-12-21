@@ -16,6 +16,29 @@ export function createGfx(canvas, { headless = false } = {}) {
   const gl = r.getContext();
   gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
 
+  // Detect GPU capability tier so classroom Windows PCs (Intel UHD / Iris / AMD iGPU / Software WebGL)
+  // automatically get 60fps-friendly settings while keeping 1080p HD text + RCAS-sharpened 3D visuals.
+  const isMobile = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
+  let rendererName = '';
+  try {
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    rendererName = String((dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || '');
+  } catch { /* ignore */ }
+  const qTier = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+  let tier = 'high';
+  if (qTier.has('hq')) tier = 'high';
+  else if (qTier.has('sw')) tier = 'sw';
+  else if (qTier.has('igpu') || qTier.has('pc')) tier = 'igpu';
+  else if (isMobile) tier = 'mobile';
+  else if (/swiftshader|llvmpipe|software|basic render|warp|lavapipe|mesa offscreen/i.test(rendererName)) tier = 'sw';
+  else if (
+    (/intel/i.test(rendererName) && !/\barc\b/i.test(rendererName)) ||
+    (/amd.*radeon(\(tm\))?\s*(graphics|vega|r[2-7]\b|780m|760m|680m|660m)/i.test(rendererName) && !/\brx\s*[4-9]/i.test(rendererName)) ||
+    /nvidia.*(gt\s*[0-9]{3,4}|mx[0-9]{3}|quadro\s*[kpt][0-9]{3}\b)/i.test(rendererName)
+  ) tier = 'igpu';
+  const isLowPower = tier !== 'high';
+  if (typeof window !== 'undefined') { window.__GPU_TIER = tier; window.__GPU_RENDERER = rendererName; }
+
   const tri = new THREE.BufferGeometry();
   tri.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
   tri.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
@@ -28,6 +51,7 @@ export function createGfx(canvas, { headless = false } = {}) {
 
   const g = {
     THREE, r, gl, W: 2, H: 2, aspect: 1, q: 1, q3: 1, owner: null, errors: [],
+    tier, isMobile, isLowPower, isSoft: tier === 'sw', rendererName,
     // dyn targets (the 3D scene buffers) are additionally scaled by q3, so a weak GPU can render the scene smaller while
     // text, slides and UI drawn after post stay at full resolution
     target({ scale = 1, w = 0, h = 0, samples = 0, depth = false, dyn = false, type = THREE.HalfFloatType, filter = THREE.LinearFilter, wrap = THREE.ClampToEdgeWrapping, mips = false, format = THREE.RGBAFormat } = {}) {
@@ -79,9 +103,8 @@ export function createGfx(canvas, { headless = false } = {}) {
   };
   const copyP = g.pass('uniform sampler2D tA; void main(){ o=texture(tA,vUv); }', { tA: null });
 
-  const isMobile = (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-  // ---- bloom: crisp energy-conserving down/up chain (4-level desktop / 3-level mobile for smooth FPS & zero haze)
-  const LV = isMobile ? 3 : 4, down = [], up = [];
+  // ---- bloom: crisp energy-conserving down/up chain (4-level discrete GPU / 3-level iGPU & mobile for smooth FPS & zero haze)
+  const LV = isLowPower ? 3 : 4, down = [], up = [];
   for (let i = 0; i < LV; i++) { const s = 1 / (2 << i); down.push(g.target({ scale: s })); up.push(g.target({ scale: s })); }
   const dP = g.pass(`uniform sampler2D tA; uniform vec2 uPx,uSS; uniform float uThr,uKnee,uFirst;
     vec3 s(vec2 d){ vec3 c=texture(tA,min((vUv+d*uPx/uSS)*uSS,uSS-uPx*.5)).rgb; c=clamp(c,0.,400.); if(uFirst>.5){ float l=max(c.r,max(c.g,c.b)); float rq=clamp(l-uThr+uKnee,0.,2.*uKnee); rq=rq*rq/(4.*uKnee+1e-4); float k=max(rq,l-uThr)/max(l,1e-4); c*=k; c/=1.+dot(c,vec3(.2126,.7152,.0722))*.1; } return c; }
@@ -136,10 +159,10 @@ export function createGfx(canvas, { headless = false } = {}) {
     const G = grade.u;
     G.tA.value = src.texture; if (src._vs) G.uSS.value.set(...src._vs); else G.uSS.value.set(1, 1); G.uPx.value.set(1 / src.width, 1 / src.height);
     G.tB.value = bloom > 0 && !g.lite ? up[0].texture : black.texture; G.uExp.value = exposure; G.uBloom.value = bloom / LV * 1.6;
-    // AMD FidelityFX-style RCAS sharpening in existing grade pass (zero extra FBO): restores razor-sharp detail on 3D pass
-    G.uSharp.value = isMobile ? 0.85 : 0.35;
-    // Keep subtle film grain on mobile too (0.65x) so dark night frames never look flat/muddy
-    G.uTone.value = tone === 'aces' ? 2 : tone === 'agx' ? 1 : 0; G.uCon.value = contrast; G.uSat.value = saturation; G.uVig.value = vignette; G.uGrain.value = g.still ? 0 : (isMobile ? grain * 0.55 : grain);
+    // AMD FidelityFX-style RCAS sharpening in existing grade pass (zero extra FBO): restores razor-sharp HD detail on 3D pass
+    G.uSharp.value = isMobile ? 0.85 : (isLowPower || g.q3 < 0.95 ? 0.72 : 0.38);
+    // Keep subtle film grain on mobile/iGPU too so dark night frames never look flat/muddy
+    G.uTone.value = tone === 'aces' ? 2 : tone === 'agx' ? 1 : 0; G.uCon.value = contrast; G.uSat.value = saturation; G.uVig.value = vignette; G.uGrain.value = g.still ? 0 : (isLowPower ? grain * 0.6 : grain);
     G.uCA.value = ca; G.uHal.value = halation; G.uLift.value.set(...lift); G.uGain.value.set(...gain); G.uFade.value = fade; G.uFadeC.value.set(...fadeColor); G.uWarm.value = warm; G.uTime.value = time;
     grade.render(dst);
   };

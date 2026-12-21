@@ -60,8 +60,8 @@ export async function boot({ scenes, transitions, audio }) {
   }
   window.__deck = deck;
   deck.errors = errors;
-  const isMobile = touch || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-  performance.mark('deck:warm0'); if (!qs.has('quick') && !qs.has('headless')) await deck.warmAll((p) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; bar.parentNode.style.setProperty('--p', p.toFixed(3)); pct.textContent = Math.round(p * 100); }, { upTo: qs.has('full') ? 99 : (isMobile ? 1 : 2) });   // fast mobile start: warm only scene 1 up front on phones
+  const isLowPower = deck.gfx.isLowPower;
+  performance.mark('deck:warm0'); if (!qs.has('quick') && !qs.has('headless')) await deck.warmAll((p) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; bar.parentNode.style.setProperty('--p', p.toFixed(3)); pct.textContent = Math.round(p * 100); }, { upTo: qs.has('full') ? 99 : (isLowPower ? 1 : 2) });   // fast start on mobile & classroom iGPU: warm scene 1 up front
   // ready: wait for a click / key (this also unlocks audio). Autoplay and automation start by themselves.
   if (!qs.has('headless')) {
     lbl.textContent = touch ? tr('Tap to begin', '탭하여 시작') : tr('Click to begin', '클릭하여 시작'); load.classList.add('ready');
@@ -111,8 +111,8 @@ export async function boot({ scenes, transitions, audio }) {
   }
   if (!qs.has('headless')) { const hold = () => deck.freeze(document.body.classList.contains('upright')); addEventListener('resize', hold); addEventListener('rotate-sync', hold); hold(); }
   if (!qs.has('headless')) installUI(deck, scenes);
-  // on desktop, prepare remaining scenes in background; on mobile, load on demand to prevent iOS Safari Jetsam RAM reload
-  if (!qs.has('headless') && !qs.has('quick') && !isMobile) setTimeout(() => deck.warmRest(), 1500);
+  // on high-end desktop, prepare remaining scenes in background; on mobile/iGPU, idle-warm cur+1 on demand to avoid RAM/CPU spikes
+  if (!qs.has('headless') && !qs.has('quick') && !isLowPower) setTimeout(() => deck.warmRest(), 1500);
   window.ready = true;
   return deck;
 }

@@ -12,6 +12,8 @@ export const IS_MOBILE = typeof window !== 'undefined' && (
   (typeof matchMedia !== 'undefined' && matchMedia('(pointer:coarse)').matches) ||
   /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '')
 );
+export const isLowPowerGPU = () => IS_MOBILE || (typeof window !== 'undefined' && !!window.__GPU_TIER && window.__GPU_TIER !== 'high');
+const texAniso = () => (IS_MOBILE ? 2 : (isLowPowerGPU() ? 4 : 8));
 
 function dataUriToArrayBuffer(uri) {
   const b64 = uri.slice(uri.indexOf(',') + 1);
@@ -112,8 +114,8 @@ export function getCinemaEnv(renderer, mode = 'night') {
   byMode.set(mode, rt.texture);
 
   // Async upgrade for night/noir modes using real Poly Haven street panorama equirectangular texture
-  // Skip double PMREM rebuild on mobile to prevent iOS Safari VRAM spike & stutter
-  if (!IS_MOBILE && (mode === 'night' || mode === 'noir') && typeof window !== 'undefined' && window.__ASSETS?.env_night_keelung) {
+  // Skip double PMREM rebuild on mobile/iGPU to prevent VRAM spike & stutter
+  if (!isLowPowerGPU() && (mode === 'night' || mode === 'noir') && typeof window !== 'undefined' && window.__ASSETS?.env_night_keelung) {
     const img = new Image();
     img.onload = () => {
       try {
@@ -171,15 +173,16 @@ export function addPBRStageLights(scene, {
   spot = '#ffae42', spotI = 3.2, spotPos = [0, 3.6, 0.5], spotDist = 11,
   shadowExtent = 7.5, shadowFar = 24,
 } = {}) {
+  const lowPower = isLowPowerGPU();
   const renderer = ctx?.gfx?.r || null;
   if (renderer) {
-    renderer.shadowMap.enabled = !IS_MOBILE;
-    if (!IS_MOBILE) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = !lowPower;
+    if (!lowPower) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const envTex = getCinemaEnv(renderer, envMode);
     if (envTex) {
       scene.environment = envTex;
       scene.environmentIntensity = envI;
-      if (!IS_MOBILE && (envMode === 'night' || envMode === 'noir')) {
+      if (!lowPower && (envMode === 'night' || envMode === 'noir')) {
         let set = nightUpgradeCallbacks.get(renderer);
         if (!set) { set = new Set(); nightUpgradeCallbacks.set(renderer, set); }
         set.add(scene);
@@ -189,7 +192,7 @@ export function addPBRStageLights(scene, {
   const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
   const keyL = new THREE.DirectionalLight(key, keyI);
   keyL.position.set(...keyPos);
-  keyL.castShadow = !IS_MOBILE;
+  keyL.castShadow = !lowPower;
   const smSize = 1024;
   keyL.shadow.mapSize.set(smSize, smSize);
   keyL.shadow.camera.left = -shadowExtent;
@@ -241,7 +244,7 @@ export function loadGLB(key, {
   const mount = (entry) => {
     const { scene: srcScene, box, size, center } = entry;
     const model = srcScene.clone(true);
-    const doCast = castShadow && (!IS_MOBILE || h < 4.0);
+    const doCast = castShadow && (!isLowPowerGPU() || h < 4.0);
     model.traverse((node) => {
       if (node.isMesh) {
         node.castShadow = doCast;
@@ -270,13 +273,14 @@ export function loadGLB(key, {
     pendingCache.set(key, waiters);
     const buf = dataUriToArrayBuffer(uri);
     loader.parse(buf, '', (gltf) => {
-      const aniso = IS_MOBILE ? 2 : 8;
+      const aniso = texAniso();
+      const lowPower = isLowPowerGPU();
       gltf.scene.traverse((node) => {
         if (node.isMesh && node.material) {
           const mats = Array.isArray(node.material) ? node.material : [node.material];
           for (const m of mats) {
             if (m.aoMap && 'aoMapIntensity' in m) m.aoMapIntensity = 1.15;
-            if (IS_MOBILE && 'clearcoat' in m) m.clearcoat = 0;
+            if (lowPower && 'clearcoat' in m) m.clearcoat = 0;
             for (const tk of ['map', 'normalMap', 'roughnessMap']) {
               if (m[tk]) m[tk].anisotropy = aniso;
             }
@@ -356,7 +360,7 @@ export function mountInstancedGLB(key, placements, {
   const buildInstances = (entry) => {
     cachedEntry = entry;
     entry.scene.updateMatrixWorld(true);
-    const doCast = castShadow && !IS_MOBILE;
+    const doCast = castShadow && !isLowPowerGPU();
     instMeshes = [];
     entry.scene.traverse((node) => {
       if (!node.isMesh || !node.geometry) return;
@@ -391,13 +395,14 @@ export function mountInstancedGLB(key, placements, {
     pendingCache.set(key, waiters);
     const buf = dataUriToArrayBuffer(uri);
     loader.parse(buf, '', (gltf) => {
-      const aniso = IS_MOBILE ? 2 : 8;
+      const aniso = texAniso();
+      const lowPower = isLowPowerGPU();
       gltf.scene.traverse((node) => {
         if (node.isMesh && node.material) {
           const mats = Array.isArray(node.material) ? node.material : [node.material];
           for (const m of mats) {
             if (m.aoMap && 'aoMapIntensity' in m) m.aoMapIntensity = 1.15;
-            if (IS_MOBILE && 'clearcoat' in m) m.clearcoat = 0;
+            if (lowPower && 'clearcoat' in m) m.clearcoat = 0;
             for (const tk of ['map', 'normalMap', 'roughnessMap']) {
               if (m[tk]) m[tk].anisotropy = aniso;
             }
